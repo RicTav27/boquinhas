@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4 (2026-12-03)
+- Botão "Instalar na tela de início" na tela inicial: no Android abre o pedido do navegador, no iPhone e iPad mostra o passo a passo. Some quando o app já está instalado
+- Fichas novas para letras com outro som: C suave (ce, ci = som de S), G suave (ge, gi = som de J), S entre vogais (som de Z, casa) e L no fim da sílaba (som de U, sol). Ficam fora do jogo para não confundir
+- Tirei a marcação de concluído das letras
+- Jogo em baralho: nenhuma letra se repete até passarem todas, as últimas respostas saem por último e as opções erradas mudam a cada rodada
+
 ## 1.0.3 (2026-12-03)
 - B, C, P, D, T, G, Q e K agora fazem o som da consoante (estouro + vogalzinha) no lugar de falar uma palavra. C, Q e K têm o mesmo som
 - Vogais sem tremido: tirei o vibrato da voz sintética (E, O, A, M e N oscilavam entre 8% e 21% e agora ficam abaixo de 2%)

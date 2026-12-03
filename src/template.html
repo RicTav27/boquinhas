@@ -53,7 +53,6 @@ h1 small{display:block;font-size:14px;font-weight:400;color:#7a5a5e;margin-top:3
 .tile .ltr span{font-weight:400;font-size:32px;margin-left:2px}
 .tile .emo{font-size:34px;line-height:1.1}
 .tile .ono{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:11.5px;font-weight:700;letter-spacing:.5px;color:#7a5a5e;text-transform:uppercase;line-height:1.1}
-.tile .seen{position:absolute;top:4px;right:6px;font-size:13px}
 .tile.v{border-color:#e0b400;background:#fffbe6;box-shadow:0 5px 0 #b38f00}
 /* bottom nav */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #f1e3c4;display:flex;justify-content:center;gap:6px;
@@ -141,6 +140,18 @@ details.tip p{margin:8px 0 2px;font-size:16.5px;line-height:1.4}
 @media (prefers-reduced-motion:reduce){.wind path,.buzz{animation:none}}
 /* iPhone/iPad/Android: texto, toque e área segura (mesmo esquema do MedPrumo) */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.installbar{width:100%;display:flex;align-items:center;gap:12px;text-align:left;margin:2px 0 4px;padding:12px 16px;border-radius:20px;background:var(--amarelo);border:3px solid #c9a300;box-shadow:0 5px 0 #9c7f00;min-height:64px}
+.installbar:active{transform:translateY(4px);box-shadow:0 1px 0 #9c7f00}
+.installbar .e{font-size:30px;line-height:1}
+.installbar b{display:block;font-family:"Baloo","Andika",sans-serif;font-size:19px;line-height:1.1}
+.installbar small{display:block;font-size:13.5px;color:#4a3a00;margin-top:2px}
+.installbar[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(43,12,16,.55);display:flex;align-items:flex-end;justify-content:center;padding:0 0 env(safe-area-inset-bottom)}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;background:var(--paper);border-radius:28px 28px 0 0;padding:22px 20px 20px;border:4px solid var(--navy);border-bottom:0}
+@media (min-width:640px){.modal{align-items:center}.mbox{border-radius:28px;border-bottom:4px solid var(--navy)}}
+.mbox h2{font-family:"Baloo","Andika",sans-serif;font-size:22px;margin:0 40px 8px 0;color:var(--navy-d)}
+.mclose{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:20px;font-weight:700}
 button,.tile,.opt,.word,summary{touch-action:manipulation;-webkit-touch-callout:none}
 .app{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 nav.tabs{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
@@ -164,6 +175,7 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
     </header>
 
     <section class="view on" id="v-letras">
+      <button class="installbar" id="bInstallHome" hidden><span class="e">📲</span><span><b>Instalar na tela de início</b><small>Abre como app, até sem internet</small></span></button>
       <div class="sec-title">🌈 Vogais</div>
       <div class="grid" id="g-vog"></div>
       <div class="sec-title">🧩 Consoantes</div>
@@ -262,6 +274,11 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
   <button data-v="jogo"><b>🎯</b>Jogo</button>
   <button data-v="pais"><b>👨‍👩‍👧</b>Pais</button>
 </nav>
+<div class="modal" id="instModal" hidden role="dialog" aria-modal="true" aria-label="Instalar na tela de início">
+  <div class="mbox"><button class="mclose" id="instX" aria-label="Fechar">✕</button>
+    <h2>📲 Instalar na tela de início</h2><div class="inst" id="instM"></div>
+    <button class="btn wide" id="instOk">Entendi</button></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -352,8 +369,12 @@ const L=[
   tip:"Dentes juntinhos, sorriso e voz ligada, como a abelha: zzzz.",syl:["za","ze","zi","zo","zu"],words:["zebra","zero","azul"]},
  {id:"l",up:"L",lo:"l",emo:"🎤",ono:"Llll… lá lá lá",short:"Lá lá lá",say:"Lá, lá, lá!",sub:"Cantando",name:"éle",pose:"l",syn:"l",voz:1,
   tip:"A ponta da língua encosta atrás dos dentes de cima, com a boca aberta: llll, lá lá lá.",syl:["la","le","li","lo","lu"],words:["lua","leão","lata"]},
+ {id:"l2",up:"L",syn:"u",lo:"l",emo:"☀️",ono:"Uuuu… sol",short:"Som de U",say:null,sub:"L no fim da sílaba: som de U",name:"éle",pose:"u",voz:1,
+  tip:"No fim da sílaba, o L soa como U: sol, papel, Brasil. Boca em biquinho, sem encostar a língua.",words:["sol","papel","anel"]},
  {id:"s",up:"S",lo:"s",emo:"🐍",ono:"Sssss",say:null,sub:"Cobra",name:"ésse",pose:"s",syn:"s",ar:1,
   tip:"Dentes juntinhos, sorriso, e sopre sem voz, como a cobra: ssss.",syl:["sa","se","si","so","su"],words:["sapo","sol","sino"]},
+ {id:"s2",up:"S",syn:"z",lo:"s",emo:"🏠",ono:"Zzzz… casa",short:"Som de Z",say:null,sub:"S entre vogais: som de Z",name:"ésse",pose:"s",voz:1,ar:1,
+  tip:"Quando o S fica entre duas vogais, ele ganha voz e vira Z: casa, mesa. Sinta a garganta vibrar.",syl:["asa","ese","isi","oso","usu"],sylSay:["asa","ezê","izi","ozo","uzu"],words:["casa","mesa","rosa"]},
  {id:"r1",up:"R",lo:"r",emo:"🐕",ono:"Rrrrr!",say:null,sub:"R forte: cachorro bravo",name:"érre",pose:"rr",syn:"rr",voz:1,
   tip:"Som forte, lá do fundo da garganta, como o cachorro rosnando. É o R de rato e de carro.",syl:["ra","re","ri","ro","ru"],words:["rato","rua","carro"]},
  {id:"r2",up:"R",lo:"r",emo:"🐈",ono:"Rrrrr…",say:"arara",sub:"R fraquinho: gatinho",name:"érre",pose:"r",syn:"r",voz:1,trill:1,
@@ -364,6 +385,8 @@ const L=[
   tip:"Lábios fechados e, de uma vez, abra com a voz ligada: b! Bum!",syl:["ba","be","bi","bo","bu"],words:["bola","boca","bebê"]},
  {id:"c",up:"C",syn:"k",lo:"c",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Ovo quebrando",name:"cê",stop:["k","eh"],
   tip:"A parte de trás da língua sobe e solta o ar, sem voz: c! Com A, O e U: ca, co, cu.",syl:["ca","co","cu"],words:["casa","copo","cubo"]},
+ {id:"c2",up:"C",syn:"s",lo:"c",emo:"🧅",ono:"Ssss… cê-cê",short:"Som de S",say:null,sub:"C suave: com E e I vira som de S",name:"cê",pose:"s",ar:1,
+  tip:"Com E e I, o C muda de som e fica igual ao S: ce, ci. Dentes juntinhos e sopre sem voz.",syl:["ce","ci"],words:["cebola","cinema","cenoura"]},
  {id:"p",up:"P",syn:"p",lo:"p",emo:"🎈",ono:"Ploc!",say:"Plóc!",sub:"Bola de chiclete",name:"pê",stop:["m","oh"],
   tip:"Lábios fechados e solte o ar de uma vez, sem voz: p! Plóc!",syl:["pa","pe","pi","po","pu"],words:["pato","pipa","pé"]},
  {id:"d",up:"D",syn:"d",lo:"d",emo:"🔔",ono:"Ding dong",say:"Dim, dom!",sub:"Campainha",name:"dê",stop:["n","i"],voz:1,
@@ -372,6 +395,8 @@ const L=[
   tip:"Ponta da língua atrás dos dentes de cima e solte o ar sem voz: t!",syl:["ta","te","ti","to","tu"],words:["tatu","teto","tomate"]},
  {id:"g",up:"G",syn:"g",lo:"g",emo:"🥤",ono:"Glu-glu",say:"Glu, glu!",sub:"Bebendo água",name:"gê",stop:["k","u"],voz:1,
   tip:"O fundo da língua sobe e solta com a voz ligada, como quem bebe água: g! Com A, O e U: ga, go, gu.",syl:["ga","go","gu"],words:["gato","gola","galinha"]},
+ {id:"g2",up:"G",syn:"j",lo:"g",emo:"🦒",ono:"Jjjj… gê-gê",short:"Som de J",say:null,sub:"G suave: com E e I vira som de J",name:"gê",pose:"x",voz:1,ar:1,
+  tip:"Com E e I, o G muda de som e fica igual ao J: ge, gi. Biquinho, dentes juntinhos e sopre com voz.",syl:["ge","gi"],words:["gelo","girafa","gema"]},
  {id:"q",up:"Q",syn:"k",lo:"q",emo:"🦆",ono:"Quá-quá",say:"Quá, quá!",sub:"Pato",name:"quê",stop:["k","u","a"],
   tip:"O Q quase sempre vem com U: qua, que, qui. Fundo da língua sobe, depois biquinho.",syl:["qua","que","qui"],words:["queijo","quati","quadro"]},
  {id:"h",up:"H",lo:"h",emo:"🔇",ono:"Sem som",say:"O H sozinho não tem som!",sub:"Letra silenciosa",name:"agá",silent:1,
@@ -734,10 +759,9 @@ function speakWord(M,w){
 /* ============ TELA ============ */
 const $=s=>document.querySelector(s);
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600);}
-let SEEN={};try{SEEN=JSON.parse(localStorage.getItem("bq_seen")||"{}");}catch(e){}
-function markSeen(id){SEEN[id]=1;try{localStorage.setItem("bq_seen",JSON.stringify(SEEN));}catch(e){}}
+try{localStorage.removeItem("bq_seen");}catch(e){}   // versões antigas marcavam as letras já vistas
 function tileHTML(c,i){return `<button class="tile ${VOG.has(c.up)?"v":""}" data-i="${i}" aria-label="Letra ${c.up}, ${c.sub}">
-  ${SEEN[c.id]?'<span class="seen">✅</span>':""}<div class="ltr">${c.up}<span>${c.lo}</span></div><div class="emo">${c.emo}</div><div class="ono">${c.short||c.ono}</div></button>`;}
+  <div class="ltr">${c.up}<span>${c.lo}</span></div><div class="emo">${c.emo}</div><div class="ono">${c.short||c.ono}</div></button>`;}
 function renderGrid(){
   $("#g-vog").innerHTML=L.map((c,i)=>VOG.has(c.up)?tileHTML(c,i):"").join("");
   $("#g-con").innerHTML=L.map((c,i)=>VOG.has(c.up)?"":tileHTML(c,i)).join("");
@@ -770,7 +794,6 @@ function openCard(i,auto=true){
   $("#dBadges").innerHTML=b.join("");
   const up=c.lo;
   $("#dWords").innerHTML=c.words.map(w=>{const i=w.toLowerCase().indexOf(up);return `<button class="word" data-w="${w}">${i===0?`<b>${w[0]}</b>${w.slice(1)}`:w}</button>`;}).join("");
-  markSeen(c.id);
   animate(DM,[{p:REST,d:200}]);
   if(auto) setTimeout(()=>playSound(DM,c),350);
 }
@@ -817,12 +840,27 @@ let ROUND=null,GT=[];
 const gameOn=()=>$('#v-jogo').classList.contains('on')&&!document.body.classList.contains('show-detail');
 function gLater(f,ms){GT.push(setTimeout(()=>{if(gameOn())f();},ms));}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* Sorteio em baralho: embaralha todas as letras e vai tirando uma por rodada. Nenhuma letra volta antes de passarem todas.
+   As opções erradas também evitam as da rodada anterior. O baralho fica guardado, então continua de onde parou. */
+let DECK=[],RECENT=[],LASTOPT=[];
+try{DECK=JSON.parse(localStorage.getItem("bq_deck")||"[]");RECENT=JSON.parse(localStorage.getItem("bq_recent")||"[]");LASTOPT=JSON.parse(localStorage.getItem("bq_lastopt")||"[]");}catch(e){}
+const saveDeck=()=>{try{localStorage.setItem("bq_deck",JSON.stringify(DECK));localStorage.setItem("bq_recent",JSON.stringify(RECENT));localStorage.setItem("bq_lastopt",JSON.stringify(LASTOPT));}catch(e){}};
+function gamePool(){const m=new Map();L.filter(c=>!c.silent&&!["w","y","k","q","a2","e2","o2","c2","g2","s2","l2"].includes(c.id)).forEach(c=>{if(!m.has(c.up))m.set(c.up,[]);m.get(c.up).push(c);});return m;}
+function pickRound(){
+  const m=gamePool();
+  DECK=DECK.filter(u=>m.has(u));
+  if(!DECK.length){const all=[...m.keys()];DECK=[...shuffle(all.filter(u=>RECENT.includes(u))),...shuffle(all.filter(u=>!RECENT.includes(u)))];} // baralho novo: as últimas 4 respostas ficam no fim (saem por último)
+  const up=DECK.pop(),vars=m.get(up),ans=vars[Math.random()*vars.length|0];
+  let cand=shuffle([...m.keys()].filter(u=>u!==up)).map(u=>{const v=m.get(u);return v[Math.random()*v.length|0];}).filter(c=>!(c.syn&&c.syn===ans.syn));
+  const fresh=cand.filter(c=>!LASTOPT.includes(c.up));
+  const others=(fresh.length>=2?fresh:cand).slice(0,2);
+  const opts=shuffle([ans,...others]);
+  RECENT=[up,...RECENT].slice(0,4);LASTOPT=opts.map(o=>o.up);saveDeck();
+  return {ans,opts,done:false};
+}
 function newRound(){
   $("#stars").textContent=`⭐ ${STARS}`;$("#gfb").textContent="";
-  const pool=L.filter(c=>!c.silent&&!["w","y","k","q","a2","e2","o2"].includes(c.id));
-  const ans=pool[Math.random()*pool.length|0];
-  const others=shuffle(pool.filter(c=>c.up!==ans.up&&!(c.syn&&c.syn===ans.syn))).reduce((acc,c)=>{if(!acc.some(x=>x.up===c.up))acc.push(c);return acc;},[]).slice(0,2);
-  ROUND={ans,opts:shuffle([ans,...others]),done:false};
+  ROUND=pickRound();const ans=ROUND.ans;
   $("#gopts").innerHTML=ROUND.opts.map((c,i)=>`<button class="opt" data-i="${i}">${c.up}${c.lo}</button>`).join("");
   gLater(()=>playSound(GM,ans),300);
 }
@@ -840,8 +878,7 @@ let INSTALL_EVT=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL_EVT=e;renderInst();});
 addEventListener("appinstalled",()=>{INSTALL_EVT=null;renderInst();});
 const isInstalled=()=>(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
-function renderInst(){
-  const el=$("#inst");if(!el)return;
+function instBody(){
   const ua=UA,inapp=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|Line\/|GSA\/|; wv\)/.test(ua);
   const sv=+(ua.match(/Version\/(\d+)/)||[])[1]||0,old=IOS&&sv>0&&sv<26;
   const ol=a=>"<ol>"+a.map(x=>`<li>${x}</li>`).join("")+"</ol>";
@@ -858,18 +895,35 @@ function renderInst(){
     return ol(["Toque no menu <b>⋮</b>, no canto de cima","Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>","Confirme em <b>Instalar</b>"]);
   };
   let h="";
-  if(window.self!==window.top) h+='<div class="warn">Aqui dentro do Claude não dá para instalar. Abra o link do site do app no Safari (iPhone/iPad) ou no Chrome (Android).</div>';
+  if(window.self!==window.top) h+='<div class="warn">Aqui dentro do Claude não dá para instalar. Abra o endereço do app no Safari (iPhone/iPad) ou no Chrome (Android): <a href="https://rictav27.github.io/boquinhas/" target="_blank" rel="noopener">rictav27.github.io/boquinhas</a></div>';
   else if(isInstalled()) h+='<div class="warn" style="background:#d9f7e6;border-color:#3bb273">✅ O app já está instalado neste aparelho.</div>';
   else if(inapp) h+=`<div class="warn">Este link abriu dentro de outro app. Toque em <b>•••</b> e escolha <b>Abrir no ${IOS?"Safari":"navegador"}</b>. Depois siga os passos.</div>`;
-  if(INSTALL_EVT&&!isInstalled()) h+='<button class="btn big wide" id="bInstall"><span class="e">📲</span> Instalar agora</button>';
   const mine=IOS?"ios":ANDROID?"and":"pc";
   const T={ios:["🍎 iPhone e iPad",ios],and:["🤖 Android",and],pc:["💻 Computador",()=>ol(["No Chrome ou Edge, clique no ícone de instalar na barra de endereço","Clique em <b>Instalar</b>"])]};
   h+=`<p><b>${T[mine][0]}</b></p>`+T[mine][1]();
   h+='<details class="more"><summary>Outros aparelhos</summary>'+Object.keys(T).filter(k=>k!==mine).map(k=>`<p><b>${T[k][0]}</b></p>`+(k==="ios"?ol(["No <b>Safari</b>, toque em <b>Compartilhar</b> (no iOS 26: <b>•••</b> → Compartilhar)","Toque em <b>Adicionar à Tela de Início</b>","Toque em <b>Adicionar</b>"]):T[k][1]())).join("")+"</details>";
   h+="<p>Depois de instalado, os sons das letras funcionam <b>sem internet</b>.</p>";
-  el.innerHTML=h;
-  const bi=$("#bInstall");if(bi)bi.onclick=async()=>{try{INSTALL_EVT.prompt();await INSTALL_EVT.userChoice;}catch(e){}INSTALL_EVT=null;renderInst();};
+  return h;
 }
+const inFrame=()=>window.self!==window.top;
+function renderInst(){
+  const el=$("#inst");
+  if(el) el.innerHTML=(INSTALL_EVT&&!isInstalled()?'<button class="btn big wide" id="bInstall"><span class="e">📲</span> Instalar agora</button>':"")+instBody();
+  const bi=$("#bInstall");if(bi)bi.onclick=askInstall;
+  const hb=$("#bInstallHome");if(hb)hb.hidden=!inFrame()&&isInstalled();   // some quando o app já está instalado
+}
+async function askInstall(){
+  if(INSTALL_EVT&&!inFrame()&&!isInstalled()){ // Android/Chrome/Edge: abre o pedido de instalar do próprio navegador
+    try{INSTALL_EVT.prompt();await INSTALL_EVT.userChoice;}catch(e){}
+    INSTALL_EVT=null;renderInst();return;
+  }
+  $("#instM").innerHTML=instBody();$("#instModal").hidden=false;$("#instOk").focus();   // iPhone/iPad e outros: passo a passo
+}
+const closeInst=()=>{$("#instModal").hidden=true;};
+$("#bInstallHome").onclick=askInstall;
+$("#instX").onclick=closeInst;$("#instOk").onclick=closeInst;
+$("#instModal").addEventListener("click",e=>{if(e.target.id==="instModal")closeInst();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#instModal").hidden)closeInst();});
 renderInst();
 
 /* ============ TESTE DE SOM ============ */

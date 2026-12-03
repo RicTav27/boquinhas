@@ -10,7 +10,7 @@ Baseado no chaveiro do alfabeto do 1º ano. Funciona no celular, no tablet e no 
 **Abrir o app:** https://rictav27.github.io/boquinhas/
 
 ## O que tem
-- As 30 fichas do chaveiro, na mesma ordem, com letra de forma e cursiva
+- As 30 fichas do chaveiro, na mesma ordem, com letra de forma e cursiva, mais 4 fichas de sons extras (C suave, G suave, S com som de Z e L com som de U)
 - Boca animada (lábios, dentes, língua, ar e nariz) para cada som
 - Botões: Som, Barulhinho, Nome, Sílabas e palavras de exemplo
 - Dica para os pais em cada letra, modo Devagar e Espelho (câmera frontal)
