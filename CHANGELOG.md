@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 (2026-12-03)
+- B, C, P, D, T, G, Q e K agora fazem o som da consoante (estouro + vogalzinha) no lugar de falar uma palavra. C, Q e K têm o mesmo som
+- Vogais sem tremido: tirei o vibrato da voz sintética (E, O, A, M e N oscilavam entre 8% e 21% e agora ficam abaixo de 2%)
+- Jogo não mistura mais letras com o mesmo som
+
 ## 1.0.2 (2026-12-03)
 - Licença CC BY-NC-SA 4.0: uso livre sem fins comerciais, proibido vender. Arquivos LICENSE e NOTICE.md, licenças das fontes e aviso no rodapé do app
 

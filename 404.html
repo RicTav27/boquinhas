@@ -212,7 +212,7 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
           <li>Feche e abra o app de novo depois de uma ligação.</li>
         </ul></details>
         <p id="voiceinfo" style="color:#7a5a5e;font-size:14px;margin-top:12px"></p>
-        <p style="color:#7a5a5e;font-size:13px;margin-top:6px">Colégio IPE, Boquinhas ABC versão 1.0.2</p>
+        <p style="color:#7a5a5e;font-size:13px;margin-top:6px">Colégio IPE, Boquinhas ABC versão 1.0.3</p>
         <p style="color:#7a5a5e;font-size:13px;margin-top:4px">Uso livre e gratuito. É proibido vender ou usar para ganhar dinheiro (licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>).</p>
       </div>
     </section>
@@ -294,6 +294,12 @@ const POSE={
    Chiados: ruído filtrado. Com voz (Z, V, J): o chiado pulsa no ritmo da voz, que se ouve até no alto-falante do celular. */
 const V=(...F)=>({voice:1,F});
 const SYN={
+  p:{stop:{voiced:0,bt:"lowpass",bf:1400,bq:.7,bg:.55,bd:.02,asp:.05,asg:.22,f2:900,f3:2400}},
+  b:{stop:{voiced:1,pre:.1,bt:"lowpass",bf:1200,bq:.7,bg:.25,bd:.012,f2:900,f3:2400}},
+  t:{stop:{voiced:0,bt:"bandpass",bf:4800,bq:.9,bg:.55,bd:.018,asp:.055,asg:.22,f2:1800,f3:2900}},
+  d:{stop:{voiced:1,pre:.1,bt:"bandpass",bf:4200,bq:.9,bg:.25,bd:.01,f2:1750,f3:2800}},
+  k:{stop:{voiced:0,bt:"bandpass",bf:2300,bq:2.5,bg:.8,bd:.028,asp:.065,asg:.22,f2:2000,f3:2800}},
+  g:{stop:{voiced:1,pre:.1,bt:"bandpass",bf:2200,bq:2.5,bg:.3,bd:.015,f2:2000,f3:2800}},
   a: V([850,90],[1450,110],[2750,170],[3600,250]),
   an:{voice:1,F:[[260,120],[650,150],[1350,160],[2700,220]],nasal:1},
   e: V([450,80],[2250,120],[2950,180],[3700,250]),
@@ -354,23 +360,23 @@ const L=[
   tip:"A ponta da língua bate de leve atrás dos dentes de cima. É o R do meio da palavra: arara, barata.",syl:["ara","ere","iri","oro","uru"],sylSay:["ára","éri","íri","óro","úru"],words:["arara","barata","pera"]},
  {id:"x",up:"X",lo:"x",emo:"🤫",ono:"Xxxxx!",say:"Xiiiiu!",sub:"Silêncio!",name:"xis",pose:"x",syn:"x",ar:1,
   tip:"Biquinho com os dentes juntinhos. Sopre sem voz, como quem pede silêncio: xxxx.",syl:["xa","xe","xi","xo","xu"],words:["xícara","peixe","xadrez"]},
- {id:"b",up:"B",lo:"b",emo:"💣",ono:"Bbbboom!",say:"Bum!",sub:"Bomba",name:"bê",stop:["m","u"],voz:1,
+ {id:"b",up:"B",syn:"b",lo:"b",emo:"💣",ono:"Bbbboom!",say:"Bum!",sub:"Bomba",name:"bê",stop:["m","u"],voz:1,
   tip:"Lábios fechados e, de uma vez, abra com a voz ligada: b! Bum!",syl:["ba","be","bi","bo","bu"],words:["bola","boca","bebê"]},
- {id:"c",up:"C",lo:"c",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Ovo quebrando",name:"cê",stop:["k","eh"],
+ {id:"c",up:"C",syn:"k",lo:"c",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Ovo quebrando",name:"cê",stop:["k","eh"],
   tip:"A parte de trás da língua sobe e solta o ar, sem voz: c! Com A, O e U: ca, co, cu.",syl:["ca","co","cu"],words:["casa","copo","cubo"]},
- {id:"p",up:"P",lo:"p",emo:"🎈",ono:"Ploc!",say:"Plóc!",sub:"Bola de chiclete",name:"pê",stop:["m","oh"],
+ {id:"p",up:"P",syn:"p",lo:"p",emo:"🎈",ono:"Ploc!",say:"Plóc!",sub:"Bola de chiclete",name:"pê",stop:["m","oh"],
   tip:"Lábios fechados e solte o ar de uma vez, sem voz: p! Plóc!",syl:["pa","pe","pi","po","pu"],words:["pato","pipa","pé"]},
- {id:"d",up:"D",lo:"d",emo:"🔔",ono:"Ding dong",say:"Dim, dom!",sub:"Campainha",name:"dê",stop:["n","i"],voz:1,
+ {id:"d",up:"D",syn:"d",lo:"d",emo:"🔔",ono:"Ding dong",say:"Dim, dom!",sub:"Campainha",name:"dê",stop:["n","i"],voz:1,
   tip:"Ponta da língua atrás dos dentes de cima e solte com a voz ligada: d!",syl:["da","de","di","do","du"],words:["dado","dedo","dente"]},
- {id:"t",up:"T",lo:"t",emo:"🚪",ono:"Toc-toc",say:"Tóc, tóc!",sub:"Batendo na porta",name:"tê",stop:["n","oh"],
+ {id:"t",up:"T",syn:"t",lo:"t",emo:"🚪",ono:"Toc-toc",say:"Tóc, tóc!",sub:"Batendo na porta",name:"tê",stop:["n","oh"],
   tip:"Ponta da língua atrás dos dentes de cima e solte o ar sem voz: t!",syl:["ta","te","ti","to","tu"],words:["tatu","teto","tomate"]},
- {id:"g",up:"G",lo:"g",emo:"🥤",ono:"Glu-glu",say:"Glu, glu!",sub:"Bebendo água",name:"gê",stop:["k","u"],voz:1,
+ {id:"g",up:"G",syn:"g",lo:"g",emo:"🥤",ono:"Glu-glu",say:"Glu, glu!",sub:"Bebendo água",name:"gê",stop:["k","u"],voz:1,
   tip:"O fundo da língua sobe e solta com a voz ligada, como quem bebe água: g! Com A, O e U: ga, go, gu.",syl:["ga","go","gu"],words:["gato","gola","galinha"]},
- {id:"q",up:"Q",lo:"q",emo:"🦆",ono:"Quá-quá",say:"Quá, quá!",sub:"Pato",name:"quê",stop:["k","u","a"],
+ {id:"q",up:"Q",syn:"k",lo:"q",emo:"🦆",ono:"Quá-quá",say:"Quá, quá!",sub:"Pato",name:"quê",stop:["k","u","a"],
   tip:"O Q quase sempre vem com U: qua, que, qui. Fundo da língua sobe, depois biquinho.",syl:["qua","que","qui"],words:["queijo","quati","quadro"]},
  {id:"h",up:"H",lo:"h",emo:"🔇",ono:"Sem som",say:"O H sozinho não tem som!",sub:"Letra silenciosa",name:"agá",silent:1,
   tip:"No começo da palavra o H não tem som. A boca já faz a vogal que vem depois: hora, hipopótamo.",syl:["ha","he","hi","ho","hu"],words:["hora","hipopótamo","hoje"]},
- {id:"k",up:"K",lo:"k",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Igual ao C de casa",name:"cá",stop:["k","eh"],
+ {id:"k",up:"K",syn:"k",lo:"k",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Igual ao C de casa",name:"cá",stop:["k","eh"],
   tip:"O K tem o mesmo som do C de casa: k! Aparece em nomes e palavras de outras línguas.",syl:["ka","ke","ki","ko","ku"],words:["kiwi","karatê","Kátia"]},
  {id:"w",up:"W",lo:"w",emo:"📣",ono:"Uuuuu!",say:"Uh!",sub:"Som de U (às vezes de V)",name:"dáblio",pose:"u",syn:"u",voz:1,
   tip:"O W costuma ter som de U, como em web. Em alguns nomes vira V, como em Wagner.",words:["web","Wilson","Wagner"]},
@@ -524,7 +530,7 @@ document.addEventListener("visibilitychange",()=>{
   else{try{speechSynthesis.cancel();}catch(e){}if(SILENT)SILENT.pause();}
 });
 function noiseBuf(c){const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
-let GLOT=null;
+let GLOT=null,F0A=224,F0B=214;
 function glottal(c){ // pulso da voz: harmônicos caindo ~1/n
   const n=64,re=new Float32Array(n),im=new Float32Array(n);
   for(let k=1;k<n;k++) im[k]=Math.pow(k,-1.05)*(k%2?1:.92);
@@ -538,7 +544,39 @@ function tract(c,src,F){ // cascata (IIR) ou, em aparelho antigo, bandas em para
   if(c.createIIRFilter){let n=src;F.forEach(([f,bw])=>{const r=reson(c,f,bw);n.connect(r);n=r;});return n;}
   const sum=c.createGain();F.forEach(([f,bw],i)=>{const b=c.createBiquadFilter();b.type="bandpass";b.frequency.value=f;b.Q.value=f/bw;const g=c.createGain();g.gain.value=[1,.6,.3,.15,.1][i]*(f/400);src.connect(b);b.connect(g);g.connect(sum);});return sum;
 }
+/* Consoantes que explodem (P T K / B D G): fechamento, estouro (barulho filtrado), sopro (só nas sem voz) e uma vogalzinha "a" curta.
+   Cada uma soa diferente pelo estouro: P grave e fraco, T agudo, K no meio. B D G têm o "zumbido" da voz antes do estouro. */
+function buildStop(c,s,t0,dur,out,nb){
+  const P=s.stop,reps=2,step=dur/reps;
+  const wave=(GLOT&&GLOT.ctx===c)?GLOT.w:(GLOT={ctx:c,w:glottal(c)}).w;
+  const noise=()=>{const n=c.createBufferSource();n.buffer=nb;n.loop=true;return n;};
+  for(let r=0;r<reps;r++){
+    const T=t0+.03+r*step,clos=P.voiced?.09:.075,tb=T+clos,vot=P.voiced?.012:P.asp,tv=tb+vot,vd=.27;
+    if(P.voiced){ // zumbido da voz durante o fechamento
+      const o=c.createOscillator();o.setPeriodicWave(wave);o.frequency.value=205;
+      const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=520;
+      const g=c.createGain();g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(P.pre,T+.03);g.gain.setValueAtTime(P.pre,tb);g.gain.linearRampToValueAtTime(0,tb+.02);
+      o.connect(lp);lp.connect(g);g.connect(out);o.start(T);o.stop(tb+.03);
+    }
+    {const n=noise(),f=c.createBiquadFilter();f.type=P.bt;f.frequency.value=P.bf;f.Q.value=P.bq;
+      const g=c.createGain();g.gain.setValueAtTime(0,tb-.002);g.gain.linearRampToValueAtTime(P.bg,tb);g.gain.exponentialRampToValueAtTime(.001,tb+P.bd);
+      n.connect(f);f.connect(g);g.connect(out);n.start(tb-.005,Math.random()*1.5);n.stop(tb+.08);}
+    // vogalzinha: voz + sopro passando pelas ressonâncias, que deslizam do ponto da consoante até o "a"
+    const src=c.createGain();
+    const o=c.createOscillator();o.setPeriodicWave(wave);o.frequency.setValueAtTime(F0A,tv);o.frequency.linearRampToValueAtTime(F0B-8,tv+vd);
+    const vg=c.createGain();vg.gain.setValueAtTime(0,tv-.004);vg.gain.linearRampToValueAtTime(1,tv+.022);vg.gain.setValueAtTime(1,tv+vd-.09);vg.gain.linearRampToValueAtTime(0,tv+vd);
+    o.connect(vg);vg.connect(src);o.start(tv-.01);o.stop(tv+vd+.02);
+    if(!P.voiced){const n=noise(),hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=900;const g=c.createGain();
+      g.gain.setValueAtTime(P.asg,tb);g.gain.setValueAtTime(P.asg,tv);g.gain.linearRampToValueAtTime(0,tv+.05);n.connect(hp);hp.connect(g);g.connect(src);n.start(tb,Math.random()*1.5);n.stop(tv+.08);}
+    const sum=c.createGain();
+    [[300,560,90,1],[P.f2,1400,130,.6],[P.f3,2650,200,.28]].forEach(([a,b,bw,gn])=>{
+      const bp=c.createBiquadFilter();bp.type="bandpass";bp.Q.value=b/bw;bp.frequency.setValueAtTime(a,tv);bp.frequency.linearRampToValueAtTime(b,tv+.06);
+      const g=c.createGain();g.gain.value=gn*(b/400);src.connect(bp);bp.connect(g);g.connect(sum);});
+    const rad=c.createBiquadFilter();rad.type="highpass";rad.frequency.value=260;rad.Q.value=.6;sum.connect(rad);rad.connect(out);
+  }
+}
 function build(c,s,t0,dur,out,nb){
+  if(s.stop) return buildStop(c,s,t0,dur,out,nb);
   const T1=t0+dur+.05;
   const env=c.createGain();env.gain.setValueAtTime(0,t0);env.gain.linearRampToValueAtTime(1,t0+.08);
   env.gain.setValueAtTime(1,t0+dur-.16);env.gain.linearRampToValueAtTime(0,t0+dur);
@@ -549,14 +587,13 @@ function build(c,s,t0,dur,out,nb){
   let f0=null;
   if(s.voice){
     const o=c.createOscillator();try{o.setPeriodicWave(GLOT&&GLOT.ctx===c?GLOT.w:(GLOT={ctx:c,w:glottal(c)}).w);}catch(e){o.type="sawtooth";}
-    // melodia natural: começa um pouco mais alta e desce
-    o.frequency.setValueAtTime(240,t0);o.frequency.linearRampToValueAtTime(212,t0+dur);
-    const vib=c.createOscillator();vib.frequency.value=5.3;const vg=c.createGain();vg.gain.value=2.5;vib.connect(vg);vg.connect(o.frequency);
-    vib.start(t0);vib.stop(T1);o.start(t0);o.stop(T1);f0=o;
+    // tom firme, sem vibrato (vibrato fazia o volume tremer); desce só um pouquinho
+    o.frequency.setValueAtTime(F0A,t0);o.frequency.linearRampToValueAtTime(F0B,t0+dur);
+    o.start(t0);o.stop(T1);f0=o;
     const src=c.createGain();src.gain.value=1;o.connect(src);
     // um pouco de sopro na voz (soa menos "robô")
     const asp=c.createBufferSource();asp.buffer=nb;asp.loop=true;const ah=c.createBiquadFilter();ah.type="highpass";ah.frequency.value=1500;
-    const ag=c.createGain();ag.gain.value=.035;asp.connect(ah);ah.connect(ag);ag.connect(src);asp.start(t0,Math.random());asp.stop(T1);
+    const ag=c.createGain();ag.gain.value=window.ASP===undefined?.035:window.ASP;asp.connect(ah);ah.connect(ag);ag.connect(src);asp.start(t0,Math.random());asp.stop(T1);
     let v=tract(c,src,s.F);
     // irradiação pela boca (+6 dB/oitava): tira o excesso de grave que o celular não toca
     const rad=c.createBiquadFilter();rad.type="highpass";rad.frequency.value=s.mur?420:260;rad.Q.value=.6;v.connect(rad);v=rad;
@@ -573,7 +610,7 @@ function build(c,s,t0,dur,out,nb){
     const g=c.createGain();g.gain.value=s.noise.g;n.connect(f);f.connect(g);
     if(s.pulse&&f0){ // chiado com voz: pulsa junto com cada batida da voz
       const pm=c.createGain();pm.gain.value=.45;const ps=c.createOscillator();ps.type="sine";
-      ps.frequency.setValueAtTime(240,t0);ps.frequency.linearRampToValueAtTime(212,t0+dur);
+      ps.frequency.setValueAtTime(F0A,t0);ps.frequency.linearRampToValueAtTime(F0B,t0+dur);
       const pd=c.createGain();pd.gain.value=.55;ps.connect(pd);pd.connect(pm.gain);ps.start(t0);ps.stop(T1);
       g.connect(pm);pm.connect(env);
     }else g.connect(env);
@@ -584,16 +621,18 @@ async function normFor(key){
   if(NORM[key]) return NORM[key];
   try{
     const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;const sr=44100;
-    const oc=new O(1,Math.round(sr*.6),sr);
+    const stp=!!SYN[key].stop,len=stp?1.6:.6;
+    const oc=new O(1,Math.round(sr*len),sr);
     // mede como um alto-falante pequeno de celular (quase nada abaixo de 400 Hz)
     const hp=oc.createBiquadFilter(),hp2=oc.createBiquadFilter();[hp,hp2].forEach(h=>{h.type="highpass";h.frequency.value=400;h.Q.value=.707;});
     hp.connect(hp2);hp2.connect(oc.destination);
-    build(oc,SYN[key],0,.6,hp,noiseBuf(oc));
+    build(oc,SYN[key],0,len,hp,noiseBuf(oc));
     const buf=await new Promise((res,rej)=>{const r=oc.startRendering();if(r&&r.then)r.then(res,rej);else oc.oncomplete=e=>res(e.renderedBuffer);});
     const d=buf.getChannelData(0);let s=0;const a=Math.round(sr*.12),b=Math.round(sr*.45);for(let i=a;i<b;i++)s+=d[i]*d[i];
-    const rms=Math.sqrt(s/(b-a))||.1;
+    let rms=Math.sqrt(s/(b-a))||.1;
+    if(stp){rms=0;const w=Math.round(sr*.04);for(let i=0;i+w<d.length;i+=w>>1){let q=0;for(let j=i;j<i+w;j++)q+=d[j]*d[j];rms=Math.max(rms,Math.sqrt(q/w));}} // trecho mais forte (a vogalzinha)
     // mesmo volume percebido no alto-falante do celular; F é naturalmente mais fraquinho
-    let target=.15; if(SYN[key].noise&&!SYN[key].voice) target=key==="f"?.11:.13;
+    let target=.15; if(SYN[key].noise&&!SYN[key].voice) target=key==="f"?.11:.13; if(stp) target=.17;
     NORM[key]=Math.min(60,target/rms);
   }catch(e){NORM[key]=1;}
   return NORM[key];
@@ -647,6 +686,7 @@ function seqFor(c){
 function playSound(M,c,done){
   stopAll();
   if(c.silent){M.hx.style.opacity=1;animate(M,seqFor(c),()=>{M.hx.style.opacity=0;done&&done();});speak("Psiu! O agá sozinho não tem som.");return;}
+  if(c.syn&&SYN[c.syn].stop){playStop(M,c,done);return;}
   if(c.syn){
     const dur=(SLOW?2.4:1.6);
     animate(M,[{p:POSE[c.pose],d:200,hold:0}],()=>{
@@ -656,6 +696,12 @@ function playSound(M,c,done){
   }else{ // oclusivas: fala o barulhinho junto com a boca
     speakAnim(M,c,c.say,done);
   }
+}
+function playStop(M,c,done){
+  const k=SLOW?1.8:1,dur=1.5*k,cl=POSE[c.stop[0]],vo=POSE.an,fr=[];
+  for(let i=0;i<2;i++) fr.push({p:cl,d:90,hold:50},{p:vo,d:60,hold:240},{p:REST,d:120,hold:190}); // 750 ms por repetição, no ritmo do som
+  setFx(M,c,true);playSyn(c.syn,dur);
+  animate(M,fr,()=>{setFx(M,c,false);done&&done();});
 }
 function speakAnim(M,c,text,done){
   stopAll();
@@ -773,9 +819,9 @@ function gLater(f,ms){GT.push(setTimeout(()=>{if(gameOn())f();},ms));}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 function newRound(){
   $("#stars").textContent=`⭐ ${STARS}`;$("#gfb").textContent="";
-  const pool=L.filter(c=>!c.silent&&!["w","y","k","a2","e2","o2"].includes(c.id));
+  const pool=L.filter(c=>!c.silent&&!["w","y","k","q","a2","e2","o2"].includes(c.id));
   const ans=pool[Math.random()*pool.length|0];
-  const others=shuffle(pool.filter(c=>c.up!==ans.up)).reduce((acc,c)=>{if(!acc.some(x=>x.up===c.up))acc.push(c);return acc;},[]).slice(0,2);
+  const others=shuffle(pool.filter(c=>c.up!==ans.up&&!(c.syn&&c.syn===ans.syn))).reduce((acc,c)=>{if(!acc.some(x=>x.up===c.up))acc.push(c);return acc;},[]).slice(0,2);
   ROUND={ans,opts:shuffle([ans,...others]),done:false};
   $("#gopts").innerHTML=ROUND.opts.map((c,i)=>`<button class="opt" data-i="${i}">${c.up}${c.lo}</button>`).join("");
   gLater(()=>playSound(GM,ans),300);
