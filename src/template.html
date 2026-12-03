@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boquinhas ABC</title>
+<meta name="theme-color" content="#8A2A33">
+<meta name="description" content="Sons das letras e o jeito da boca, para quem está aprendendo a ler.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://rictav27.github.io/boquinhas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boquinhas ABC Colégio IPE">
+<meta property="og:description" content="Ouça o som de cada letra e veja como a boca se mexe. Para quem está aprendendo a ler.">
+<meta property="og:image" content="https://rictav27.github.io/boquinhas/og-image.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boquinhas">
+<style>
+@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(data:font/woff2;base64,%%ANDIKA400%%) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700;font-display:swap;src:url(data:font/woff2;base64,%%ANDIKA700%%) format("woff2")}
+@font-face{font-family:"Baloo";font-weight:700;font-display:swap;src:url(data:font/woff2;base64,%%BALOO%%) format("woff2")}
+@font-face{font-family:"Cursiva";font-weight:400;font-display:swap;src:url(data:font/woff2;base64,%%PLAYWRITE%%) format("woff2")}
+:root{color-scheme:light;
+  --navy:#8A2A33;--navy-d:#4A1218;--ink:#2B0C10;--soft:#fff4d1;--paper:#FFFDF5;--amarelo:#FFD60A;
+  --pink:#ff6f91;--yellow:#ffc93c;--green:#3bb273;--sky:#4fb3ff;--orange:#ff9f43;--purple:#8b6cf6;
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"Andika",system-ui,sans-serif;color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(circle at 10% 0%,#fff3b8 0,transparent 40%),radial-gradient(circle at 100% 30%,#fbe3e5 0,transparent 35%);
+  -webkit-user-select:none;user-select:none;overscroll-behavior:none}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.app{max-width:980px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 2px 12px}
+.logo{width:58px;height:58px;flex:none;display:grid;place-items:center}
+.logo img{width:58px;height:58px;object-fit:contain}
+h1,.sec-title,.ono-big,.btn,.pill,nav.tabs button,.prose h2{font-family:"Baloo","Andika",sans-serif}
+h1{font-size:26px;margin:0;line-height:1.05;letter-spacing:.2px}
+h1 small{display:block;font-size:14px;font-weight:400;color:#7a5a5e;margin-top:3px}
+.sec-title{font-weight:700;font-size:18px;margin:18px 4px 10px;display:flex;align-items:center;gap:8px;color:var(--navy-d)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:12px}
+.tile{position:relative;background:#fff;border:4px solid var(--navy);border-radius:var(--r);padding:8px 6px 10px;text-align:center;
+  box-shadow:0 5px 0 var(--navy-d);transition:transform .12s;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--navy-d)}
+.tile .ltr{font-size:40px;font-weight:700;line-height:1}
+.tile .ltr span{font-weight:400;font-size:32px;margin-left:2px}
+.tile .emo{font-size:34px;line-height:1.1}
+.tile .ono{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:11.5px;font-weight:700;letter-spacing:.5px;color:#7a5a5e;text-transform:uppercase;line-height:1.1}
+.tile .seen{position:absolute;top:4px;right:6px;font-size:13px}
+.tile.v{border-color:#e0b400;background:#fffbe6;box-shadow:0 5px 0 #b38f00}
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #f1e3c4;display:flex;justify-content:center;gap:6px;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav.tabs button{flex:1;max-width:180px;padding:8px 4px;border-radius:16px;font-size:13px;font-weight:700;color:#6a7190;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button b{font-size:24px;line-height:1}
+nav.tabs button.on{background:var(--soft);color:var(--navy)}
+/* detail */
+.detail{display:none}
+/* telas baixas: a boca e o botão Som aparecem sem rolar */
+@media (max-height:740px) and (max-width:639px){.lprint{font-size:58px}.lcurs{font-size:32px;line-height:1.3}.emo-big{font-size:52px}.ono-big{font-size:19px}#dcard{padding:8px 12px}.dbar{margin-bottom:6px}#dmouth{aspect-ratio:auto;height:30vh;height:29svh}}
+.cnt-short{display:none}
+@media (max-width:350px){.cnt-long{display:none}.cnt-short{display:inline}.opt{font-size:34px}}
+/* jogo: as respostas cabem na tela sem rolar */
+body.tab-jogo header.top,body.tab-pais header.top{display:none}
+@media (max-height:760px){.game .mouthwrap{aspect-ratio:auto;height:26vh;height:25svh}}
+.game .sec-title{margin-top:6px}
+.show-detail .home,.show-detail nav.tabs{display:none}
+.show-detail .detail{display:block}
+.dbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pill{min-height:44px;white-space:nowrap;background:#fff;border:3px solid var(--navy);border-radius:999px;padding:8px 14px;font-weight:700;font-size:16px;box-shadow:0 3px 0 var(--navy-d);display:inline-flex;align-items:center;gap:6px}
+.pill:active{transform:translateY(3px);box-shadow:none}
+.pill.icon{width:48px;height:48px;padding:0;justify-content:center;font-size:22px}
+.count{font-weight:700;color:#7a5a5e;white-space:nowrap}
+.card{background:#fff;border:5px solid var(--navy);border-radius:30px;padding:14px;box-shadow:0 7px 0 var(--navy-d)}
+.cardgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:640px){.cardgrid{grid-template-columns:1fr 1.15fr;align-items:start}}
+.letters{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px}
+.lprint{font-size:84px;font-weight:700;line-height:.95}
+.lprint.lo{font-weight:400}
+.lcurs{font-family:"Cursiva",cursive;font-size:46px;line-height:1.4;color:var(--navy);text-align:right}
+.emo-big{font-size:74px;text-align:center;line-height:1}
+.ono-big{text-align:center;font-weight:700;font-size:22px;letter-spacing:1px;margin:4px 0 0;color:var(--navy-d)}
+.sub{text-align:center;color:#7a5a5e;font-size:15px;margin-top:2px}
+.mouthwrap{position:relative;background:linear-gradient(#fff6ef,#ffe6d6);border-radius:24px;overflow:hidden;aspect-ratio:300/210;border:3px solid #f3cdb5}
+.mouthwrap svg{width:100%;height:100%;display:block}
+.mouthwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+.mirror-on .mouthwrap video{display:block}
+.mirrorlab{position:absolute;left:10px;top:8px;background:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;display:none}
+.mirror-on .mirrorlab{display:block}
+.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 2px}
+.badge{font-size:13.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--navy-d)}
+.badge.off{background:#f2f2f2;color:#888}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.btn{border-radius:20px;padding:12px 10px;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;
+  background:#fff;border:3px solid var(--navy);box-shadow:0 4px 0 var(--navy-d)}
+.btn:active,.btn.playing{transform:translateY(4px);box-shadow:none}
+.btn.big{grid-column:1/-1;background:var(--amarelo);border-color:#c9a300;box-shadow:0 5px 0 #9c7f00;font-size:22px;min-height:70px}
+.btn .e{font-size:24px}
+.btn[hidden]{display:none}
+.words{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.word{background:var(--soft);border-radius:14px;padding:8px 12px;font-size:19px;font-weight:700}
+.word b{color:var(--pink)}
+.word:active{background:#ffe98a}
+details.tip{margin-top:14px;background:#fffaf0;border:2px dashed #e0c27a;border-radius:18px;padding:10px 14px}
+details.tip summary{font-weight:700;cursor:pointer;color:var(--navy-d)}
+details.tip p{margin:8px 0 2px;font-size:16.5px;line-height:1.4}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+.chip{min-height:44px;border:2px solid #e8cfa0;border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;background:#fff}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+/* game */
+.game{text-align:center}
+.game .card{max-width:520px;margin:0 auto}
+.stars{font-size:20px;font-weight:700;margin:6px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.opt{background:#fff;border:4px solid var(--navy);border-radius:22px;box-shadow:0 5px 0 var(--navy-d);font-size:58px;font-weight:700;padding:10px 0;line-height:1.1}
+.opt:active{transform:translateY(4px);box-shadow:none}
+.opt.ok{background:#d9f7e6;border-color:var(--green);box-shadow:0 5px 0 #23864f}
+.opt.no{animation:shake .35s;background:#ffe3e8;border-color:var(--pink)}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.feedback{min-height:34px;font-size:22px;font-weight:700;margin-top:10px}
+/* parents */
+.prose{background:#fff;border-radius:24px;padding:16px 18px;border:3px solid #f1e3c4;font-size:17px;line-height:1.45}
+.prose h2{font-size:20px;margin:16px 0 6px;color:var(--navy-d)}
+.prose h2:first-child{margin-top:0}
+.prose ul{padding-left:20px;margin:6px 0}
+.prose li{margin:4px 0}
+.view{display:none}.view.on{display:block}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.wind path{stroke-dasharray:14 10;animation:wind .5s linear infinite}
+@keyframes wind{to{stroke-dashoffset:-24}}
+.buzz{animation:buzz .09s linear infinite}
+@keyframes buzz{50%{transform:translateY(1.2px)}}
+@media (prefers-reduced-motion:reduce){.wind path,.buzz{animation:none}}
+/* iPhone/iPad/Android: texto, toque e área segura (mesmo esquema do MedPrumo) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,.tile,.opt,.word,summary{touch-action:manipulation;-webkit-touch-callout:none}
+.app{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+nav.tabs{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+@media (min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px}.tile{min-height:152px}.tile .ltr{font-size:50px}.tile .ltr span{font-size:40px}.tile .emo{font-size:42px}.tile .ono{font-size:13px}.lprint{font-size:100px}.lcurs{font-size:54px}.emo-big{font-size:86px}}
+@media (max-width:350px){.lprint{font-size:62px}.lcurs{font-size:34px}.emo-big{font-size:52px}.btn{font-size:15px;min-height:52px;padding:10px 6px}.btn .e{font-size:20px}.btn.big{font-size:19px;min-height:62px}.opt{font-size:42px}.card{padding:10px;border-width:4px}.pill{padding:7px 10px;font-size:14px}.pill.icon{width:44px;height:44px}h1{font-size:22px}.word{font-size:17px}}
+@media (max-height:500px) and (orientation:landscape){.mouthwrap{max-height:62vh;margin:0 auto}}
+.diag{margin-top:10px;background:#fffaf0;border:2px solid #f1e3c4;border-radius:16px;padding:10px 14px;font-size:15.5px;line-height:1.5;display:none}
+.diag.on{display:block}
+.inst ol{padding-left:22px;margin:6px 0}.inst li{margin:6px 0}
+.warn{background:#fff1c2;border:2px solid #e0b400;border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:700}
+.btn.wide{width:100%;margin-top:8px}
+details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--navy-d);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="home">
+    <header class="top">
+      <div class="logo"><img src="data:image/png;base64,%%LOGO%%" alt="IPE"></div>
+      <h1>Boquinhas ABC<small>Colégio IPE, 1º ano<br>Toque na letra: ouça o som e veja a boquinha</small></h1>
+    </header>
+
+    <section class="view on" id="v-letras">
+      <div class="sec-title">🌈 Vogais</div>
+      <div class="grid" id="g-vog"></div>
+      <div class="sec-title">🧩 Consoantes</div>
+      <div class="grid" id="g-con"></div>
+    </section>
+
+    <section class="view game" id="v-jogo">
+      <div class="sec-title" style="justify-content:center">🎯 Qual letra faz esse som?</div>
+      <div class="card">
+        <div class="stars" id="stars">⭐ 0</div>
+        <div class="mouthwrap" id="gmouth"></div>
+        <div class="actions" style="grid-template-columns:1fr">
+          <button class="btn big" id="greplay"><span class="e">🔊</span> Ouvir de novo</button>
+        </div>
+        <div class="opts" id="gopts"></div>
+        <div class="feedback" id="gfb"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-pais">
+      <div class="prose">
+        <h2>👨‍👩‍👧 Como usar com a criança</h2>
+        <ul>
+          <li><b>Toque na letra</b> e depois em <b>🔊 Som</b>. A boquinha mostra o jeito certo.</li>
+          <li>Peça para a criança <b>imitar a boquinha</b>. Use <b>🪞 Espelho</b> para ela se ver.</li>
+          <li>Ligue <b>🐢 Devagar</b> se ela tiver dificuldade.</li>
+          <li>Diga o <b>som</b> da letra, não só o nome. Ex.: F é <b>ffff</b>, não "éfe".</li>
+          <li>Depois do som, toque em <b>🧩 Sílabas</b> e nas <b>palavras</b>.</li>
+          <li>No <b>🎯 Jogo</b>, a criança ouve o som e escolhe a letra.</li>
+        </ul>
+        <h2>🎵 Com voz ou sem voz?</h2>
+        <ul>
+          <li>Mão no pescoço. <b>Com voz</b> (M, V, Z, J) o pescoço <b>vibra</b>.</li>
+          <li><b>Sem voz</b> (F, S, X, P, T) só passa ar.</li>
+          <li>Pares que confundem: <b>F e V, S e Z, X e J, P e B, T e D, C e G</b>.</li>
+        </ul>
+        <h2>📲 Instalar como app</h2>
+        <div class="inst" id="inst"></div>
+        <h2>🔊 Testar o som</h2>
+        <button class="btn wide" id="bDiag"><span class="e">🔧</span> Testar som deste aparelho</button>
+        <div class="diag" id="diag"></div>
+        <details class="more"><summary>Sem som? O que fazer</summary><ul>
+          <li>Suba o <b>volume</b> pelos botões laterais.</li>
+          <li><b>iPhone/iPad:</b> desligue o <b>modo silencioso</b> (chave lateral ou Central de Controle 🔔).</li>
+          <li>As falas usam a voz do aparelho. Se saírem em inglês: <b>iPhone</b> → Ajustes → Acessibilidade → Conteúdo Falado → Vozes → Português (Brasil). <b>Android</b> → Configurações → Idioma → Saída de texto para fala → Português (Brasil).</li>
+          <li>Feche e abra o app de novo depois de uma ligação.</li>
+        </ul></details>
+        <p id="voiceinfo" style="color:#7a5a5e;font-size:14px;margin-top:12px"></p>
+        <p style="color:#7a5a5e;font-size:13px;margin-top:6px">Colégio IPE, Boquinhas ABC versão %%VERSION%%</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="detail" id="detail">
+    <div class="dbar">
+      <button class="pill" id="back">⬅ Letras</button>
+      <span class="count" id="dcount"></span>
+      <span style="display:flex;gap:8px">
+        <button class="pill icon" id="prev" aria-label="Anterior">◀</button>
+        <button class="pill icon" id="next" aria-label="Próxima">▶</button>
+      </span>
+    </div>
+    <div class="cardgrid">
+      <div class="card" id="dcard">
+        <div class="letters">
+          <div><div class="lprint" id="dUp"></div><div class="lprint lo" id="dLo"></div></div>
+          <div class="emo-big" id="dEmo"></div>
+          <div class="lcurs"><div id="dcUp"></div><div id="dcLo"></div></div>
+        </div>
+        <div class="ono-big" id="dOno"></div>
+        <div class="sub" id="dSub"></div>
+      </div>
+      <div class="card" id="mcard">
+        <div class="mouthwrap" id="dmouth"><video id="cam" playsinline muted></video><span class="mirrorlab">🪞 Você</span></div>
+        <div class="actions">
+          <button class="btn big" id="bSom"><span class="e">🔊</span> Som</button>
+          <button class="btn" id="bOno"><span class="e">🗣️</span> <span id="bOnoT"></span></button>
+          <button class="btn" id="bNome"><span class="e">🔤</span> Nome</button>
+          <button class="btn" id="bSil"><span class="e">🧩</span> Sílabas</button>
+          <button class="btn" id="bMirror"><span class="e">🪞</span> Espelho</button>
+        </div>
+        <div class="badges" id="dBadges"></div>
+        <div class="words" id="dWords"></div>
+        <div class="toggles">
+          <button class="chip" id="tSlow">🐢 Devagar</button>
+        </div>
+        <details class="tip" open><summary>💡 Dica para os pais</summary><p id="dTip"></p></details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs">
+  <button class="on" data-v="letras"><b>🔤</b>Letras</button>
+  <button data-v="jogo"><b>🎯</b>Jogo</button>
+  <button data-v="pais"><b>👨‍👩‍👧</b>Pais</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ POSES DA BOCA ============ */
+const REST={open:0,wide:.5,round:.1,teeth:0,teethL:0,tongueUp:0,tongueBack:0,bite:0,press:0};
+const P=(o)=>Object.assign({},REST,o);
+const POSE={
+  a:P({open:.9,wide:.55,round:0,teeth:.55,teethL:.2}),
+  an:P({open:.42,wide:.45,round:.15,teeth:.6,teethL:.2}),
+  e:P({open:.3,wide:.95,round:0,teeth:1,teethL:.8}),
+  eh:P({open:.68,wide:.8,round:0,teeth:.8,teethL:.5}),
+  i:P({open:.16,wide:1,round:0,teeth:1,teethL:1}),
+  o:P({open:.45,wide:.1,round:.8,teeth:.3}),
+  oh:P({open:.85,wide:.2,round:.65,teeth:.35,teethL:.1}),
+  u:P({open:.14,wide:0,round:1,teeth:.1}),
+  m:P({open:0,wide:.55,press:1}),
+  f:P({open:.16,wide:.55,teeth:1,bite:1}),
+  s:P({open:.12,wide:.85,teeth:1,teethL:1}),
+  x:P({open:.18,wide:.1,round:.8,teeth:1,teethL:1}),
+  l:P({open:.48,wide:.6,teeth:.7,teethL:.3,tongueUp:1}),
+  n:P({open:.32,wide:.6,teeth:.7,teethL:.3,tongueUp:1}),
+  k:P({open:.45,wide:.55,teeth:.6,teethL:.4,tongueBack:1}),
+  rr:P({open:.38,wide:.55,teeth:.6,teethL:.4,tongueBack:.65}),
+  r:P({open:.36,wide:.6,teeth:.6,teethL:.3,tongueUp:.8}),
+  h:P({open:0,wide:.5})
+};
+/* ============ SÍNTESE DOS SONS (Web Audio, funciona offline) ============
+   Vogais e sons com voz: fonte glotal + ressonadores em cascata (síntese tipo Klatt).
+   Chiados: ruído filtrado. Com voz (Z, V, J): o chiado pulsa no ritmo da voz, que se ouve até no alto-falante do celular. */
+const V=(...F)=>({voice:1,F});
+const SYN={
+  a: V([850,90],[1450,110],[2750,170],[3600,250]),
+  an:{voice:1,F:[[260,120],[650,150],[1350,160],[2700,220]],nasal:1},
+  e: V([450,80],[2250,120],[2950,180],[3700,250]),
+  eh:V([640,90],[1950,120],[2750,170],[3600,250]),
+  i: V([320,70],[2600,120],[3250,200],[3900,260]),
+  o: V([460,80],[900,90],[2700,170],[3600,250]),
+  oh:V([640,90],[1050,100],[2650,170],[3600,250]),
+  u: V([350,70],[800,90],[2600,180],[3500,250]),
+  l: V([360,80],[1200,150],[2750,200],[3600,250]),
+  m: {voice:1,F:[[260,90],[1050,180],[2300,260],[3300,320]],nasal:1,mur:1},
+  n: {voice:1,F:[[270,90],[1650,180],[2600,260],[3400,320]],nasal:1,mur:1},
+  r: {voice:1,F:[[450,100],[1400,130],[2600,200],[3500,250]],am:25,amd:.85},
+  rr:{noise:{type:"bandpass",f:1000,q:1.1,g:1},voice:1,F:[[600,200],[1250,250],[2500,300]],vg:.25,am:30,amd:.7},
+  f: {noise:{type:"bandpass",f:5500,q:.35,g:1}},
+  v: {noise:{type:"bandpass",f:5000,q:.4,g:1},voice:1,F:[[300,120],[1400,250],[2500,300]],vg:.35,pulse:1},
+  s: {noise:{type:"bandpass",f:6800,q:1.6,g:1}},
+  z: {noise:{type:"bandpass",f:6800,q:1.6,g:1},voice:1,F:[[300,120],[1600,250],[2600,300]],vg:.3,pulse:1},
+  x: {noise:{type:"bandpass",f:3200,q:1.4,g:1}},
+  j: {noise:{type:"bandpass",f:3200,q:1.4,g:1},voice:1,F:[[300,120],[1600,250],[2600,300]],vg:.35,pulse:1}
+};
+/* ============ AS 30 FICHAS (na ordem do chaveiro) ============ */
+const L=[
+ {id:"a1",up:"A",lo:"a",emo:"🤧",ono:"Aaaa-tchim!",say:"Atchim!",sub:"A bem aberto",name:"á",pose:"a",syn:"a",voz:1,
+  tip:"Abra bem a boca, como no espirro: aaaa! A língua fica deitada.",words:["avião","abelha","asa"]},
+ {id:"a2",up:"A",lo:"a",emo:"🤔",ono:"Aaaa…?",say:null,sub:"A fechadinho, pensando (ã)",name:"á",pose:"an",syn:"an",voz:1,nariz:1,
+  tip:"Boca meio aberta, como quem pensa: ããã… Parte do som sai pelo nariz.",words:["anjo","anta","maçã"]},
+ {id:"e1",up:"E",lo:"e",emo:"😄",ono:"Eeeee!",say:null,sub:"E fechado (ê)",name:"é",pose:"e",syn:"e",voz:1,
+  tip:"Sorria mostrando os dentes, boca pouco aberta: êêê.",words:["ema","ele","você"]},
+ {id:"e2",up:"E",lo:"e",emo:"🤢",ono:"Eeeeca!",say:"Eca!",sub:"E aberto (é)",name:"é",pose:"eh",syn:"eh",voz:1,
+  tip:"Abra mais a boca e estique os lábios, como quem acha nojento: éca!",words:["égua","café","pé"]},
+ {id:"i",up:"I",lo:"i",emo:"😱",ono:"Iiiii!",say:"Ih!",sub:"I",name:"i",pose:"i",syn:"i",voz:1,
+  tip:"Lábios bem esticados para os lados, dentes quase juntos: iiii.",words:["ilha","igreja","ioiô"]},
+ {id:"o1",up:"O",lo:"o",emo:"😯",ono:"Ooooo!",say:"Ô!",sub:"O fechado (ô)",name:"ó",pose:"o",syn:"o",voz:1,
+  tip:"Lábios redondos, boca meio aberta: ôôô.",words:["ovo","olho","avô"]},
+ {id:"o2",up:"O",lo:"o",emo:"😮",ono:"Ooooh!",say:"Óh!",sub:"O aberto (ó), de espanto",name:"ó",pose:"oh",syn:"oh",voz:1,
+  tip:"Boca bem aberta e redonda, de susto: óóóh!",words:["óculos","ótimo","avó"]},
+ {id:"u",up:"U",lo:"u",emo:"📣",ono:"Uuuuu!",say:"Uh!",sub:"U",name:"u",pose:"u",syn:"u",voz:1,
+  tip:"Faça um biquinho bem redondo e para frente: uuuu.",words:["uva","urso","urubu"]},
+ {id:"f",up:"F",lo:"f",emo:"😾",ono:"Fffff!",say:null,sub:"Gato bravo",name:"éfe",pose:"f",syn:"f",ar:1,
+  tip:"Os dentes de cima encostam no lábio de baixo. Sopre sem voz, como o gato bravo: ffff.",syl:["fa","fe","fi","fo","fu"],words:["faca","foca","fada"]},
+ {id:"j",up:"J",lo:"j",emo:"🍔",ono:"Jjjjj",say:null,sub:"Micro-ondas ligado",name:"jóta",pose:"x",syn:"j",voz:1,ar:1,
+  tip:"Biquinho com os dentes juntinhos e a voz ligada, como o barulho do micro-ondas: jjjj.",syl:["ja","je","ji","jo","ju"],words:["janela","jacaré","joia"]},
+ {id:"m",up:"M",lo:"m",emo:"🧁",ono:"Mmmmm!",say:"Hummm, que gostoso!",sub:"Que gostoso!",name:"ême",pose:"m",syn:"m",voz:1,nariz:1,
+  tip:"Feche os lábios e faça o som pelo nariz, como quem acha gostoso: mmmm.",syl:["ma","me","mi","mo","mu"],words:["mala","mamão","macaco"]},
+ {id:"n",up:"N",lo:"n",emo:"🤷‍♀️",ono:"Nnnn… não sei!",short:"Não sei!",say:"Não sei!",sub:"Não sei",name:"êne",pose:"n",syn:"n",voz:1,nariz:1,
+  tip:"Ponta da língua atrás dos dentes de cima e som pelo nariz: nnnn.",syl:["na","ne","ni","no","nu"],words:["navio","nuvem","ninho"]},
+ {id:"v",up:"V",lo:"v",emo:"🌬️",ono:"Vvvvv",say:null,sub:"Ventilador",name:"vê",pose:"f",syn:"v",voz:1,ar:1,
+  tip:"Igual ao F, mas com voz: dentes de cima no lábio de baixo, vvvv, como o ventilador.",syl:["va","ve","vi","vo","vu"],words:["vaca","vela","uva"]},
+ {id:"z",up:"Z",lo:"z",emo:"🐝",ono:"Zzzzz",say:null,sub:"Abelha voando",name:"zê",pose:"s",syn:"z",voz:1,ar:1,
+  tip:"Dentes juntinhos, sorriso e voz ligada, como a abelha: zzzz.",syl:["za","ze","zi","zo","zu"],words:["zebra","zero","azul"]},
+ {id:"l",up:"L",lo:"l",emo:"🎤",ono:"Llll… lá lá lá",short:"Lá lá lá",say:"Lá, lá, lá!",sub:"Cantando",name:"éle",pose:"l",syn:"l",voz:1,
+  tip:"A ponta da língua encosta atrás dos dentes de cima, com a boca aberta: llll, lá lá lá.",syl:["la","le","li","lo","lu"],words:["lua","leão","lata"]},
+ {id:"s",up:"S",lo:"s",emo:"🐍",ono:"Sssss",say:null,sub:"Cobra",name:"ésse",pose:"s",syn:"s",ar:1,
+  tip:"Dentes juntinhos, sorriso, e sopre sem voz, como a cobra: ssss.",syl:["sa","se","si","so","su"],words:["sapo","sol","sino"]},
+ {id:"r1",up:"R",lo:"r",emo:"🐕",ono:"Rrrrr!",say:null,sub:"R forte: cachorro bravo",name:"érre",pose:"rr",syn:"rr",voz:1,
+  tip:"Som forte, lá do fundo da garganta, como o cachorro rosnando. É o R de rato e de carro.",syl:["ra","re","ri","ro","ru"],words:["rato","rua","carro"]},
+ {id:"r2",up:"R",lo:"r",emo:"🐈",ono:"Rrrrr…",say:"arara",sub:"R fraquinho: gatinho",name:"érre",pose:"r",syn:"r",voz:1,trill:1,
+  tip:"A ponta da língua bate de leve atrás dos dentes de cima. É o R do meio da palavra: arara, barata.",syl:["ara","ere","iri","oro","uru"],sylSay:["ára","éri","íri","óro","úru"],words:["arara","barata","pera"]},
+ {id:"x",up:"X",lo:"x",emo:"🤫",ono:"Xxxxx!",say:"Xiiiiu!",sub:"Silêncio!",name:"xis",pose:"x",syn:"x",ar:1,
+  tip:"Biquinho com os dentes juntinhos. Sopre sem voz, como quem pede silêncio: xxxx.",syl:["xa","xe","xi","xo","xu"],words:["xícara","peixe","xadrez"]},
+ {id:"b",up:"B",lo:"b",emo:"💣",ono:"Bbbboom!",say:"Bum!",sub:"Bomba",name:"bê",stop:["m","u"],voz:1,
+  tip:"Lábios fechados e, de uma vez, abra com a voz ligada: b! Bum!",syl:["ba","be","bi","bo","bu"],words:["bola","boca","bebê"]},
+ {id:"c",up:"C",lo:"c",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Ovo quebrando",name:"cê",stop:["k","eh"],
+  tip:"A parte de trás da língua sobe e solta o ar, sem voz: c! Com A, O e U: ca, co, cu.",syl:["ca","co","cu"],words:["casa","copo","cubo"]},
+ {id:"p",up:"P",lo:"p",emo:"🎈",ono:"Ploc!",say:"Plóc!",sub:"Bola de chiclete",name:"pê",stop:["m","oh"],
+  tip:"Lábios fechados e solte o ar de uma vez, sem voz: p! Plóc!",syl:["pa","pe","pi","po","pu"],words:["pato","pipa","pé"]},
+ {id:"d",up:"D",lo:"d",emo:"🔔",ono:"Ding dong",say:"Dim, dom!",sub:"Campainha",name:"dê",stop:["n","i"],voz:1,
+  tip:"Ponta da língua atrás dos dentes de cima e solte com a voz ligada: d!",syl:["da","de","di","do","du"],words:["dado","dedo","dente"]},
+ {id:"t",up:"T",lo:"t",emo:"🚪",ono:"Toc-toc",say:"Tóc, tóc!",sub:"Batendo na porta",name:"tê",stop:["n","oh"],
+  tip:"Ponta da língua atrás dos dentes de cima e solte o ar sem voz: t!",syl:["ta","te","ti","to","tu"],words:["tatu","teto","tomate"]},
+ {id:"g",up:"G",lo:"g",emo:"🥤",ono:"Glu-glu",say:"Glu, glu!",sub:"Bebendo água",name:"gê",stop:["k","u"],voz:1,
+  tip:"O fundo da língua sobe e solta com a voz ligada, como quem bebe água: g! Com A, O e U: ga, go, gu.",syl:["ga","go","gu"],words:["gato","gola","galinha"]},
+ {id:"q",up:"Q",lo:"q",emo:"🦆",ono:"Quá-quá",say:"Quá, quá!",sub:"Pato",name:"quê",stop:["k","u","a"],
+  tip:"O Q quase sempre vem com U: qua, que, qui. Fundo da língua sobe, depois biquinho.",syl:["qua","que","qui"],words:["queijo","quati","quadro"]},
+ {id:"h",up:"H",lo:"h",emo:"🔇",ono:"Sem som",say:"O H sozinho não tem som!",sub:"Letra silenciosa",name:"agá",silent:1,
+  tip:"No começo da palavra o H não tem som. A boca já faz a vogal que vem depois: hora, hipopótamo.",syl:["ha","he","hi","ho","hu"],words:["hora","hipopótamo","hoje"]},
+ {id:"k",up:"K",lo:"k",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Igual ao C de casa",name:"cá",stop:["k","eh"],
+  tip:"O K tem o mesmo som do C de casa: k! Aparece em nomes e palavras de outras línguas.",syl:["ka","ke","ki","ko","ku"],words:["kiwi","karatê","Kátia"]},
+ {id:"w",up:"W",lo:"w",emo:"📣",ono:"Uuuuu!",say:"Uh!",sub:"Som de U (às vezes de V)",name:"dáblio",pose:"u",syn:"u",voz:1,
+  tip:"O W costuma ter som de U, como em web. Em alguns nomes vira V, como em Wagner.",words:["web","Wilson","Wagner"]},
+ {id:"y",up:"Y",lo:"y",emo:"😱",ono:"Iiiii!",say:"Ih!",sub:"Som de I",name:"ípsilon",pose:"i",syn:"i",voz:1,
+  tip:"O Y tem som de I: Yasmin, yoga.",words:["Yasmin","yoga","Yuri"]}
+];
+const VOG=new Set(["A","E","I","O","U"]);
+
+/* ============ DESENHO DA BOCA (SVG) ============ */
+const NS="http://www.w3.org/2000/svg";
+function makeMouth(host){
+  host.insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 300 210" aria-label="Boca animada">
+   <defs><clipPath id="CLIP"><path class="hole"/></clipPath></defs>
+   <ellipse cx="42" cy="110" rx="24" ry="15" fill="#ffb3b3" opacity=".45"/>
+   <ellipse cx="258" cy="110" rx="24" ry="15" fill="#ffb3b3" opacity=".45"/>
+   <g class="nose"><path d="M128 28 Q150 46 172 28" fill="none" stroke="#e7a98a" stroke-width="5" stroke-linecap="round"/>
+     <circle cx="138" cy="30" r="4" fill="#d9967a"/><circle cx="162" cy="30" r="4" fill="#d9967a"/></g>
+   <g class="nosewave" opacity="0"><path d="M108 16 q-8 6 0 12 q8 6 0 12" fill="none" stroke="#8b6cf6" stroke-width="3" stroke-linecap="round"/>
+     <path d="M192 16 q8 6 0 12 q-8 6 0 12" fill="none" stroke="#8b6cf6" stroke-width="3" stroke-linecap="round"/></g>
+   <g transform="translate(150 116) scale(1.42) translate(-150 -128)"><g class="mouthg">
+    <path class="hole" fill="#5b1626"/>
+    <g clip-path="url(#CLIP)">
+      <ellipse class="tongue" fill="#e86f7f"/>
+      <g class="tlow"><rect fill="#fff"/><path fill="none" stroke="#e7e2dc" stroke-width="1.5"/></g>
+      <g class="tup"><rect fill="#fff" rx="6"/><path fill="none" stroke="#e7e2dc" stroke-width="1.5"/></g>
+      <path class="tip" fill="#e86f7f" stroke="#c9505f" stroke-width="1.5"/>
+    </g>
+    <path class="lipL" fill="#e47684"/>
+    <g class="tupbite"><rect fill="#fff" rx="5"/><path fill="none" stroke="#e7e2dc" stroke-width="1.5"/></g>
+    <path class="lipU" fill="#d65a6c"/>
+    <path class="shine" fill="#fff" opacity=".35"/>
+   </g></g>
+   <g class="wind" opacity="0" stroke="#4fb3ff" stroke-width="4" fill="none" stroke-linecap="round">
+     <path d="M250 112 H296"/><path d="M246 132 H292"/><path d="M250 152 H290"/></g>
+   <g class="hx" opacity="0" stroke="#e53950" stroke-width="10" stroke-linecap="round"><path d="M95 80 L205 170"/><path d="M205 80 L95 170"/></g>
+  </svg>`);
+  const svg=host.querySelector("svg");
+  const uid="c"+Math.random().toString(36).slice(2,7);
+  svg.querySelector("clipPath").id=uid;
+  svg.querySelector("[clip-path]").setAttribute("clip-path",`url(#${uid})`);
+  const q=s=>svg.querySelector(s);
+  return {svg,hole:svg.querySelectorAll(".hole"),lipU:q(".lipU"),lipL:q(".lipL"),tongue:q(".tongue"),tip:q(".tip"),
+    tup:q(".tup"),tlow:q(".tlow"),tupbite:q(".tupbite"),shine:q(".shine"),wind:q(".wind"),nosewave:q(".nosewave"),hx:q(".hx"),mg:q(".mouthg"),
+    cur:Object.assign({},REST),anim:null,buzz:0};
+}
+const lerp=(a,b,t)=>a+(b-a)*t;
+const f1=n=>n.toFixed(1);
+function teethPath(x0,x1,y0,y1,n){let d="";const w=(x1-x0)/n;for(let i=1;i<n;i++){const x=x0+w*i;d+=`M${f1(x)} ${f1(y0)} L${f1(x)} ${f1(y1)} `;}return d;}
+function draw(M,p,t){
+  const cx=150,cy=128;
+  const buzz=M.buzz?Math.sin(t/16)*0.025*M.buzz:0;
+  const open=Math.max(0,p.open+buzz), round=p.round, wide=p.wide;
+  const wi=48+wide*30-round*24-p.press*4;
+  const h=open*64;
+  const cY=cy-(wide-.5)*10+round*2;
+  const uy=cy-h*.38, ly=cy+h*.62;
+  const ro=round*.552+(1-round)*.06, k=.552*round+.66*(1-round);
+  const sy1=lerp(cY,uy,ro), sy2=lerp(cY,ly,ro);
+  const hole=`M${f1(cx-wi)} ${f1(cY)} C${f1(cx-wi)} ${f1(sy1)} ${f1(cx-wi*k)} ${f1(uy)} ${cx} ${f1(uy)} C${f1(cx+wi*k)} ${f1(uy)} ${f1(cx+wi)} ${f1(sy1)} ${f1(cx+wi)} ${f1(cY)} C${f1(cx+wi)} ${f1(sy2)} ${f1(cx+wi*k)} ${f1(ly)} ${cx} ${f1(ly)} C${f1(cx-wi*k)} ${f1(ly)} ${f1(cx-wi)} ${f1(sy2)} ${f1(cx-wi)} ${f1(cY)}Z`;
+  M.hole.forEach(e=>e.setAttribute("d",hole));
+  const tU=14+round*8-p.press*3, tL=17+round*8-p.press*3, e=5+round*3;
+  // lábio de cima
+  const U=`M${f1(cx-wi-e)} ${f1(cY)} C${f1(cx-wi*.85)} ${f1(uy-tU*.8)} ${f1(cx-wi*.4)} ${f1(uy-tU-3)} ${f1(cx-wi*.16)} ${f1(uy-tU)} Q${cx} ${f1(uy-tU+6)} ${f1(cx+wi*.16)} ${f1(uy-tU)} C${f1(cx+wi*.4)} ${f1(uy-tU-3)} ${f1(cx+wi*.85)} ${f1(uy-tU*.8)} ${f1(cx+wi+e)} ${f1(cY)} L${f1(cx+wi)} ${f1(cY)} C${f1(cx+wi)} ${f1(sy1)} ${f1(cx+wi*k)} ${f1(uy)} ${cx} ${f1(uy)} C${f1(cx-wi*k)} ${f1(uy)} ${f1(cx-wi)} ${f1(sy1)} ${f1(cx-wi)} ${f1(cY)}Z`;
+  M.lipU.setAttribute("d",U);
+  // lábio de baixo (na mordida sobe para baixo dos dentes)
+  const bl=p.bite, lyL=lerp(ly,uy+9,bl), sy2L=lerp(cY,lyL,ro), tLL=tL*(1-.15*bl);
+  const Lp=`M${f1(cx-wi-e)} ${f1(cY)} L${f1(cx-wi)} ${f1(cY)} C${f1(cx-wi)} ${f1(sy2L)} ${f1(cx-wi*k)} ${f1(lyL)} ${cx} ${f1(lyL)} C${f1(cx+wi*k)} ${f1(lyL)} ${f1(cx+wi)} ${f1(sy2L)} ${f1(cx+wi)} ${f1(cY)} L${f1(cx+wi+e)} ${f1(cY)} C${f1(cx+wi*.85)} ${f1(lyL+tLL*.95)} ${f1(cx+wi*.42)} ${f1(lyL+tLL)} ${cx} ${f1(lyL+tLL)} C${f1(cx-wi*.42)} ${f1(lyL+tLL)} ${f1(cx-wi*.85)} ${f1(lyL+tLL*.95)} ${f1(cx-wi-e)} ${f1(cY)}Z`;
+  M.lipL.setAttribute("d",Lp);
+  M.shine.setAttribute("d",`M${f1(cx-wi*.35)} ${f1(lyL+tLL*.55)} Q${cx} ${f1(lyL+tLL*.8)} ${f1(cx+wi*.35)} ${f1(lyL+tLL*.55)} Q${cx} ${f1(lyL+tLL*.62)} ${f1(cx-wi*.35)} ${f1(lyL+tLL*.55)}Z`);
+  // dentes
+  const tw=wi*.82, th=13*p.teeth+2;
+  const tr=M.tup.querySelector("rect");
+  tr.setAttribute("x",f1(cx-tw));tr.setAttribute("width",f1(tw*2));tr.setAttribute("y",f1(uy-12));tr.setAttribute("height",f1(12+th));
+  M.tup.querySelector("path").setAttribute("d",teethPath(cx-tw,cx+tw,uy-2,uy+th,6));
+  M.tup.style.opacity=p.teeth>0.02?1:0;
+  const lth=12*p.teethL+1;
+  const lr=M.tlow.querySelector("rect");
+  lr.setAttribute("x",f1(cx-tw*.85));lr.setAttribute("width",f1(tw*1.7));lr.setAttribute("y",f1(ly-lth));lr.setAttribute("height",f1(lth+14));
+  M.tlow.querySelector("path").setAttribute("d",teethPath(cx-tw*.85,cx+tw*.85,ly-lth,ly+2,6));
+  M.tlow.style.opacity=p.teethL>0.02?1:0;
+  // dentes por cima do lábio (F/V)
+  const br=M.tupbite.querySelector("rect"), bw=wi*.6;
+  br.setAttribute("x",f1(cx-bw));br.setAttribute("width",f1(bw*2));br.setAttribute("y",f1(uy-6));br.setAttribute("height",f1(18));
+  M.tupbite.querySelector("path").setAttribute("d",teethPath(cx-bw,cx+bw,uy-2,uy+11,5));
+  M.tupbite.style.opacity=bl;
+  // língua
+  const tb=p.tongueBack;
+  M.tongue.setAttribute("cx",cx);M.tongue.setAttribute("rx",f1(wi*.78));
+  M.tongue.setAttribute("cy",f1(lerp(ly+6,cy+h*.12,tb)));M.tongue.setAttribute("ry",f1(lerp(14,h*.42+12,tb)));
+  const tu=p.tongueUp, tipY=lerp(ly+8,uy+3,tu), tw2=16+wi*.12;
+  M.tip.setAttribute("d",`M${f1(cx-tw2)} ${f1(ly+14)} C${f1(cx-tw2)} ${f1(tipY+10)} ${f1(cx-tw2*.5)} ${f1(tipY)} ${cx} ${f1(tipY)} C${f1(cx+tw2*.5)} ${f1(tipY)} ${f1(cx+tw2)} ${f1(tipY+10)} ${f1(cx+tw2)} ${f1(ly+14)}Z`);
+  M.tip.style.opacity=tu>0.03?1:0;
+}
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+let SLOW=false;
+function animate(M,frames,done){
+  // frames: [{p,d,hold}]
+  const k=SLOW?1.8:1;
+  if(M.anim) cancelAnimationFrame(M.anim.raf);
+  const st={i:0,t0:performance.now(),from:Object.assign({},M.cur),raf:0};M.anim=st;
+  const step=now=>{
+    const f=frames[st.i];if(!f){M.anim=null;done&&done();return;}
+    const d=f.d*k, hold=(f.hold||0)*k, el=now-st.t0;
+    const t=Math.min(1,d?el/d:1), e=ease(t);
+    for(const key in REST) M.cur[key]=lerp(st.from[key],f.p[key],e);
+    draw(M,M.cur,now);
+    if(el>=d+hold){st.i++;st.t0=now;st.from=Object.assign({},M.cur);}
+    st.raf=requestAnimationFrame(step);
+  };
+  st.raf=requestAnimationFrame(step);
+}
+function setFx(M,c,on){
+  M.wind.style.opacity=on&&c.ar?1:0;
+  M.nosewave.style.opacity=on&&c.nariz?1:0;
+  M.mg.classList.toggle("buzz",!!(on&&c.trill));
+  M.buzz=on&&c.voz?1:0;
+}
+function vowelOf(s){const m=s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").match(/[aeiou](?!.*[aeiou])/);return m?m[0]:"a";}
+const VPOSE={a:"a",e:"e",i:"i",o:"o",u:"u"};
+
+/* ============ ÁUDIO ============ */
+let AC=null,NOISE=null,MASTER=null;const NORM={};
+const UA=navigator.userAgent;
+const IPAD=/iPad/.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const IOS=/iPhone|iPod/.test(UA)||IPAD, ANDROID=/Android/.test(UA);
+function ac(){
+  if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    try{AC=new C();}catch(e){return null;}
+    MASTER=AC.createDynamicsCompressor();MASTER.threshold.value=-14;MASTER.ratio.value=6;MASTER.connect(AC.destination);}
+  if(AC.state!=="running"){try{const r=AC.resume();if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+  return AC;
+}
+/* iPhone: com audioSession "playback" o som toca mesmo com a chave do silencioso (Safari 16.4+) */
+try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
+let SILENT=null,UNLOCKED=false;
+function unlock(){
+  const c=ac();
+  if(c&&!UNLOCKED){
+    try{const b=c.createBuffer(1,1,22050),src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start(0);}catch(e){}
+    // iPhone antigo sem audioSession: um áudio mudo em HTML tira o Web Audio do canal da campainha
+    if(IOS&&!navigator.audioSession&&!SILENT){try{SILENT=new Audio("data:audio/wav;base64,%%SILENT%%");SILENT.loop=true;SILENT.setAttribute("playsinline","");SILENT.volume=0.01;const r=SILENT.play();if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+    // primeira fala precisa nascer de um toque no iPhone
+    if("speechSynthesis" in window&&!speechSynthesis.speaking){try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;u.lang="pt-BR";speechSynthesis.speak(u);}catch(e){}}
+    UNLOCKED=c.state==="running"||UNLOCKED;
+    if(!UNLOCKED&&c.resume)c.resume().then(()=>{UNLOCKED=true;}).catch(()=>{});
+  }
+}
+["pointerdown","touchend","click","keydown"].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible"){if(AC&&AC.state!=="running"){try{AC.resume();}catch(e){}}if(SILENT){try{SILENT.play().catch(()=>{});}catch(e){}}}
+  else{try{speechSynthesis.cancel();}catch(e){}if(SILENT)SILENT.pause();}
+});
+function noiseBuf(c){const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
+let GLOT=null;
+function glottal(c){ // pulso da voz: harmônicos caindo ~1/n
+  const n=64,re=new Float32Array(n),im=new Float32Array(n);
+  for(let k=1;k<n;k++) im[k]=Math.pow(k,-1.05)*(k%2?1:.92);
+  return c.createPeriodicWave(re,im,{disableNormalization:false});
+}
+function reson(c,F,BW){ // ressonador de Klatt: ganho 1 em 0 Hz
+  const T=1/c.sampleRate, C=-Math.exp(-2*Math.PI*BW*T), B=2*Math.exp(-Math.PI*BW*T)*Math.cos(2*Math.PI*F*T), A=1-B-C;
+  return c.createIIRFilter([A],[1,-B,-C]);
+}
+function tract(c,src,F){ // cascata (IIR) ou, em aparelho antigo, bandas em paralelo
+  if(c.createIIRFilter){let n=src;F.forEach(([f,bw])=>{const r=reson(c,f,bw);n.connect(r);n=r;});return n;}
+  const sum=c.createGain();F.forEach(([f,bw],i)=>{const b=c.createBiquadFilter();b.type="bandpass";b.frequency.value=f;b.Q.value=f/bw;const g=c.createGain();g.gain.value=[1,.6,.3,.15,.1][i]*(f/400);src.connect(b);b.connect(g);g.connect(sum);});return sum;
+}
+function build(c,s,t0,dur,out,nb){
+  const T1=t0+dur+.05;
+  const env=c.createGain();env.gain.setValueAtTime(0,t0);env.gain.linearRampToValueAtTime(1,t0+.08);
+  env.gain.setValueAtTime(1,t0+dur-.16);env.gain.linearRampToValueAtTime(0,t0+dur);
+  let post=env;
+  if(s.am){const am=c.createGain();am.gain.value=1-s.amd/2;const lfo=c.createOscillator();lfo.frequency.value=s.am;const lg=c.createGain();lg.gain.value=s.amd/2;
+    lfo.connect(lg);lg.connect(am.gain);lfo.start(t0);lfo.stop(T1);env.connect(am);post=am;}
+  post.connect(out);
+  let f0=null;
+  if(s.voice){
+    const o=c.createOscillator();try{o.setPeriodicWave(GLOT&&GLOT.ctx===c?GLOT.w:(GLOT={ctx:c,w:glottal(c)}).w);}catch(e){o.type="sawtooth";}
+    // melodia natural: começa um pouco mais alta e desce
+    o.frequency.setValueAtTime(240,t0);o.frequency.linearRampToValueAtTime(212,t0+dur);
+    const vib=c.createOscillator();vib.frequency.value=5.3;const vg=c.createGain();vg.gain.value=2.5;vib.connect(vg);vg.connect(o.frequency);
+    vib.start(t0);vib.stop(T1);o.start(t0);o.stop(T1);f0=o;
+    const src=c.createGain();src.gain.value=1;o.connect(src);
+    // um pouco de sopro na voz (soa menos "robô")
+    const asp=c.createBufferSource();asp.buffer=nb;asp.loop=true;const ah=c.createBiquadFilter();ah.type="highpass";ah.frequency.value=1500;
+    const ag=c.createGain();ag.gain.value=.035;asp.connect(ah);ah.connect(ag);ag.connect(src);asp.start(t0,Math.random());asp.stop(T1);
+    let v=tract(c,src,s.F);
+    // irradiação pela boca (+6 dB/oitava): tira o excesso de grave que o celular não toca
+    const rad=c.createBiquadFilter();rad.type="highpass";rad.frequency.value=s.mur?420:260;rad.Q.value=.6;v.connect(rad);v=rad;
+    const vg2=c.createGain();vg2.gain.value=s.vg||1;v.connect(vg2);v=vg2;
+    if(s.mur){ // murmúrio nasal: reforça 700-2500 Hz para não sumir no alto-falante do celular
+      const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1100;bp.Q.value=.8;const g=c.createGain();g.gain.value=1.1;src.connect(bp);bp.connect(g);g.connect(env);
+      const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3000;v.connect(lp);v=lp;
+    }
+    v.connect(env);
+  }
+  if(s.noise){
+    const n=c.createBufferSource();n.buffer=nb;n.loop=true;
+    const f=c.createBiquadFilter();f.type=s.noise.type;f.frequency.value=s.noise.f;f.Q.value=s.noise.q;
+    const g=c.createGain();g.gain.value=s.noise.g;n.connect(f);f.connect(g);
+    if(s.pulse&&f0){ // chiado com voz: pulsa junto com cada batida da voz
+      const pm=c.createGain();pm.gain.value=.45;const ps=c.createOscillator();ps.type="sine";
+      ps.frequency.setValueAtTime(240,t0);ps.frequency.linearRampToValueAtTime(212,t0+dur);
+      const pd=c.createGain();pd.gain.value=.55;ps.connect(pd);pd.connect(pm.gain);ps.start(t0);ps.stop(T1);
+      g.connect(pm);pm.connect(env);
+    }else g.connect(env);
+    n.start(t0,Math.random());n.stop(T1);
+  }
+}
+async function normFor(key){
+  if(NORM[key]) return NORM[key];
+  try{
+    const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;const sr=44100;
+    const oc=new O(1,Math.round(sr*.6),sr);
+    // mede como um alto-falante pequeno de celular (quase nada abaixo de 400 Hz)
+    const hp=oc.createBiquadFilter(),hp2=oc.createBiquadFilter();[hp,hp2].forEach(h=>{h.type="highpass";h.frequency.value=400;h.Q.value=.707;});
+    hp.connect(hp2);hp2.connect(oc.destination);
+    build(oc,SYN[key],0,.6,hp,noiseBuf(oc));
+    const buf=await new Promise((res,rej)=>{const r=oc.startRendering();if(r&&r.then)r.then(res,rej);else oc.oncomplete=e=>res(e.renderedBuffer);});
+    const d=buf.getChannelData(0);let s=0;const a=Math.round(sr*.12),b=Math.round(sr*.45);for(let i=a;i<b;i++)s+=d[i]*d[i];
+    const rms=Math.sqrt(s/(b-a))||.1;
+    // mesmo volume percebido no alto-falante do celular; F é naturalmente mais fraquinho
+    let target=.15; if(SYN[key].noise&&!SYN[key].voice) target=key==="f"?.11:.13;
+    NORM[key]=Math.min(60,target/rms);
+  }catch(e){NORM[key]=1;}
+  return NORM[key];
+}
+async function playSyn(key,dur){
+  const c=ac();if(!c)return;if(!NOISE)NOISE=noiseBuf(c);
+  const g=c.createGain();g.gain.value=await normFor(key);g.connect(MASTER);
+  build(c,SYN[key],c.currentTime+.03,dur,g,NOISE);
+  setTimeout(()=>g.disconnect(),(dur+.3)*1000);
+}
+/* voz do celular para falas */
+let VOICE=null;
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return;
+  const vs=speechSynthesis.getVoices();
+  const pt=vs.filter(v=>/^pt[-_]BR/i.test(v.lang));
+  const pref=["Luciana","Google português do Brasil","Francisca","Thalita","Maria","Felipe"];
+  VOICE=pref.map(n=>pt.find(v=>v.name.includes(n))).find(Boolean)||pt[0]||vs.find(v=>/^pt/i.test(v.lang))||null;
+  const vi=document.getElementById("voiceinfo");
+  if(vi) vi.textContent=VOICE?`Voz das falas: ${VOICE.name}`:"Não achei voz em português neste aparelho. Os sons das letras funcionam; as falas podem sair com sotaque.";
+}
+if("speechSynthesis" in window){pickVoice();try{speechSynthesis.addEventListener("voiceschanged",pickVoice);}catch(e){speechSynthesis.onvoiceschanged=pickVoice;}
+  // Safari às vezes não avisa quando as vozes chegam
+  [300,1000,2500,5000].forEach(t=>setTimeout(()=>{if(!VOICE)pickVoice();},t));}
+const KEEP=[];let LASTCANCEL=0,SPEAKID=0;
+function speak(text,{onstart,onend,rate}={}){
+  if(!("speechSynthesis" in window)){toast("Este aparelho não tem voz de fala.");onstart&&onstart();setTimeout(()=>onend&&onend(),600);return;}
+  const id=++SPEAKID;
+  const u=new SpeechSynthesisUtterance(text);u.lang="pt-BR";if(VOICE)u.voice=VOICE;
+  u.rate=rate||(SLOW?.6:.85);u.pitch=1.05;
+  let started=false,ended=false;
+  const st=()=>{if(started)return;started=true;onstart&&onstart();};
+  const en=()=>{if(ended)return;ended=true;clearTimeout(t1);clearTimeout(t2);const i=KEEP.indexOf(u);if(i>=0)KEEP.splice(i,1);if(id!==SPEAKID)return;st();onend&&onend();};
+  u.onstart=st;u.onend=en;u.onerror=en;
+  KEEP.push(u); // Chrome apaga a fala da memória e o onend some
+  // se o aparelho demorar a avisar o início/fim, a boca não fica parada
+  const t1=setTimeout(st,900);
+  const t2=setTimeout(en,2500+text.length*160*(SLOW?1.6:1));
+  // Safari engole a fala que vem logo depois de um cancel
+  const wait=Math.max(0,LASTCANCEL+120-Date.now());
+  wait?setTimeout(()=>speechSynthesis.speak(u),wait):speechSynthesis.speak(u);
+}
+function stopAll(){SPEAKID++;try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();LASTCANCEL=Date.now();}}catch(e){}}
+
+/* ============ AÇÕES ============ */
+function seqFor(c){
+  if(c.silent) return [{p:POSE.h,d:200,hold:900}];
+  if(c.stop){const fr=[{p:POSE[c.stop[0]],d:180,hold:260}];c.stop.slice(1).forEach((s,i)=>fr.push({p:POSE[s],d:i?160:90,hold:380}));fr.push({p:REST,d:300});return fr;}
+  return [{p:POSE[c.pose],d:260,hold:1500},{p:REST,d:350}];
+}
+function playSound(M,c,done){
+  stopAll();
+  if(c.silent){M.hx.style.opacity=1;animate(M,seqFor(c),()=>{M.hx.style.opacity=0;done&&done();});speak("Psiu! O agá sozinho não tem som.");return;}
+  if(c.syn){
+    const dur=(SLOW?2.4:1.6);
+    animate(M,[{p:POSE[c.pose],d:200,hold:0}],()=>{
+      setFx(M,c,true);playSyn(c.syn,dur);
+      animate(M,[{p:POSE[c.pose],d:1,hold:dur*1000/(SLOW?1.8:1)},{p:REST,d:350}],()=>{setFx(M,c,false);done&&done();});
+    });
+  }else{ // oclusivas: fala o barulhinho junto com a boca
+    speakAnim(M,c,c.say,done);
+  }
+}
+function speakAnim(M,c,text,done){
+  stopAll();
+  speak(text,{onstart:()=>{setFx(M,c,true);animate(M,seqFor(c));},onend:()=>{setFx(M,c,false);animate(M,[{p:REST,d:300}]);done&&done();}});
+}
+/* o leitor do celular lê "me", "de", "no" como palavra átona ("mi", "dji", "nu"); com acento sai "mé", "dé", "nó", como no canto ba-bé-bi-bó-bu */
+const ACC={a:"á",e:"é",o:"ó"};
+function sylSay(s){return /^[a-zç]{1,3}$/i.test(s)?s.replace(/[aeo]$/,v=>ACC[v]):s;}
+function consPose(c){return c.stop?POSE[c.stop[0]]:c.silent?null:POSE[c.pose];}
+function playSyl(M,c){
+  if(!c.syl) return;
+  stopAll();let i=0;
+  const next=()=>{
+    if(i>=c.syl.length){animate(M,[{p:REST,d:300}]);return;}
+    const k=i,s=c.syl[i++];const vp=POSE[VPOSE[vowelOf(s)]];const cp=consPose(c);
+    const fr=[];
+    if(c.id==="r2"){fr.push({p:vp,d:120,hold:60},{p:POSE.r,d:70,hold:40},{p:vp,d:90,hold:300});}
+    else if(c.id==="q"){fr.push({p:POSE.k,d:110,hold:100},{p:POSE.u,d:90,hold:60},{p:vp,d:100,hold:300});}
+    else {if(cp)fr.push({p:cp,d:120,hold:140});fr.push({p:vp,d:110,hold:320});}
+    speak(c.sylSay?c.sylSay[k]:sylSay(s),{onstart:()=>animate(M,fr),onend:()=>setTimeout(next,SLOW?450:250)});
+  };
+  next();
+}
+function speakWord(M,w){
+  stopAll();
+  const vs=w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^aeiou]/g,"").split("");
+  speak(w,{onstart:()=>animate(M,vs.map(v=>({p:POSE[v],d:110,hold:90})).concat([{p:REST,d:250}]))});
+}
+
+/* ============ TELA ============ */
+const $=s=>document.querySelector(s);
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600);}
+let SEEN={};try{SEEN=JSON.parse(localStorage.getItem("bq_seen")||"{}");}catch(e){}
+function markSeen(id){SEEN[id]=1;try{localStorage.setItem("bq_seen",JSON.stringify(SEEN));}catch(e){}}
+function tileHTML(c,i){return `<button class="tile ${VOG.has(c.up)?"v":""}" data-i="${i}" aria-label="Letra ${c.up}, ${c.sub}">
+  ${SEEN[c.id]?'<span class="seen">✅</span>':""}<div class="ltr">${c.up}<span>${c.lo}</span></div><div class="emo">${c.emo}</div><div class="ono">${c.short||c.ono}</div></button>`;}
+function renderGrid(){
+  $("#g-vog").innerHTML=L.map((c,i)=>VOG.has(c.up)?tileHTML(c,i):"").join("");
+  $("#g-con").innerHTML=L.map((c,i)=>VOG.has(c.up)?"":tileHTML(c,i)).join("");
+}
+document.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){ac();openCard(+t.dataset.i);}});
+
+const DM=makeMouth($("#dmouth"));draw(DM,REST,0);
+let CUR=0;
+function openCard(i,auto=true){
+  CUR=(i+L.length)%L.length;const c=L[CUR];
+  stopAll();document.body.classList.add("show-detail");window.scrollTo(0,0);
+  $("#dUp").textContent=c.up;$("#dLo").textContent=c.lo;$("#dcUp").textContent=c.up;$("#dcLo").textContent=c.lo;
+  $("#dEmo").textContent=c.emo;$("#dOno").textContent=c.ono.toUpperCase();$("#dSub").textContent=c.sub;
+  $("#dcount").innerHTML=`${CUR+1}<span class="cnt-long"> de </span><span class="cnt-short">/</span>${L.length}`;
+  $("#dTip").textContent=c.tip;
+  $("#bOno").hidden=!c.say;if(c.say)$("#bOnoT").textContent=c.say.length>14?"Barulhinho":c.say.replace(/[!?]$/,"");
+  $("#bSil").hidden=!c.syl;
+  const b=[];
+  if(c.silent) b.push('<span class="badge">🤐 Não tem som</span>');
+  else{
+    b.push(c.voz?'<span class="badge">🎵 Com voz</span>':'<span class="badge off">🤫 Sem voz</span>');
+    if(c.ar) b.push('<span class="badge">🌬️ Sopro contínuo</span>');
+    if(c.nariz) b.push('<span class="badge">👃 Sai pelo nariz</span>');
+    if(c.stop) b.push('<span class="badge">💥 Som rapidinho</span>');
+    if(c.pose==="f") b.push('<span class="badge">🦷 Dente no lábio</span>');
+    if(c.pose==="l"||c.pose==="n"||(c.stop&&c.stop[0]==="n")||c.id==="r2") b.push('<span class="badge">👅 Língua nos dentes de cima</span>');
+    if(c.stop&&c.stop[0]==="k"||c.id==="r1") b.push('<span class="badge">👅 Fundo da língua</span>');
+    if(c.stop&&c.stop[0]==="m") b.push('<span class="badge">👄 Lábios fechados</span>');
+  }
+  $("#dBadges").innerHTML=b.join("");
+  const up=c.lo;
+  $("#dWords").innerHTML=c.words.map(w=>{const i=w.toLowerCase().indexOf(up);return `<button class="word" data-w="${w}">${i===0?`<b>${w[0]}</b>${w.slice(1)}`:w}</button>`;}).join("");
+  markSeen(c.id);
+  animate(DM,[{p:REST,d:200}]);
+  if(auto) setTimeout(()=>playSound(DM,c),350);
+}
+function closeCard(){stopAll();stopCam();document.body.classList.remove("show-detail");renderGrid();}
+$("#back").onclick=closeCard;
+$("#prev").onclick=()=>openCard(CUR-1);
+$("#next").onclick=()=>openCard(CUR+1);
+$("#bSom").onclick=()=>{ac();playSound(DM,L[CUR]);};
+$("#bOno").onclick=()=>{const c=L[CUR];if(c.say)speakAnim(DM,c,c.say);};
+$("#bNome").onclick=()=>{const c=L[CUR];stopAll();speak(c.name,{onstart:()=>animate(DM,[{p:POSE[VPOSE[vowelOf(c.name)]],d:150,hold:350},{p:REST,d:250}])});};
+$("#bSil").onclick=()=>playSyl(DM,L[CUR]);
+$("#dWords").onclick=e=>{const w=e.target.closest(".word");if(w)speakWord(DM,w.dataset.w);};
+$("#tSlow").onclick=e=>{SLOW=!SLOW;e.currentTarget.classList.toggle("on",SLOW);toast(SLOW?"🐢 Modo devagar ligado":"Velocidade normal");};
+// espelho (câmera frontal)
+let STREAM=null;
+async function startCam(){
+  try{STREAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});
+    const v=$("#cam");v.srcObject=STREAM;await v.play();document.body.classList.add("mirror-on");$("#bMirror").classList.add("playing");
+  }catch(e){toast("Não consegui abrir a câmera. No app instalado ou no navegador, permita o uso da câmera.");}
+}
+function stopCam(){if(STREAM){STREAM.getTracks().forEach(t=>t.stop());STREAM=null;}document.body.classList.remove("mirror-on");$("#bMirror").classList.remove("playing");}
+$("#bMirror").onclick=()=>STREAM?stopCam():startCam();
+if(window.self!==window.top||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)) $("#bMirror").hidden=true;
+// arrastar para trocar de letra
+let tx=null;
+$("#detail").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
+$("#detail").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)openCard(CUR+(dx<0?1:-1));});
+document.addEventListener("keydown",e=>{if(!document.body.classList.contains("show-detail"))return;
+  if(e.key==="ArrowRight")openCard(CUR+1);if(e.key==="ArrowLeft")openCard(CUR-1);if(e.key===" "){e.preventDefault();playSound(DM,L[CUR]);}if(e.key==="Escape")closeCard();});
+
+/* ============ ABAS ============ */
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
+  ac();stopAll();GT.forEach(clearTimeout);GT=[];
+  document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));
+  document.body.className=document.body.className.replace(/\btab-\w+/g,"").trim();document.body.classList.add("tab-"+b.dataset.v);window.scrollTo(0,0);
+  if(b.dataset.v==="jogo") newRound();
+});
+
+/* ============ JOGO ============ */
+const GM=makeMouth($("#gmouth"));draw(GM,REST,0);
+let STARS=0;try{STARS=+localStorage.getItem("bq_stars")||0;}catch(e){}
+let ROUND=null,GT=[];
+const gameOn=()=>$('#v-jogo').classList.contains('on')&&!document.body.classList.contains('show-detail');
+function gLater(f,ms){GT.push(setTimeout(()=>{if(gameOn())f();},ms));}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+function newRound(){
+  $("#stars").textContent=`⭐ ${STARS}`;$("#gfb").textContent="";
+  const pool=L.filter(c=>!c.silent&&!["w","y","k","a2","e2","o2"].includes(c.id));
+  const ans=pool[Math.random()*pool.length|0];
+  const others=shuffle(pool.filter(c=>c.up!==ans.up)).reduce((acc,c)=>{if(!acc.some(x=>x.up===c.up))acc.push(c);return acc;},[]).slice(0,2);
+  ROUND={ans,opts:shuffle([ans,...others]),done:false};
+  $("#gopts").innerHTML=ROUND.opts.map((c,i)=>`<button class="opt" data-i="${i}">${c.up}${c.lo}</button>`).join("");
+  gLater(()=>playSound(GM,ans),300);
+}
+$("#greplay").onclick=()=>{if(ROUND)playSound(GM,ROUND.ans);};
+$("#gopts").onclick=e=>{
+  const b=e.target.closest(".opt");if(!b||!ROUND||ROUND.done)return;
+  const c=ROUND.opts[+b.dataset.i];
+  if(c.up===ROUND.ans.up){ROUND.done=true;b.classList.add("ok");STARS++;try{localStorage.setItem("bq_stars",STARS);}catch(e){}
+    $("#stars").textContent=`⭐ ${STARS}`;$("#gfb").textContent="🎉 Muito bem!";stopAll();speak("Muito bem! É o "+ROUND.ans.name+".");gLater(newRound,2200);}
+  else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("#gfb").textContent="🙈 Tente de novo!";}
+};
+
+/* ============ INSTALAÇÃO (igual ao MedPrumo: passo a passo para cada aparelho) ============ */
+let INSTALL_EVT=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL_EVT=e;renderInst();});
+addEventListener("appinstalled",()=>{INSTALL_EVT=null;renderInst();});
+const isInstalled=()=>(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+function renderInst(){
+  const el=$("#inst");if(!el)return;
+  const ua=UA,inapp=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|Line\/|GSA\/|; wv\)/.test(ua);
+  const sv=+(ua.match(/Version\/(\d+)/)||[])[1]||0,old=IOS&&sv>0&&sv<26;
+  const ol=a=>"<ol>"+a.map(x=>`<li>${x}</li>`).join("")+"</ol>";
+  const ios=()=>{
+    if(/CriOS/.test(ua)) return ol(["Toque em <b>Compartilhar</b> (quadrado com seta), na barra de endereço","Toque em <b>Adicionar à Tela de Início</b>","Toque em <b>Adicionar</b>"]);
+    if(/FxiOS|EdgiOS|OPT\//.test(ua)) return ol(["Toque em <b>Compartilhar</b> ou em <b>•••</b>","Toque em <b>Adicionar à Tela de Início</b>"])+"<p>Não achou? Abra o link no <b>Safari</b>.</p>";
+    if(IPAD) return ol(["Toque em <b>Compartilhar</b> (quadrado com seta), na barra de cima","Toque em <b>Adicionar à Tela de Início</b>","Toque em <b>Adicionar</b>"]);
+    if(old) return ol(["Toque em <b>Compartilhar</b> (quadrado com seta), na barra de baixo","Role e toque em <b>Adicionar à Tela de Início</b>","Toque em <b>Adicionar</b>"]);
+    return ol(["Toque em <b>•••</b> e depois em <b>Compartilhar</b>","Toque em <b>Adicionar à Tela de Início</b> (se não aparecer, role ou toque em Mais)","Deixe <b>Abrir como app web</b> ligado e toque em <b>Adicionar</b>"]);
+  };
+  const and=()=>{
+    if(/SamsungBrowser/.test(ua)) return ol(["Toque no menu <b>≡</b>","Toque em <b>Adicionar página a</b> e depois em <b>Tela inicial</b>","Confirme em <b>Adicionar</b>"]);
+    if(/Firefox\//.test(ua)) return ol(["Toque no menu <b>⋮</b>","Toque em <b>Instalar</b>","Confirme em <b>Adicionar</b>"]);
+    return ol(["Toque no menu <b>⋮</b>, no canto de cima","Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>","Confirme em <b>Instalar</b>"]);
+  };
+  let h="";
+  if(window.self!==window.top) h+='<div class="warn">Aqui dentro do Claude não dá para instalar. Abra o link do site do app no Safari (iPhone/iPad) ou no Chrome (Android).</div>';
+  else if(isInstalled()) h+='<div class="warn" style="background:#d9f7e6;border-color:#3bb273">✅ O app já está instalado neste aparelho.</div>';
+  else if(inapp) h+=`<div class="warn">Este link abriu dentro de outro app. Toque em <b>•••</b> e escolha <b>Abrir no ${IOS?"Safari":"navegador"}</b>. Depois siga os passos.</div>`;
+  if(INSTALL_EVT&&!isInstalled()) h+='<button class="btn big wide" id="bInstall"><span class="e">📲</span> Instalar agora</button>';
+  const mine=IOS?"ios":ANDROID?"and":"pc";
+  const T={ios:["🍎 iPhone e iPad",ios],and:["🤖 Android",and],pc:["💻 Computador",()=>ol(["No Chrome ou Edge, clique no ícone de instalar na barra de endereço","Clique em <b>Instalar</b>"])]};
+  h+=`<p><b>${T[mine][0]}</b></p>`+T[mine][1]();
+  h+='<details class="more"><summary>Outros aparelhos</summary>'+Object.keys(T).filter(k=>k!==mine).map(k=>`<p><b>${T[k][0]}</b></p>`+(k==="ios"?ol(["No <b>Safari</b>, toque em <b>Compartilhar</b> (no iOS 26: <b>•••</b> → Compartilhar)","Toque em <b>Adicionar à Tela de Início</b>","Toque em <b>Adicionar</b>"]):T[k][1]())).join("")+"</details>";
+  h+="<p>Depois de instalado, os sons das letras funcionam <b>sem internet</b>.</p>";
+  el.innerHTML=h;
+  const bi=$("#bInstall");if(bi)bi.onclick=async()=>{try{INSTALL_EVT.prompt();await INSTALL_EVT.userChoice;}catch(e){}INSTALL_EVT=null;renderInst();};
+}
+renderInst();
+
+/* ============ TESTE DE SOM ============ */
+$("#bDiag").onclick=()=>{
+  const d=$("#diag");d.classList.add("on");
+  const c=ac();const lines=[];
+  const dev=IPAD?"iPad":IOS?"iPhone":ANDROID?"Android":"Computador";
+  const show=()=>{d.innerHTML=lines.join("<br>");};
+  lines.push(`📱 Aparelho: <b>${dev}</b>`);
+  lines.push("🔊 Tocando o som do A…");show();
+  if(c) playSyn("a",1.0);
+  setTimeout(()=>{
+    lines[1]=c&&c.state==="running"?"🔊 Som das letras: <b>✅ funcionando</b> (ouviu “aaaa”?)":"🔊 Som das letras: <b>⚠️ bloqueado</b>. Toque no botão de novo.";
+    if(IOS&&!navigator.audioSession) lines.push("ℹ️ Neste iPhone o som pode sumir no <b>modo silencioso</b>.");
+    const pt=("speechSynthesis" in window)?speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang)):[];
+    lines.push(VOICE?`🗣️ Voz: <b>${VOICE.name}</b> (${pt.length} voz${pt.length===1?"":"es"} em português)`:"🗣️ Voz: <b>⚠️ nenhuma voz em português</b>. Veja “Sem som?” abaixo.");
+    lines.push("🗣️ Falando…");show();
+    const k=lines.length-1;let ok=false;
+    speak("Oi! O som está funcionando.",{onstart:()=>{ok=true;},onend:()=>{lines[k]=ok?"🗣️ Fala: <b>✅ funcionando</b>":"🗣️ Fala: <b>⚠️ não respondeu</b>";show();}});
+  },1200);
+};
+
+renderGrid();
+// pré-calcula o volume dos sons
+setTimeout(()=>Object.keys(SYN).forEach(k=>normFor(k)),800);
+// app instalável (só funciona no site, não dentro do Claude)
+if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
+  window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});
+}
+</script>
+</body>
+</html>
