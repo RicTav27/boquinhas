@@ -42,4 +42,15 @@ Depois é só dar commit e push na `main`. O GitHub Pages publica sozinho.
 ## Observações
 - Os sons das letras são gerados no próprio aparelho. Barulhinhos, sílabas e palavras usam a voz em português do celular.
 - No iPhone, tire do modo silencioso. Na aba **Pais** há o botão **Testar som deste aparelho**.
-- Logo do Instituto Presbiteriano de Educação (IPE) usada no cabeçalho com identificação da escola.
+
+## Licença
+**CC BY-NC-SA 4.0**, © 2026 RicTav27. Uso livre e gratuito, **sem fins comerciais**.
+
+Pode usar, copiar, adaptar e compartilhar, desde que:
+- **Não venda nem lucre com isso.** Nada de app pago, curso pago, anúncios ou revenda
+- **Dê o crédito**: cite o autor e o link deste projeto
+- **Mantenha a mesma licença** em tudo que for criado a partir daqui
+
+Resumo oficial em português: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
+
+A logo e o nome do IPE e as fontes têm regras próprias. Veja [NOTICE.md](NOTICE.md).
