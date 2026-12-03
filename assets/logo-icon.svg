@@ -1,16 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Boquinhas ABC">
-  <defs>
-    <clipPath id="hole"><ellipse cx="256" cy="268" rx="106" ry="64"/></clipPath>
-  </defs>
   <rect width="512" height="512" rx="112" fill="#8A2A33"/>
-  <!-- lábios -->
-  <path d="M84 262 C84 194 158 152 224 162 Q256 168 288 162 C354 152 428 194 428 262 C428 332 354 380 256 380 C158 380 84 332 84 262Z" fill="#FF7A93"/>
-  <!-- boca aberta -->
-  <ellipse cx="256" cy="268" rx="106" ry="64" fill="#4A1218"/>
-  <g clip-path="url(#hole)">
-    <!-- dentes de cima -->
-    <rect x="190" y="200" width="132" height="34" rx="12" fill="#FFFFFF"/>
-    <!-- língua -->
-    <ellipse cx="256" cy="332" rx="62" ry="46" fill="#FFB3C1"/>
+  <path d="M256 78 C348 78 418 146 418 236 C418 326 348 394 256 394 C238 394 221 392 206 388 L146 432 C137 439 126 430 130 419 L146 362 C118 336 94 294 94 236 C94 146 164 78 256 78Z" fill="#FFD60A"/>
+  <g fill="none" stroke="#8A2A33" stroke-width="40" stroke-linecap="round">
+    <circle cx="256" cy="240" r="56"/>
+    <path d="M312 184 V296"/>
   </g>
 </svg>
