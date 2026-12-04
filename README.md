@@ -44,13 +44,17 @@ Depois é só dar commit e push na `main`. O GitHub Pages publica sozinho.
 - No iPhone, tire do modo silencioso. Na aba **Pais** há o botão **Testar som deste aparelho**.
 
 ## Licença
-**CC BY-NC-SA 4.0**, © 2026 RicTav27. Uso livre e gratuito, **sem fins comerciais**.
+© 2026 RicTav27. Uso livre e gratuito, **sem fins comerciais**.
 
-Pode usar, copiar, adaptar e compartilhar, desde que:
-- **Não venda nem lucre com isso.** Nada de app pago, curso pago, anúncios ou revenda
-- **Dê o crédito**: cite o autor e o link deste projeto
-- **Mantenha a mesma licença** em tudo que for criado a partir daqui
+- **Código:** [PolyForm Noncommercial 1.0.0](LICENSE)
+- **Textos, ícones, imagens e logo do app:** [CC BY-NC-SA 4.0](LICENSE-CONTEUDO) ([resumo em português](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br))
 
-Resumo oficial em português: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
+Pode:
+- **Usar** em casa, na escola, em aulas particulares, atendimentos e terapias, sem cobrar pelo acesso ao app
+- **Estudar, adaptar e compartilhar** sem fins lucrativos, dando o crédito (autor e link deste projeto)
+
+Não pode:
+- **Vender nem lucrar com o app:** nada de app pago, curso pago, anúncios ou revenda
+- **Fechar o conteúdo:** textos, ícones e imagens adaptados continuam sob CC BY-NC-SA 4.0
 
 A logo e o nome do IPE e as fontes têm regras próprias. Veja [NOTICE.md](NOTICE.md).

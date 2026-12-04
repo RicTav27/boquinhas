@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.9 (2026-12-04)
+- Licença: código sob PolyForm Noncommercial 1.0.0, com uso liberado em aulas, atendimentos e terapias, inclusive particulares. Textos, ícones, imagens e logo seguem em CC BY-NC-SA 4.0 (LICENSE-CONTEUDO)
+
 ## 1.0.8 (2026-12-04)
 - Logo nova com símbolo no lugar da letra: balão de fala com ondas de som. Ícones, favicon, imagem de compartilhamento e marca horizontal refeitos
 
