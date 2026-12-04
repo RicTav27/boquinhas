@@ -180,7 +180,7 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
 
     <section class="view on" id="v-letras">
       <button class="installbar" id="bInstallHome" hidden><span class="e">📲</span><span><b>Instalar na tela de início</b><small>Abre como app, até sem internet</small></span></button>
-      <div class="seg" id="ordSeg" role="group" aria-label="Ordem das letras"><button data-o="vc">🌈 Vogais e consoantes</button><button data-o="abc">🔤 A a Z</button></div>
+      <div class="seg" id="ordSeg" role="group" aria-label="Ordem das letras"><button data-o="abc">🔤 A a Z</button><button data-o="vc">🌈 Vogais e consoantes</button></div>
       <div class="sec-title" id="tVog">🌈 Vogais</div>
       <div class="grid" id="g-vog"></div>
       <div class="sec-title" id="tCon">🧩 Consoantes</div>
@@ -767,7 +767,7 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clea
 try{localStorage.removeItem("bq_seen");}catch(e){}   // versões antigas marcavam as letras já vistas
 function tileHTML(c,i){return `<button class="tile ${VOG.has(c.up)?"v":""}" data-i="${i}" aria-label="Letra ${c.up}, ${c.sub}">
   <div class="ltr">${c.up}<span>${c.lo}</span></div><div class="emo">${c.emo}</div><div class="ono">${c.short||c.ono}</div></button>`;}
-let ORD="vc";try{ORD=localStorage.getItem("bq_ord")==="abc"?"abc":"vc";}catch(e){}
+let ORD="abc";try{ORD=localStorage.getItem("bq_ord")==="vc"?"vc":"abc";}catch(e){}
 function order(){ // índices das fichas na ordem escolhida
   const ix=L.map((c,i)=>i);
   if(ORD==="abc") return ix.sort((a,b)=>L[a].up.localeCompare(L[b].up)||a-b);

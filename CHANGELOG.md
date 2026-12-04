@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.6 (2026-12-04)
+- A a Z agora é a ordem inicial das letras
+
 ## 1.0.5 (2026-12-04)
 - Escolha da ordem das letras na tela inicial: vogais e consoantes, ou ordem alfabética de A a Z. A escolha fica guardada e os botões de anterior e próxima seguem a ordem escolhida
 
