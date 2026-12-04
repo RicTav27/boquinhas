@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.8 (2026-12-04)
+- Logo nova com símbolo no lugar da letra: balão de fala com ondas de som. Ícones, favicon, imagem de compartilhamento e marca horizontal refeitos
+
 ## 1.0.7 (2026-12-04)
 - Volume dos sons nivelado: todos os sons ficam com a mesma força para o ouvido (diferença caiu de 6 dB para menos de 1 dB). Nenhum som estoura e o pico mais alto ficou em −2,6 dBFS
 

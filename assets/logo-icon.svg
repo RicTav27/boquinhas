@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Boquinhas ABC">
   <rect width="512" height="512" rx="112" fill="#8A2A33"/>
   <path d="M256 78 C348 78 418 146 418 236 C418 326 348 394 256 394 C238 394 221 392 206 388 L146 432 C137 439 126 430 130 419 L146 362 C118 336 94 294 94 236 C94 146 164 78 256 78Z" fill="#FFD60A"/>
-  <g fill="none" stroke="#8A2A33" stroke-width="40" stroke-linecap="round">
-    <circle cx="256" cy="240" r="56"/>
-    <path d="M312 184 V296"/>
-  </g>
+  <g fill="none" stroke="#8A2A33" stroke-width="32" stroke-linecap="round"><path d="M160 214 V258"/><path d="M208 174 V298"/><path d="M256 144 V328"/><path d="M304 174 V298"/><path d="M352 214 V258"/></g>
 </svg>
