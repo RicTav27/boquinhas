@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.5 (2026-12-04)
+- Escolha da ordem das letras na tela inicial: vogais e consoantes, ou ordem alfabética de A a Z. A escolha fica guardada e os botões de anterior e próxima seguem a ordem escolhida
+
 ## 1.0.4 (2026-12-03)
 - Botão "Instalar na tela de início" na tela inicial: no Android abre o pedido do navegador, no iPhone e iPad mostra o passo a passo. Some quando o app já está instalado
 - Fichas novas para letras com outro som: C suave (ce, ci = som de S), G suave (ge, gi = som de J), S entre vogais (som de Z, casa) e L no fim da sílaba (som de U, sol). Ficam fora do jogo para não confundir

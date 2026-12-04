@@ -146,6 +146,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .installbar b{display:block;font-family:"Baloo","Andika",sans-serif;font-size:19px;line-height:1.1}
 .installbar small{display:block;font-size:13.5px;color:#4a3a00;margin-top:2px}
 .installbar[hidden]{display:none}
+.sec-title[hidden],.grid[hidden]{display:none}
+.seg{display:flex;gap:6px;margin:6px 0 2px;padding:4px;background:var(--soft);border-radius:18px}
+.seg button{flex:1;min-height:44px;padding:6px 8px;border-radius:14px;font-weight:800;font-size:14.5px;color:var(--navy-d);line-height:1.15}
+.seg button.on{background:var(--navy);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(43,12,16,.55);display:flex;align-items:flex-end;justify-content:center;padding:0 0 env(safe-area-inset-bottom)}
 .modal[hidden]{display:none}
 .mbox{position:relative;width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;background:var(--paper);border-radius:28px 28px 0 0;padding:22px 20px 20px;border:4px solid var(--navy);border-bottom:0}
@@ -176,9 +180,10 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
 
     <section class="view on" id="v-letras">
       <button class="installbar" id="bInstallHome" hidden><span class="e">📲</span><span><b>Instalar na tela de início</b><small>Abre como app, até sem internet</small></span></button>
-      <div class="sec-title">🌈 Vogais</div>
+      <div class="seg" id="ordSeg" role="group" aria-label="Ordem das letras"><button data-o="vc">🌈 Vogais e consoantes</button><button data-o="abc">🔤 A a Z</button></div>
+      <div class="sec-title" id="tVog">🌈 Vogais</div>
       <div class="grid" id="g-vog"></div>
-      <div class="sec-title">🧩 Consoantes</div>
+      <div class="sec-title" id="tCon">🧩 Consoantes</div>
       <div class="grid" id="g-con"></div>
     </section>
 
@@ -224,7 +229,7 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
           <li>Feche e abra o app de novo depois de uma ligação.</li>
         </ul></details>
         <p id="voiceinfo" style="color:#7a5a5e;font-size:14px;margin-top:12px"></p>
-        <p style="color:#7a5a5e;font-size:13px;margin-top:6px">Colégio IPE, Boquinhas ABC versão 1.0.4</p>
+        <p style="color:#7a5a5e;font-size:13px;margin-top:6px">Colégio IPE, Boquinhas ABC versão 1.0.5</p>
         <p style="color:#7a5a5e;font-size:13px;margin-top:4px">Uso livre e gratuito. É proibido vender ou usar para ganhar dinheiro (licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>).</p>
       </div>
     </section>
@@ -762,10 +767,26 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clea
 try{localStorage.removeItem("bq_seen");}catch(e){}   // versões antigas marcavam as letras já vistas
 function tileHTML(c,i){return `<button class="tile ${VOG.has(c.up)?"v":""}" data-i="${i}" aria-label="Letra ${c.up}, ${c.sub}">
   <div class="ltr">${c.up}<span>${c.lo}</span></div><div class="emo">${c.emo}</div><div class="ono">${c.short||c.ono}</div></button>`;}
-function renderGrid(){
-  $("#g-vog").innerHTML=L.map((c,i)=>VOG.has(c.up)?tileHTML(c,i):"").join("");
-  $("#g-con").innerHTML=L.map((c,i)=>VOG.has(c.up)?"":tileHTML(c,i)).join("");
+let ORD="vc";try{ORD=localStorage.getItem("bq_ord")==="abc"?"abc":"vc";}catch(e){}
+function order(){ // índices das fichas na ordem escolhida
+  const ix=L.map((c,i)=>i);
+  if(ORD==="abc") return ix.sort((a,b)=>L[a].up.localeCompare(L[b].up)||a-b);
+  return [...ix.filter(i=>VOG.has(L[i].up)),...ix.filter(i=>!VOG.has(L[i].up))];
 }
+function renderGrid(){
+  const o=order();
+  if(ORD==="abc"){
+    $("#g-vog").innerHTML=o.map(i=>tileHTML(L[i],i)).join("");$("#g-con").innerHTML="";
+    $("#tVog").hidden=true;$("#tCon").hidden=true;$("#g-con").hidden=true;
+  }else{
+    $("#g-vog").innerHTML=o.filter(i=>VOG.has(L[i].up)).map(i=>tileHTML(L[i],i)).join("");
+    $("#g-con").innerHTML=o.filter(i=>!VOG.has(L[i].up)).map(i=>tileHTML(L[i],i)).join("");
+    $("#tVog").hidden=false;$("#tCon").hidden=false;$("#g-con").hidden=false;
+  }
+  document.querySelectorAll("#ordSeg button").forEach(b=>{const on=b.dataset.o===ORD;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+}
+document.querySelector("#ordSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ORD=b.dataset.o;try{localStorage.setItem("bq_ord",ORD);}catch(x){}renderGrid();});
+function stepCard(d){const o=order(),k=o.indexOf(CUR);openCard(o[(k+d+o.length)%o.length]);}
 document.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){ac();openCard(+t.dataset.i);}});
 
 const DM=makeMouth($("#dmouth"));draw(DM,REST,0);
@@ -775,7 +796,7 @@ function openCard(i,auto=true){
   stopAll();document.body.classList.add("show-detail");window.scrollTo(0,0);
   $("#dUp").textContent=c.up;$("#dLo").textContent=c.lo;$("#dcUp").textContent=c.up;$("#dcLo").textContent=c.lo;
   $("#dEmo").textContent=c.emo;$("#dOno").textContent=c.ono.toUpperCase();$("#dSub").textContent=c.sub;
-  $("#dcount").innerHTML=`${CUR+1}<span class="cnt-long"> de </span><span class="cnt-short">/</span>${L.length}`;
+  $("#dcount").innerHTML=`${order().indexOf(CUR)+1}<span class="cnt-long"> de </span><span class="cnt-short">/</span>${L.length}`;
   $("#dTip").textContent=c.tip;
   $("#bOno").hidden=!c.say;if(c.say)$("#bOnoT").textContent=c.say.length>14?"Barulhinho":c.say.replace(/[!?]$/,"");
   $("#bSil").hidden=!c.syl;
@@ -799,8 +820,8 @@ function openCard(i,auto=true){
 }
 function closeCard(){stopAll();stopCam();document.body.classList.remove("show-detail");renderGrid();}
 $("#back").onclick=closeCard;
-$("#prev").onclick=()=>openCard(CUR-1);
-$("#next").onclick=()=>openCard(CUR+1);
+$("#prev").onclick=()=>stepCard(-1);
+$("#next").onclick=()=>stepCard(1);
 $("#bSom").onclick=()=>{ac();playSound(DM,L[CUR]);};
 $("#bOno").onclick=()=>{const c=L[CUR];if(c.say)speakAnim(DM,c,c.say);};
 $("#bNome").onclick=()=>{const c=L[CUR];stopAll();speak(c.name,{onstart:()=>animate(DM,[{p:POSE[VPOSE[vowelOf(c.name)]],d:150,hold:350},{p:REST,d:250}])});};
@@ -820,9 +841,9 @@ if(window.self!==window.top||!(navigator.mediaDevices&&navigator.mediaDevices.ge
 // arrastar para trocar de letra
 let tx=null;
 $("#detail").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
-$("#detail").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)openCard(CUR+(dx<0?1:-1));});
+$("#detail").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)stepCard(dx<0?1:-1);});
 document.addEventListener("keydown",e=>{if(!document.body.classList.contains("show-detail"))return;
-  if(e.key==="ArrowRight")openCard(CUR+1);if(e.key==="ArrowLeft")openCard(CUR-1);if(e.key===" "){e.preventDefault();playSound(DM,L[CUR]);}if(e.key==="Escape")closeCard();});
+  if(e.key==="ArrowRight")stepCard(1);if(e.key==="ArrowLeft")stepCard(-1);if(e.key===" "){e.preventDefault();playSound(DM,L[CUR]);}if(e.key==="Escape")closeCard();});
 
 /* ============ ABAS ============ */
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
