@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.11 (2026-12-05)
+- Tirei o balanço do emoji e o pulo das letras na ficha
+
 ## 1.0.10 (2026-12-05)
 - Boca revisada: E fechado e I mostram a frestinha entre os dentes (antes ficavam iguais ao S). No C, K, G e R forte a língua aparece subindo do fundo, no lugar de uma barra
 - Q: dica corrigida (em que e qui o U fica mudo), sílabas que e qui sem biquinho, palavras quadro, queijo e quilo
