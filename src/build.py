@@ -19,7 +19,7 @@ except ImportError:
 
 html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
 for k, v in {"ANDIKA400": f("andika-latin-400-normal.woff2"), "ANDIKA700": f("andika-latin-700-normal.woff2"),
-             "PLAYWRITE": f("playwrite-br-latin-400-normal.woff2"), "BALOO": f("baloo-2-latin-700-normal.woff2"),
+             "NUNITO": f("nunito-latin-800-normal.woff2"), "PLAYWRITE": f("playwrite-br-latin-400-normal.woff2"), "BALOO": f("baloo-2-latin-700-normal.woff2"),
              "LOGO": logo, "SILENT": open(os.path.join(HERE, "silent.b64")).read().strip(), "VERSION": VERSION}.items():
     html = html.replace(f"%%{k}%%", v)
 assert "%%" not in html, "sobrou marcador sem trocar"

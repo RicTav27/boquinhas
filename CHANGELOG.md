@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.12 (2026-12-05)
+- Letras grandes na fonte Nunito: o a com duas voltas, igual ao do chaveiro e dos livros, e o l com perninha, que não se confunde com o I. Textos seguem em Andika, a cursiva segue em Playwrite BR
+- Ortografia: botões com Crec, Ploc, Toc e Oh sem acento, dica do E com eca e explicação dos pais com efe. A voz continua pronunciando certo
+
 ## 1.0.11 (2026-12-05)
 - Tirei o balanço do emoji e o pulo das letras na ficha
 

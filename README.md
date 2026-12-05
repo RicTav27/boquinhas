@@ -35,7 +35,7 @@ Depois é só dar commit e push na `main`. O GitHub Pages publica sozinho.
 |---|---|
 | `index.html`, `404.html`, `sw.js`, `manifest.webmanifest` | **Gerados**, não edite à mão |
 | `src/template.html` | Código do app (edite aqui) |
-| `src/fonts/` | Fontes embutidas no app (Andika, Baloo 2, Playwrite BR), todas com licença livre |
+| `src/fonts/` | Fontes embutidas no app (Andika, Nunito, Baloo 2, Playwrite BR), todas com licença livre |
 | `assets/` | Logo em SVG (ícone e marca horizontal) |
 | `icon-*.png`, `apple-touch-icon.png`, `favicon.*`, `og-image.png` | Ícones e imagem de compartilhamento |
 

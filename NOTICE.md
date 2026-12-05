@@ -17,5 +17,6 @@ As fontes abaixo estão dentro do app e mantêm a licença original. As licença
 | Fonte | Autoria | Licença |
 |---|---|---|
 | Andika | SIL International | [LICENSE-Andika.txt](src/fonts/LICENSE-Andika.txt) |
+| Nunito | The Nunito Project Authors | [LICENSE-Nunito.txt](src/fonts/LICENSE-Nunito.txt) |
 | Baloo 2 | The Baloo 2 Project Authors | [LICENSE-Baloo2.txt](src/fonts/LICENSE-Baloo2.txt) |
 | Playwrite BR | Google / TypeTogether | [LICENSE-PlaywriteBR.txt](src/fonts/LICENSE-PlaywriteBR.txt) |
