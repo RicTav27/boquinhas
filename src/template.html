@@ -216,7 +216,7 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
           <li><b>Toque na letra</b> e depois em <b>🔊 Som</b>. A boquinha mostra o jeito certo.</li>
           <li>Peça para a criança <b>imitar a boquinha</b>. Use <b>🪞 Espelho</b> para ela se ver.</li>
           <li>Ligue <b>🐢 Devagar</b> se ela tiver dificuldade.</li>
-          <li>Diga o <b>som</b> da letra, não só o nome. Ex.: F é <b>ffff</b>, não “efe”.</li>
+          <li>Diga o <b>som</b> da letra, não só o nome. Ex.: F é <b>ffff</b>, não "éfe".</li>
           <li>Depois do som, toque em <b>🧩 Sílabas</b> e nas <b>palavras</b>.</li>
           <li>No <b>🎯 Jogo</b>, a criança ouve o som e escolhe a letra.</li>
         </ul>
@@ -360,12 +360,12 @@ const L=[
  {id:"e1",up:"E",lo:"e",emo:"😄",ono:"Eeeee!",say:null,sub:"E fechado (ê)",name:"é",pose:"e",syn:"e",voz:1,
   tip:"Sorria mostrando os dentes, boca pouco aberta: êêê.",words:["ema","ele","você"]},
  {id:"e2",up:"E",lo:"e",emo:"🤢",ono:"Eeeeca!",say:"Eca!",sub:"E aberto (é)",name:"é",pose:"eh",syn:"eh",voz:1,
-  tip:"Abra mais a boca e estique os lábios, como quem acha nojento: eca!",words:["égua","café","pé"]},
+  tip:"Abra mais a boca e estique os lábios, como quem acha nojento: éca!",words:["égua","café","pé"]},
  {id:"i",up:"I",lo:"i",emo:"😱",ono:"Iiiii!",say:"Ih!",sub:"I",name:"i",pose:"i",syn:"i",voz:1,
   tip:"Lábios bem esticados para os lados, dentes quase juntos: iiii.",words:["ilha","igreja","ioiô"]},
  {id:"o1",up:"O",lo:"o",emo:"😯",ono:"Ooooo!",say:"Ô!",sub:"O fechado (ô)",name:"ó",pose:"o",syn:"o",voz:1,
   tip:"Lábios redondos, boca meio aberta: ôôô.",words:["ovo","olho","avô"]},
- {id:"o2",show:"Oh!",up:"O",lo:"o",emo:"😮",ono:"Ooooh!",say:"Óh!",sub:"O aberto (ó), de espanto",name:"ó",pose:"oh",syn:"oh",voz:1,
+ {id:"o2",up:"O",lo:"o",emo:"😮",ono:"Ooooh!",say:"Óh!",sub:"O aberto (ó), de espanto",name:"ó",pose:"oh",syn:"oh",voz:1,
   tip:"Boca bem aberta e redonda, de susto: óóóh!",words:["óculos","ótimo","avó"]},
  {id:"u",up:"U",lo:"u",emo:"📣",ono:"Uuuuu!",say:"Uh!",sub:"U",name:"u",pose:"u",syn:"u",voz:1,
   tip:"Faça um biquinho bem redondo e para frente: uuuu.",words:["uva","urso","urubu"]},
@@ -397,15 +397,15 @@ const L=[
   tip:"Biquinho com os dentes juntinhos. Sopre sem voz, como quem pede silêncio: xxxx.",syl:["xa","xe","xi","xo","xu"],words:["xícara","peixe","xadrez"]},
  {id:"b",up:"B",syn:"b",lo:"b",emo:"💣",ono:"Bbbboom!",say:"Bum!",sub:"Bomba",name:"bê",stop:["m","u"],voz:1,
   tip:"Lábios fechados e, de uma vez, abra com a voz ligada: b! Bum!",syl:["ba","be","bi","bo","bu"],words:["bola","boca","bebê"]},
- {id:"c",show:"Crec, crec!",up:"C",syn:"k",lo:"c",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Ovo quebrando",name:"cê",stop:["k","eh"],
+ {id:"c",up:"C",syn:"k",lo:"c",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Ovo quebrando",name:"cê",stop:["k","eh"],
   tip:"A parte de trás da língua sobe e solta o ar, sem voz: c! Com A, O e U: ca, co, cu.",syl:["ca","co","cu"],words:["casa","copo","cubo"]},
  {id:"c2",up:"C",syn:"s",lo:"c",emo:"🧅",ono:"Ssss… cê-cê",short:"Som de S",say:null,sub:"C suave: com E e I tem som de S",name:"cê",pose:"s",ar:1,
   tip:"Com E e I, o C muda de som e passa a soar como S: ce, ci. Dentes juntinhos e sopre sem voz.",syl:["ce","ci"],words:["cebola","cinema","cenoura"]},
- {id:"p",show:"Ploc!",up:"P",syn:"p",lo:"p",emo:"🎈",ono:"Ploc!",say:"Plóc!",sub:"Bola de chiclete",name:"pê",stop:["m","oh"],
-  tip:"Lábios fechados e solte o ar de uma vez, sem voz: p! Ploc!",syl:["pa","pe","pi","po","pu"],words:["pato","pipa","pé"]},
+ {id:"p",up:"P",syn:"p",lo:"p",emo:"🎈",ono:"Ploc!",say:"Plóc!",sub:"Bola de chiclete",name:"pê",stop:["m","oh"],
+  tip:"Lábios fechados e solte o ar de uma vez, sem voz: p! Plóc!",syl:["pa","pe","pi","po","pu"],words:["pato","pipa","pé"]},
  {id:"d",up:"D",syn:"d",lo:"d",emo:"🔔",ono:"Ding dong",say:"Dim, dom!",sub:"Campainha",name:"dê",stop:["n","i"],voz:1,
   tip:"Ponta da língua atrás dos dentes de cima e solte com a voz ligada: d!",syl:["da","de","di","do","du"],words:["dado","dedo","dente"]},
- {id:"t",show:"Toc, toc!",up:"T",syn:"t",lo:"t",emo:"🚪",ono:"Toc-toc",say:"Tóc, tóc!",sub:"Batendo na porta",name:"tê",stop:["n","oh"],
+ {id:"t",up:"T",syn:"t",lo:"t",emo:"🚪",ono:"Toc-toc",say:"Tóc, tóc!",sub:"Batendo na porta",name:"tê",stop:["n","oh"],
   tip:"Ponta da língua atrás dos dentes de cima e solte o ar sem voz: t!",syl:["ta","te","ti","to","tu"],words:["tatu","teto","tomate"]},
  {id:"g",up:"G",syn:"g",lo:"g",emo:"🥤",ono:"Glu-glu",say:"Glu, glu!",sub:"Bebendo água",name:"gê",stop:["k","u"],voz:1,
   tip:"O fundo da língua sobe e solta com a voz ligada, como quem bebe água: g! Com A, O e U: ga, go, gu.",syl:["ga","go","gu"],words:["gato","gola","galinha"]},
@@ -415,7 +415,7 @@ const L=[
   tip:"O Q vem sempre com U. Em qua o U aparece no som (quadro). Em que e qui o U fica mudo (queijo, quilo).",syl:["qua","que","qui"],words:["quadro","queijo","quilo"]},
  {id:"h",up:"H",lo:"h",emo:"🔇",ono:"Sem som",say:"O H sozinho não tem som!",sub:"Letra silenciosa",name:"agá",silent:1,
   tip:"No começo da palavra o H não tem som. A boca já faz a vogal que vem depois: hora, hipopótamo.",syl:["ha","he","hi","ho","hu"],words:["hora","hipopótamo","hoje"]},
- {id:"k",show:"Crec, crec!",up:"K",syn:"k",lo:"k",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Igual ao C de casa",name:"cá",stop:["k","eh"],
+ {id:"k",up:"K",syn:"k",lo:"k",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Igual ao C de casa",name:"cá",stop:["k","eh"],
   tip:"O K tem o mesmo som do C de casa: k! Aparece em nomes e palavras de outras línguas.",syl:["ka","ke","ki","ko","ku"],words:["kiwi","karatê","Kátia"]},
  {id:"w",up:"W",lo:"w",emo:"📣",ono:"Uuuuu!",say:"Uh!",sub:"Som de U (às vezes de V)",name:"dáblio",pose:"u",syn:"u",voz:1,
   tip:"O W costuma ter som de U, como em web. Em alguns nomes tem som de V, como em Wagner.",words:["web","Wilson","Wagner"]},

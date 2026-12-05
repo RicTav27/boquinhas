@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.14 (2026-12-05)
+- Voltaram as formas com acento que ajudam na pronúncia: botões Créc, Plóc, Tóc e Óh, dica do E com éca e explicação dos pais com éfe
+
 ## 1.0.13 (2026-12-05)
 - Textos revisados para tirar expressões coloquiais: "vira som de" virou "tem som de", "fica igual ao" virou "passa a soar como", "não dá para instalar" virou "não é possível instalar", entre outros. Os diminutivos para as crianças (biquinho, juntinhos) continuam
 
