@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.10 (2026-12-05)
+- Boca revisada: E fechado e I mostram a frestinha entre os dentes (antes ficavam iguais ao S). No C, K, G e R forte a língua aparece subindo do fundo, no lugar de uma barra
+- Q: dica corrigida (em que e qui o U fica mudo), sílabas que e qui sem biquinho, palavras quadro, queijo e quilo
+- Animações novas e leves: letras pulam quando o som toca, emoji dá um oi ao abrir a ficha, fichas entram em cascata, estrelinhas no acerto do jogo
+- Jogo: depois de um erro, o som toca de novo sozinho
+- Todas as animações param se o aparelho estiver com "reduzir movimento" ligado
+
 ## 1.0.9 (2026-12-04)
 - Licença: código sob PolyForm Noncommercial 1.0.0, com uso liberado em aulas, atendimentos e terapias, inclusive particulares. Textos, ícones, imagens e logo seguem em CC BY-NC-SA 4.0 (LICENSE-CONTEUDO)
 

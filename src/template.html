@@ -137,7 +137,18 @@ details.tip p{margin:8px 0 2px;font-size:16.5px;line-height:1.4}
 @keyframes wind{to{stroke-dashoffset:-24}}
 .buzz{animation:buzz .09s linear infinite}
 @keyframes buzz{50%{transform:translateY(1.2px)}}
-@media (prefers-reduced-motion:reduce){.wind path,.buzz{animation:none}}
+.lprint.pop,.lcurs.pop{animation:pop .45s ease-out}
+@keyframes pop{40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.emo-big.hi{animation:hi .7s ease-in-out}
+@keyframes hi{20%{transform:rotate(-12deg) scale(1.08)}45%{transform:rotate(10deg) scale(1.08)}70%{transform:rotate(-5deg)}100%{transform:none}}
+.grid.in .tile{animation:tin .35s ease-out backwards}
+@keyframes tin{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.stars.pop{animation:pop .5s ease-out}
+.burst{position:fixed;pointer-events:none;z-index:70;font-size:26px;animation:fly .8s ease-out forwards}
+@keyframes fly{from{transform:translate(-50%,-50%) scale(.6);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1);opacity:0}}
+.opt.ok{animation:pop .45s ease-out}
+.feedback.show{animation:pop .4s ease-out}
+@media (prefers-reduced-motion:reduce){.wind path,.buzz,.lprint.pop,.lcurs.pop,.emo-big.hi,.grid.in .tile,.stars.pop,.opt.ok,.feedback.show{animation:none}.burst{display:none}}
 /* iPhone/iPad/Android: texto, toque e área segura (mesmo esquema do MedPrumo) */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .installbar{width:100%;display:flex;align-items:center;gap:12px;text-align:left;margin:2px 0 4px;padding:12px 16px;border-radius:20px;background:var(--amarelo);border:3px solid #c9a300;box-shadow:0 5px 0 #9c7f00;min-height:64px}
@@ -294,9 +305,9 @@ const P=(o)=>Object.assign({},REST,o);
 const POSE={
   a:P({open:.9,wide:.55,round:0,teeth:.55,teethL:.2}),
   an:P({open:.42,wide:.45,round:.15,teeth:.6,teethL:.2}),
-  e:P({open:.3,wide:.95,round:0,teeth:1,teethL:.8}),
+  e:P({open:.34,wide:.95,round:0,teeth:.55,teethL:.35}),
   eh:P({open:.68,wide:.8,round:0,teeth:.8,teethL:.5}),
-  i:P({open:.16,wide:1,round:0,teeth:1,teethL:1}),
+  i:P({open:.24,wide:1,round:0,teeth:.4,teethL:.3}),
   o:P({open:.45,wide:.1,round:.8,teeth:.3}),
   oh:P({open:.85,wide:.2,round:.65,teeth:.35,teethL:.1}),
   u:P({open:.14,wide:0,round:1,teeth:.1}),
@@ -403,7 +414,7 @@ const L=[
  {id:"g2",up:"G",syn:"j",lo:"g",emo:"🦒",ono:"Jjjj… gê-gê",short:"Som de J",say:null,sub:"G suave: com E e I vira som de J",name:"gê",pose:"x",voz:1,ar:1,
   tip:"Com E e I, o G muda de som e fica igual ao J: ge, gi. Biquinho, dentes juntinhos e sopre com voz.",syl:["ge","gi"],words:["gelo","girafa","gema"]},
  {id:"q",up:"Q",syn:"k",lo:"q",emo:"🦆",ono:"Quá-quá",say:"Quá, quá!",sub:"Pato",name:"quê",stop:["k","u","a"],
-  tip:"O Q quase sempre vem com U: qua, que, qui. Fundo da língua sobe, depois biquinho.",syl:["qua","que","qui"],words:["queijo","quati","quadro"]},
+  tip:"O Q vem sempre com U. Em qua o U aparece no som (quadro). Em que e qui o U fica mudo (queijo, quilo).",syl:["qua","que","qui"],words:["quadro","queijo","quilo"]},
  {id:"h",up:"H",lo:"h",emo:"🔇",ono:"Sem som",say:"O H sozinho não tem som!",sub:"Letra silenciosa",name:"agá",silent:1,
   tip:"No começo da palavra o H não tem som. A boca já faz a vogal que vem depois: hora, hipopótamo.",syl:["ha","he","hi","ho","hu"],words:["hora","hipopótamo","hoje"]},
  {id:"k",up:"K",syn:"k",lo:"k",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Igual ao C de casa",name:"cá",stop:["k","eh"],
@@ -495,7 +506,7 @@ function draw(M,p,t){
   // língua
   const tb=p.tongueBack;
   M.tongue.setAttribute("cx",cx);M.tongue.setAttribute("rx",f1(wi*.78));
-  M.tongue.setAttribute("cy",f1(lerp(ly+6,cy+h*.12,tb)));M.tongue.setAttribute("ry",f1(lerp(14,h*.42+12,tb)));
+  M.tongue.setAttribute("cy",f1(ly+6));M.tongue.setAttribute("ry",f1(lerp(14,(ly-uy)*.62+6,tb)));M.tongue.setAttribute("rx",f1(wi*lerp(.78,.9,tb)));
   const tu=p.tongueUp, tipY=lerp(ly+8,uy+3,tu), tw2=16+wi*.12;
   M.tip.setAttribute("d",`M${f1(cx-tw2)} ${f1(ly+14)} C${f1(cx-tw2)} ${f1(tipY+10)} ${f1(cx-tw2*.5)} ${f1(tipY)} ${cx} ${f1(tipY)} C${f1(cx+tw2*.5)} ${f1(tipY)} ${f1(cx+tw2)} ${f1(tipY+10)} ${f1(cx+tw2)} ${f1(ly+14)}Z`);
   M.tip.style.opacity=tu>0.03?1:0;
@@ -717,6 +728,7 @@ function seqFor(c){
 }
 function playSound(M,c,done){
   stopAll();
+  if(M===DM) document.querySelectorAll("#dcard .lprint,#dcard .lcurs").forEach(e=>bump(e,"pop"));
   if(c.silent){M.hx.style.opacity=1;animate(M,seqFor(c),()=>{M.hx.style.opacity=0;done&&done();});speak("Psiu! O agá sozinho não tem som.");return;}
   if(c.syn&&SYN[c.syn].stop){playStop(M,c,done);return;}
   if(c.syn){
@@ -751,7 +763,7 @@ function playSyl(M,c){
     const k=i,s=c.syl[i++];const vp=POSE[VPOSE[vowelOf(s)]];const cp=consPose(c);
     const fr=[];
     if(c.id==="r2"){fr.push({p:vp,d:120,hold:60},{p:POSE.r,d:70,hold:40},{p:vp,d:90,hold:300});}
-    else if(c.id==="q"){fr.push({p:POSE.k,d:110,hold:100},{p:POSE.u,d:90,hold:60},{p:vp,d:100,hold:300});}
+    else if(c.id==="q"&&s==="qua"){fr.push({p:POSE.k,d:110,hold:100},{p:POSE.u,d:90,hold:60},{p:vp,d:100,hold:300});}
     else {if(cp)fr.push({p:cp,d:120,hold:140});fr.push({p:vp,d:110,hold:320});}
     speak(c.sylSay?c.sylSay[k]:sylSay(s),{onstart:()=>animate(M,fr),onend:()=>setTimeout(next,SLOW?450:250)});
   };
@@ -765,9 +777,10 @@ function speakWord(M,w){
 
 /* ============ TELA ============ */
 const $=s=>document.querySelector(s);
+function bump(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600);}
 try{localStorage.removeItem("bq_seen");}catch(e){}   // versões antigas marcavam as letras já vistas
-function tileHTML(c,i){return `<button class="tile ${VOG.has(c.up)?"v":""}" data-i="${i}" aria-label="Letra ${c.up}, ${c.sub}">
+function tileHTML(c,i,k){return `<button style="animation-delay:${Math.min(k||0,20)*25}ms" class="tile ${VOG.has(c.up)?"v":""}" data-i="${i}" aria-label="Letra ${c.up}, ${c.sub}">
   <div class="ltr">${c.up}<span>${c.lo}</span></div><div class="emo">${c.emo}</div><div class="ono">${c.short||c.ono}</div></button>`;}
 let ORD="abc";try{ORD=localStorage.getItem("bq_ord")==="vc"?"vc":"abc";}catch(e){}
 function order(){ // índices das fichas na ordem escolhida
@@ -775,19 +788,20 @@ function order(){ // índices das fichas na ordem escolhida
   if(ORD==="abc") return ix.sort((a,b)=>L[a].up.localeCompare(L[b].up)||a-b);
   return [...ix.filter(i=>VOG.has(L[i].up)),...ix.filter(i=>!VOG.has(L[i].up))];
 }
-function renderGrid(){
+function renderGrid(anim){
   const o=order();
+  ["#g-vog","#g-con"].forEach(g=>{const el=$(g);el.classList.toggle("in",!!anim);});
   if(ORD==="abc"){
-    $("#g-vog").innerHTML=o.map(i=>tileHTML(L[i],i)).join("");$("#g-con").innerHTML="";
+    $("#g-vog").innerHTML=o.map((i,k)=>tileHTML(L[i],i,k)).join("");$("#g-con").innerHTML="";
     $("#tVog").hidden=true;$("#tCon").hidden=true;$("#g-con").hidden=true;
   }else{
-    $("#g-vog").innerHTML=o.filter(i=>VOG.has(L[i].up)).map(i=>tileHTML(L[i],i)).join("");
-    $("#g-con").innerHTML=o.filter(i=>!VOG.has(L[i].up)).map(i=>tileHTML(L[i],i)).join("");
+    $("#g-vog").innerHTML=o.filter(i=>VOG.has(L[i].up)).map((i,k)=>tileHTML(L[i],i,k)).join("");
+    $("#g-con").innerHTML=o.filter(i=>!VOG.has(L[i].up)).map((i,k)=>tileHTML(L[i],i,k)).join("");
     $("#tVog").hidden=false;$("#tCon").hidden=false;$("#g-con").hidden=false;
   }
   document.querySelectorAll("#ordSeg button").forEach(b=>{const on=b.dataset.o===ORD;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
 }
-document.querySelector("#ordSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ORD=b.dataset.o;try{localStorage.setItem("bq_ord",ORD);}catch(x){}renderGrid();});
+document.querySelector("#ordSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ORD=b.dataset.o;try{localStorage.setItem("bq_ord",ORD);}catch(x){}renderGrid(true);});
 function stepCard(d){const o=order(),k=o.indexOf(CUR);openCard(o[(k+d+o.length)%o.length]);}
 document.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){ac();openCard(+t.dataset.i);}});
 
@@ -797,7 +811,7 @@ function openCard(i,auto=true){
   CUR=(i+L.length)%L.length;const c=L[CUR];
   stopAll();document.body.classList.add("show-detail");window.scrollTo(0,0);
   $("#dUp").textContent=c.up;$("#dLo").textContent=c.lo;$("#dcUp").textContent=c.up;$("#dcLo").textContent=c.lo;
-  $("#dEmo").textContent=c.emo;$("#dOno").textContent=c.ono.toUpperCase();$("#dSub").textContent=c.sub;
+  $("#dEmo").textContent=c.emo;bump($("#dEmo"),"hi");$("#dOno").textContent=c.ono.toUpperCase();$("#dSub").textContent=c.sub;
   $("#dcount").innerHTML=`${order().indexOf(CUR)+1}<span class="cnt-long"> de </span><span class="cnt-short">/</span>${L.length}`;
   $("#dTip").textContent=c.tip;
   $("#bOno").hidden=!c.say;if(c.say)$("#bOnoT").textContent=c.say.length>14?"Barulhinho":c.say.replace(/[!?]$/,"");
@@ -892,10 +906,18 @@ $("#gopts").onclick=e=>{
   const b=e.target.closest(".opt");if(!b||!ROUND||ROUND.done)return;
   const c=ROUND.opts[+b.dataset.i];
   if(c.up===ROUND.ans.up){ROUND.done=true;b.classList.add("ok");STARS++;try{localStorage.setItem("bq_stars",STARS);}catch(e){}
-    $("#stars").textContent=`⭐ ${STARS}`;$("#gfb").textContent="🎉 Muito bem!";stopAll();speak("Muito bem! É o "+ROUND.ans.name+".");gLater(newRound,2200);}
-  else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("#gfb").textContent="🙈 Tente de novo!";}
+    $("#stars").textContent=`⭐ ${STARS}`;bump($("#stars"),"pop");$("#gfb").textContent="🎉 Muito bem!";bump($("#gfb"),"show");starBurst(b);stopAll();speak("Muito bem! É o "+ROUND.ans.name+".");gLater(newRound,2200);}
+  else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("#gfb").textContent="🙈 Tente de novo!";bump($("#gfb"),"show");clearTimeout(window.__rp);window.__rp=setTimeout(()=>{if(gameOn()&&ROUND&&!ROUND.done)playSound(GM,ROUND.ans);},900);}
 };
 
+function starBurst(el){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  for(let i=0;i<6;i++){const a=-Math.PI/2+(i-2.5)*.45,d=70+Math.random()*30,s=document.createElement("span");
+    s.className="burst";s.textContent="⭐";s.style.left=x+"px";s.style.top=y+"px";
+    s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),900);}
+}
 /* ============ INSTALAÇÃO (igual ao MedPrumo: passo a passo para cada aparelho) ============ */
 let INSTALL_EVT=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL_EVT=e;renderInst();});
@@ -969,7 +991,7 @@ $("#bDiag").onclick=()=>{
   },1200);
 };
 
-renderGrid();
+renderGrid(true);
 // pré-calcula o volume dos sons
 setTimeout(()=>Object.keys(SYN).forEach(k=>normFor(k)),800);
 // app instalável (só funciona no site, não dentro do Claude)
