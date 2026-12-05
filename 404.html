@@ -188,7 +188,7 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
     </header>
 
     <section class="view on" id="v-letras">
-      <button class="installbar" id="bInstallHome" hidden><span class="e">📲</span><span><b>Instalar na tela de início</b><small>Abre como app, até sem internet</small></span></button>
+      <button class="installbar" id="bInstallHome" hidden><span class="e">📲</span><span><b>Instalar na tela de início</b><small>Funciona como app, mesmo sem internet</small></span></button>
       <div class="seg" id="ordSeg" role="group" aria-label="Ordem das letras"><button data-o="abc">🔤 A a Z</button><button data-o="vc">🌈 Vogais e consoantes</button></div>
       <div class="sec-title" id="tVog">🌈 Vogais</div>
       <div class="grid" id="g-vog"></div>
@@ -235,10 +235,10 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
           <li>Suba o <b>volume</b> pelos botões laterais.</li>
           <li><b>iPhone/iPad:</b> desligue o <b>modo silencioso</b> (chave lateral ou Central de Controle 🔔).</li>
           <li>As falas usam a voz do aparelho. Se saírem em inglês: <b>iPhone</b> → Ajustes → Acessibilidade → Conteúdo Falado → Vozes → Português (Brasil). <b>Android</b> → Configurações → Idioma → Saída de texto para fala → Português (Brasil).</li>
-          <li>Feche e abra o app de novo depois de uma ligação.</li>
+          <li>Depois de uma ligação, feche e abra o app novamente.</li>
         </ul></details>
         <p id="voiceinfo" style="color:#7a5a5e;font-size:14px;margin-top:12px"></p>
-        <p style="color:#7a5a5e;font-size:13px;margin-top:6px">Colégio IPE, Boquinhas ABC versão 1.0.12</p>
+        <p style="color:#7a5a5e;font-size:13px;margin-top:6px">Colégio IPE, Boquinhas ABC versão 1.0.13</p>
         <p style="color:#7a5a5e;font-size:13px;margin-top:4px">Uso livre e gratuito. É proibido vender ou usar para ganhar dinheiro (licenças <a href="https://github.com/RicTav27/boquinhas/blob/main/NOTICE.md" target="_blank" rel="noopener">PolyForm Noncommercial e CC BY-NC-SA 4.0</a>).</p>
       </div>
     </section>
@@ -386,11 +386,11 @@ const L=[
  {id:"l2",up:"L",syn:"u",lo:"l",emo:"☀️",ono:"Uuuu… sol",short:"Som de U",say:null,sub:"L no fim da sílaba: som de U",name:"éle",pose:"u",voz:1,
   tip:"No fim da sílaba, o L soa como U: sol, papel, Brasil. Boca em biquinho, sem encostar a língua.",words:["sol","papel","anel"]},
  {id:"s",up:"S",lo:"s",emo:"🐍",ono:"Sssss",say:null,sub:"Cobra",name:"ésse",pose:"s",syn:"s",ar:1,
-  tip:"Dentes juntinhos, sorriso, e sopre sem voz, como a cobra: ssss.",syl:["sa","se","si","so","su"],words:["sapo","sol","sino"]},
+  tip:"Dentes juntinhos, sorriso e sopre sem voz, como a cobra: ssss.",syl:["sa","se","si","so","su"],words:["sapo","sol","sino"]},
  {id:"s2",up:"S",syn:"z",lo:"s",emo:"🏠",ono:"Zzzz… casa",short:"Som de Z",say:null,sub:"S entre vogais: som de Z",name:"ésse",pose:"s",voz:1,ar:1,
-  tip:"Quando o S fica entre duas vogais, ele ganha voz e vira Z: casa, mesa. Sinta a garganta vibrar.",syl:["asa","ese","isi","oso","usu"],sylSay:["asa","ezê","izi","ozo","uzu"],words:["casa","mesa","rosa"]},
+  tip:"Quando o S fica entre duas vogais, ele ganha voz e passa a ter som de Z: casa, mesa. Sinta a garganta vibrar.",syl:["asa","ese","isi","oso","usu"],sylSay:["asa","ezê","izi","ozo","uzu"],words:["casa","mesa","rosa"]},
  {id:"r1",up:"R",lo:"r",emo:"🐕",ono:"Rrrrr!",say:null,sub:"R forte: cachorro bravo",name:"érre",pose:"rr",syn:"rr",voz:1,
-  tip:"Som forte, lá do fundo da garganta, como o cachorro rosnando. É o R de rato e de carro.",syl:["ra","re","ri","ro","ru"],words:["rato","rua","carro"]},
+  tip:"Som forte, que vem do fundo da garganta, como o cachorro rosnando. É o R de rato e de carro.",syl:["ra","re","ri","ro","ru"],words:["rato","rua","carro"]},
  {id:"r2",up:"R",lo:"r",emo:"🐈",ono:"Rrrrr…",say:"arara",sub:"R fraquinho: gatinho",name:"érre",pose:"r",syn:"r",voz:1,trill:1,
   tip:"A ponta da língua bate de leve atrás dos dentes de cima. É o R do meio da palavra: arara, barata.",syl:["ara","ere","iri","oro","uru"],sylSay:["ára","éri","íri","óro","úru"],words:["arara","barata","pera"]},
  {id:"x",up:"X",lo:"x",emo:"🤫",ono:"Xxxxx!",say:"Xiiiiu!",sub:"Silêncio!",name:"xis",pose:"x",syn:"x",ar:1,
@@ -399,8 +399,8 @@ const L=[
   tip:"Lábios fechados e, de uma vez, abra com a voz ligada: b! Bum!",syl:["ba","be","bi","bo","bu"],words:["bola","boca","bebê"]},
  {id:"c",show:"Crec, crec!",up:"C",syn:"k",lo:"c",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Ovo quebrando",name:"cê",stop:["k","eh"],
   tip:"A parte de trás da língua sobe e solta o ar, sem voz: c! Com A, O e U: ca, co, cu.",syl:["ca","co","cu"],words:["casa","copo","cubo"]},
- {id:"c2",up:"C",syn:"s",lo:"c",emo:"🧅",ono:"Ssss… cê-cê",short:"Som de S",say:null,sub:"C suave: com E e I vira som de S",name:"cê",pose:"s",ar:1,
-  tip:"Com E e I, o C muda de som e fica igual ao S: ce, ci. Dentes juntinhos e sopre sem voz.",syl:["ce","ci"],words:["cebola","cinema","cenoura"]},
+ {id:"c2",up:"C",syn:"s",lo:"c",emo:"🧅",ono:"Ssss… cê-cê",short:"Som de S",say:null,sub:"C suave: com E e I tem som de S",name:"cê",pose:"s",ar:1,
+  tip:"Com E e I, o C muda de som e passa a soar como S: ce, ci. Dentes juntinhos e sopre sem voz.",syl:["ce","ci"],words:["cebola","cinema","cenoura"]},
  {id:"p",show:"Ploc!",up:"P",syn:"p",lo:"p",emo:"🎈",ono:"Ploc!",say:"Plóc!",sub:"Bola de chiclete",name:"pê",stop:["m","oh"],
   tip:"Lábios fechados e solte o ar de uma vez, sem voz: p! Ploc!",syl:["pa","pe","pi","po","pu"],words:["pato","pipa","pé"]},
  {id:"d",up:"D",syn:"d",lo:"d",emo:"🔔",ono:"Ding dong",say:"Dim, dom!",sub:"Campainha",name:"dê",stop:["n","i"],voz:1,
@@ -409,8 +409,8 @@ const L=[
   tip:"Ponta da língua atrás dos dentes de cima e solte o ar sem voz: t!",syl:["ta","te","ti","to","tu"],words:["tatu","teto","tomate"]},
  {id:"g",up:"G",syn:"g",lo:"g",emo:"🥤",ono:"Glu-glu",say:"Glu, glu!",sub:"Bebendo água",name:"gê",stop:["k","u"],voz:1,
   tip:"O fundo da língua sobe e solta com a voz ligada, como quem bebe água: g! Com A, O e U: ga, go, gu.",syl:["ga","go","gu"],words:["gato","gola","galinha"]},
- {id:"g2",up:"G",syn:"j",lo:"g",emo:"🦒",ono:"Jjjj… gê-gê",short:"Som de J",say:null,sub:"G suave: com E e I vira som de J",name:"gê",pose:"x",voz:1,ar:1,
-  tip:"Com E e I, o G muda de som e fica igual ao J: ge, gi. Biquinho, dentes juntinhos e sopre com voz.",syl:["ge","gi"],words:["gelo","girafa","gema"]},
+ {id:"g2",up:"G",syn:"j",lo:"g",emo:"🦒",ono:"Jjjj… gê-gê",short:"Som de J",say:null,sub:"G suave: com E e I tem som de J",name:"gê",pose:"x",voz:1,ar:1,
+  tip:"Com E e I, o G muda de som e passa a soar como J: ge, gi. Biquinho, dentes juntinhos e sopre com voz.",syl:["ge","gi"],words:["gelo","girafa","gema"]},
  {id:"q",up:"Q",syn:"k",lo:"q",emo:"🦆",ono:"Quá-quá",say:"Quá, quá!",sub:"Pato",name:"quê",stop:["k","u","a"],
   tip:"O Q vem sempre com U. Em qua o U aparece no som (quadro). Em que e qui o U fica mudo (queijo, quilo).",syl:["qua","que","qui"],words:["quadro","queijo","quilo"]},
  {id:"h",up:"H",lo:"h",emo:"🔇",ono:"Sem som",say:"O H sozinho não tem som!",sub:"Letra silenciosa",name:"agá",silent:1,
@@ -418,7 +418,7 @@ const L=[
  {id:"k",show:"Crec, crec!",up:"K",syn:"k",lo:"k",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Igual ao C de casa",name:"cá",stop:["k","eh"],
   tip:"O K tem o mesmo som do C de casa: k! Aparece em nomes e palavras de outras línguas.",syl:["ka","ke","ki","ko","ku"],words:["kiwi","karatê","Kátia"]},
  {id:"w",up:"W",lo:"w",emo:"📣",ono:"Uuuuu!",say:"Uh!",sub:"Som de U (às vezes de V)",name:"dáblio",pose:"u",syn:"u",voz:1,
-  tip:"O W costuma ter som de U, como em web. Em alguns nomes vira V, como em Wagner.",words:["web","Wilson","Wagner"]},
+  tip:"O W costuma ter som de U, como em web. Em alguns nomes tem som de V, como em Wagner.",words:["web","Wilson","Wagner"]},
  {id:"y",up:"Y",lo:"y",emo:"😱",ono:"Iiiii!",say:"Ih!",sub:"Som de I",name:"ípsilon",pose:"i",syn:"i",voz:1,
   tip:"O Y tem som de I: Yasmin, yoga.",words:["Yasmin","yoga","Yuri"]}
 ];
@@ -700,7 +700,7 @@ if("speechSynthesis" in window){pickVoice();try{speechSynthesis.addEventListener
   [300,1000,2500,5000].forEach(t=>setTimeout(()=>{if(!VOICE)pickVoice();},t));}
 const KEEP=[];let LASTCANCEL=0,SPEAKID=0;
 function speak(text,{onstart,onend,rate}={}){
-  if(!("speechSynthesis" in window)){toast("Este aparelho não tem voz de fala.");onstart&&onstart();setTimeout(()=>onend&&onend(),600);return;}
+  if(!("speechSynthesis" in window)){toast("Este aparelho não tem voz instalada para leitura.");onstart&&onstart();setTimeout(()=>onend&&onend(),600);return;}
   const id=++SPEAKID;
   const u=new SpeechSynthesisUtterance(text);u.lang="pt-BR";if(VOICE)u.voice=VOICE;
   u.rate=rate||(SLOW?.6:.85);u.pitch=1.05;
@@ -937,7 +937,7 @@ function instBody(){
     return ol(["Toque no menu <b>⋮</b>, no canto de cima","Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>","Confirme em <b>Instalar</b>"]);
   };
   let h="";
-  if(window.self!==window.top) h+='<div class="warn">Aqui dentro do Claude não dá para instalar. Abra o endereço do app no Safari (iPhone/iPad) ou no Chrome (Android): <a href="https://rictav27.github.io/boquinhas/" target="_blank" rel="noopener">rictav27.github.io/boquinhas</a></div>';
+  if(window.self!==window.top) h+='<div class="warn">Não é possível instalar o app dentro do Claude. Abra o endereço do app no Safari (iPhone/iPad) ou no Chrome (Android): <a href="https://rictav27.github.io/boquinhas/" target="_blank" rel="noopener">rictav27.github.io/boquinhas</a></div>';
   else if(isInstalled()) h+='<div class="warn" style="background:#d9f7e6;border-color:#3bb273">✅ O app já está instalado neste aparelho.</div>';
   else if(inapp) h+=`<div class="warn">Este link abriu dentro de outro app. Toque em <b>•••</b> e escolha <b>Abrir no ${IOS?"Safari":"navegador"}</b>. Depois siga os passos.</div>`;
   const mine=IOS?"ios":ANDROID?"and":"pc";

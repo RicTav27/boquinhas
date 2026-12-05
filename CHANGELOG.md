@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.13 (2026-12-05)
+- Textos revisados para tirar expressões coloquiais: "vira som de" virou "tem som de", "fica igual ao" virou "passa a soar como", "não dá para instalar" virou "não é possível instalar", entre outros. Os diminutivos para as crianças (biquinho, juntinhos) continuam
+
 ## 1.0.12 (2026-12-05)
 - Letras grandes na fonte Nunito: o a com duas voltas, igual ao do chaveiro e dos livros, e o l com perninha, que não se confunde com o I. Textos seguem em Andika, a cursiva segue em Playwrite BR
 - Ortografia: botões com Crec, Ploc, Toc e Oh sem acento, dica do E com eca e explicação dos pais com efe. A voz continua pronunciando certo
