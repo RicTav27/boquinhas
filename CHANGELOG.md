@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.15 (2026-12-06)
+- Celular deitado: ficha e boca lado a lado, com o botão Som visível sem rolar, até no iPhone SE
+- Botão e gesto de voltar do Android fecham a ficha ou a janela de instalar, sem sair do app
+- Rótulo A a Z na mesma fonte das letras
+
 ## 1.0.14 (2026-12-05)
 - Voltaram as formas com acento que ajudam na pronúncia: botões Créc, Plóc, Tóc e Óh, dica do E com éca e explicação dos pais com éfe
 
