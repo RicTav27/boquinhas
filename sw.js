@@ -1,6 +1,6 @@
-// Boquinhas ABC v1.0.15: guarda o app no aparelho para usar sem internet
-const CACHE = "boquinhas-v1.0.15";
-const FILES = ["./", "index.html", "manifest.webmanifest", "favicon.ico", "favicon-48.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+// Boquinhas ABC v1.0.16: guarda o app no aparelho para usar sem internet
+const CACHE = "boquinhas-v1.0.16";
+const FILES = ["./", "index.html", "manifest.webmanifest", "assets/icons/favicon.ico", "assets/icons/favicon-48.png", "assets/icons/apple-touch-icon.png", "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/icon-maskable-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));

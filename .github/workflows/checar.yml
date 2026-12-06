@@ -1,0 +1,21 @@
+# Roda a checagem do Boquinhas a cada envio (build, arquivos, fichas, botões, jogo, celular deitado, reduzir movimento)
+name: Checagem
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependências
+        run: pip install pillow playwright && playwright install --with-deps chromium
+      - name: Checagem
+        run: python3 testes/checar.py

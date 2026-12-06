@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.16 (2026-12-06)
+- Arquivos do projeto organizados: ícones em assets/icons, logo em assets/logo. Nada muda no uso do app
+- Imagem de compartilhamento passa a ficar em assets/og-image.png
+- Nova checagem automática (testes/checar.py) que testa fichas, botões, jogo, celular deitado e "reduzir movimento" antes de cada envio
+
 ## 1.0.15 (2026-12-06)
 - Celular deitado: ficha e boca lado a lado, com o botão Som visível sem rolar, até no iPhone SE
 - Botão e gesto de voltar do Android fecham a ficha ou a janela de instalar, sem sair do app
