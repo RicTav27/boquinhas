@@ -27,7 +27,7 @@ open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(html)
 open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(html)
 
 manifest = {
-    "id": "./", "name": "Boquinhas ABC Colégio IPE", "short_name": "Boquinhas",
+    "id": "./", "name": "Boquinhas ABC - Colégio IPE", "short_name": "Boquinhas",
     "description": "Sons das letras e o jeito da boca, para quem está aprendendo a ler.",
     "lang": "pt-BR", "dir": "ltr", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any",
     "background_color": "#FFFDF5", "theme_color": "#8A2A33", "categories": ["education", "kids"],

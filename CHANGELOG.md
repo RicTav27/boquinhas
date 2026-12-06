@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.19 (2026-12-06)
+- Prévia do link no WhatsApp: título com traço ("Boquinhas ABC - Colégio IPE"), descrição mais curta e dados da imagem completos
+- "Colégio IPE - 1º ano" no topo do app, "Colégio IPE - Boquinhas ABC" na aba Pais e "Boquinhas ABC - Colégio IPE" como nome do app instalado
+
 ## 1.0.18 (2026-12-06)
 - Sons das letras mais suaves: voz com menos zumbido e um pouco mais grave
 - S, Z, F, V, X e J com menos chiado agudo
