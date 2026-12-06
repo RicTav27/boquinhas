@@ -101,6 +101,7 @@ body.tab-jogo header.top,body.tab-pais header.top{display:none}
 .btn{border-radius:20px;padding:12px 10px;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;
   background:#fff;border:3px solid var(--navy);box-shadow:0 4px 0 var(--navy-d)}
 .btn:active,.btn.playing{transform:translateY(4px);box-shadow:none}
+.btn.solo{grid-column:1/-1}
 .btn.big{grid-column:1/-1;background:var(--amarelo);border-color:#c9a300;box-shadow:0 5px 0 #9c7f00;font-size:22px;min-height:70px}
 .btn .e{font-size:24px}
 .btn[hidden]{display:none}
@@ -145,7 +146,18 @@ details.tip p{margin:8px 0 2px;font-size:16.5px;line-height:1.4}
 .burst{position:fixed;pointer-events:none;z-index:70;font-size:26px;animation:fly .8s ease-out forwards}
 @keyframes fly{from{transform:translate(-50%,-50%) scale(.6);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1);opacity:0}}
 .feedback.show{animation:pop .4s ease-out}
-@media (prefers-reduced-motion:reduce){.wind path,.buzz,.grid.in .tile,.stars.pop,.opt.ok,.feedback.show{animation:none}.burst{display:none}}
+.btn,.pill,.opt,.word,.chip,.seg button{transition:transform .1s,box-shadow .1s,background-color .2s,color .2s}
+.word:active{transform:scale(.94)}
+.word.pop{animation:pop .35s ease-out}
+.view.on{animation:vin .25s ease-out}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+.card.enter{animation:cin .3s ease-out}
+@keyframes cin{from{opacity:0;transform:translate(var(--dx,0),10px)}}
+.emo-big.boing{animation:boing .5s ease-out}
+@keyframes boing{30%{transform:scale(1.18) rotate(-6deg)}60%{transform:scale(.96) rotate(4deg)}}
+.btn.beat{animation:beat .8s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.wind path,.buzz,.grid.in .tile,.stars.pop,.opt.ok,.feedback.show,.word.pop,.view.on,.card.enter,.emo-big.boing,.btn.beat{animation:none}.burst{display:none}}
 /* iPhone/iPad/Android: texto, toque e área segura */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .installbar{width:100%;display:flex;align-items:center;gap:12px;text-align:left;margin:2px 0 4px;padding:12px 16px;border-radius:20px;background:var(--amarelo);border:3px solid #c9a300;box-shadow:0 5px 0 #9c7f00;min-height:64px}
@@ -156,7 +168,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .installbar[hidden]{display:none}
 .sec-title[hidden],.grid[hidden]{display:none}
 .seg{display:flex;gap:6px;margin:6px 0 2px;padding:4px;background:var(--soft);border-radius:18px}
-.seg button{flex:1;min-height:44px;padding:6px 8px;border-radius:14px;font-weight:800;font-size:14.5px;color:var(--navy-d);line-height:1.15}
+.seg button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 8px;border-radius:14px;font-weight:800;font-size:14.5px;color:var(--navy-d);line-height:1.15}
 .seg button[data-o="abc"]{font-family:"Letra","Andika",sans-serif}
 .seg button.on{background:var(--navy);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(43,12,16,.55);display:flex;align-items:flex-end;justify-content:center;padding:0 0 env(safe-area-inset-bottom)}
@@ -185,11 +197,11 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
   <div class="home">
     <header class="top">
       <div class="logo"><img src="data:image/png;base64,%%LOGO%%" alt="IPE"></div>
-      <h1>Boquinhas ABC<small>Colégio IPE, 1º ano<br>Toque na letra: ouça o som e veja a boquinha</small></h1>
+      <h1>Boquinhas ABC<small>Colégio IPE, 1º ano</small></h1>
     </header>
 
     <section class="view on" id="v-letras">
-      <button class="installbar" id="bInstallHome" hidden><span class="e">📲</span><span><b>Instalar na tela de início</b><small>Funciona como app, mesmo sem internet</small></span></button>
+      <button class="installbar" id="bInstallHome" hidden><span class="e">📲</span><span><b>Instalar na tela de início</b></span></button>
       <div class="seg" id="ordSeg" role="group" aria-label="Ordem das letras"><button data-o="abc">🔤 A a Z</button><button data-o="vc">🌈 Vogais e consoantes</button></div>
       <div class="sec-title" id="tVog">🌈 Vogais</div>
       <div class="grid" id="g-vog"></div>
@@ -216,11 +228,8 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
         <ul>
           <li><b>Toque na letra</b> e depois em <b>🔊 Som</b>. A boquinha mostra o jeito certo.</li>
           <li>Peça para a criança <b>imitar a boquinha</b>. Use <b>🪞 Espelho</b> para ela se ver.</li>
-          <li>Ligue <b>🐢 Devagar</b> se ela tiver dificuldade.</li>
           <li>Diga o <b>som</b> da letra, não só o nome. Ex.: F é <b>ffff</b>, não "éfe".</li>
-          <li>Depois do som, toque em <b>🧩 Sílabas</b> e nas <b>palavras</b>.</li>
-          <li>No <b>🎯 Jogo</b>, a criança ouve o som e escolhe a letra.</li>
-          <li>Fichas com <b>borda tracejada</b> mostram outro som da mesma letra (C suave, G suave, S com som de Z, L com som de U). Elas ficam fora do jogo.</li>
+          <li>Borda tracejada: outro som da mesma letra. Fora do jogo.</li>
         </ul>
         <h2>🎵 Com voz ou sem voz?</h2>
         <ul>
@@ -279,7 +288,7 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
         <div class="toggles">
           <button class="chip" id="tSlow">🐢 Devagar</button>
         </div>
-        <details class="tip" open><summary>💡 Dica para os pais</summary><p id="dTip"></p></details>
+        <details class="tip"><summary>💡 Dica para os pais</summary><p id="dTip"></p></details>
       </div>
     </div>
   </div>
@@ -327,12 +336,12 @@ const POSE={
    Chiados: ruído filtrado. Com voz (Z, V, J): o chiado pulsa no ritmo da voz, que se ouve até no alto-falante do celular. */
 const V=(...F)=>({voice:1,F});
 const SYN={
-  p:{stop:{voiced:0,bt:"lowpass",bf:1400,bq:.7,bg:.55,bd:.02,asp:.05,asg:.22,f2:900,f3:2400}},
+  p:{stop:{voiced:0,bt:"lowpass",bf:1400,bq:.7,bg:.45,bd:.02,asp:.05,asg:.22,f2:900,f3:2400}},
   b:{stop:{voiced:1,pre:.1,bt:"lowpass",bf:1200,bq:.7,bg:.25,bd:.012,f2:900,f3:2400}},
-  t:{stop:{voiced:0,bt:"bandpass",bf:4800,bq:.9,bg:.55,bd:.018,asp:.055,asg:.22,f2:1800,f3:2900}},
-  d:{stop:{voiced:1,pre:.1,bt:"bandpass",bf:4200,bq:.9,bg:.25,bd:.01,f2:1750,f3:2800}},
-  k:{stop:{voiced:0,bt:"bandpass",bf:2300,bq:2.5,bg:.8,bd:.028,asp:.065,asg:.22,f2:2000,f3:2800}},
-  g:{stop:{voiced:1,pre:.1,bt:"bandpass",bf:2200,bq:2.5,bg:.3,bd:.015,f2:2000,f3:2800}},
+  t:{stop:{voiced:0,bt:"bandpass",bf:4000,bq:.8,bg:.42,bd:.018,asp:.055,asg:.22,f2:1800,f3:2900}},
+  d:{stop:{voiced:1,pre:.1,bt:"bandpass",bf:3600,bq:.8,bg:.2,bd:.01,f2:1750,f3:2800}},
+  k:{stop:{voiced:0,bt:"bandpass",bf:2200,bq:1.6,bg:.6,bd:.028,asp:.065,asg:.22,f2:2000,f3:2800}},
+  g:{stop:{voiced:1,pre:.1,bt:"bandpass",bf:2100,bq:1.6,bg:.24,bd:.015,f2:2000,f3:2800}},
   a: V([850,90],[1450,110],[2750,170],[3600,250]),
   an:{voice:1,F:[[260,120],[650,150],[1350,160],[2700,220]],nasal:1},
   e: V([450,80],[2250,120],[2950,180],[3700,250]),
@@ -346,12 +355,12 @@ const SYN={
   n: {voice:1,F:[[270,90],[1650,180],[2600,260],[3400,320]],nasal:1,mur:1},
   r: {voice:1,F:[[450,100],[1400,130],[2600,200],[3500,250]],am:25,amd:.85},
   rr:{noise:{type:"bandpass",f:1000,q:1.1,g:1},voice:1,F:[[600,200],[1250,250],[2500,300]],vg:.25,am:30,amd:.7},
-  f: {noise:{type:"bandpass",f:5500,q:.35,g:1}},
-  v: {noise:{type:"bandpass",f:5000,q:.4,g:1},voice:1,F:[[300,120],[1400,250],[2500,300]],vg:.35,pulse:1},
-  s: {noise:{type:"bandpass",f:6800,q:1.6,g:1}},
-  z: {noise:{type:"bandpass",f:6800,q:1.6,g:1},voice:1,F:[[300,120],[1600,250],[2600,300]],vg:.3,pulse:1},
-  x: {noise:{type:"bandpass",f:3200,q:1.4,g:1}},
-  j: {noise:{type:"bandpass",f:3200,q:1.4,g:1},voice:1,F:[[300,120],[1600,250],[2600,300]],vg:.35,pulse:1}
+  f: {noise:{type:"bandpass",f:4200,q:.35,g:1}},
+  v: {noise:{type:"bandpass",f:3800,q:.4,g:1},voice:1,F:[[300,120],[1400,250],[2500,300]],vg:.35,pulse:1},
+  s: {noise:{type:"bandpass",f:5600,q:.9,g:1}},
+  z: {noise:{type:"bandpass",f:5200,q:.9,g:1},voice:1,F:[[300,120],[1600,250],[2600,300]],vg:.3,pulse:1},
+  x: {noise:{type:"bandpass",f:2800,q:1,g:1}},
+  j: {noise:{type:"bandpass",f:2800,q:1,g:1},voice:1,F:[[300,120],[1600,250],[2600,300]],vg:.35,pulse:1}
 };
 /* ============ AS 30 FICHAS (na ordem do chaveiro) ============ */
 const L=[
@@ -534,6 +543,8 @@ function setFx(M,c,on){
   M.nosewave.style.opacity=on&&c.nariz?1:0;
   M.mg.classList.toggle("buzz",!!(on&&c.trill));
   M.buzz=on&&c.voz?1:0;
+  const bt=$(M===DM?"#bSom":"#greplay");if(bt)bt.classList.toggle("beat",!!on);
+  if(on&&M===DM)bump($("#dEmo"),"boing");
 }
 function vowelOf(s){const m=s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").match(/[aeiou](?!.*[aeiou])/);return m?m[0]:"a";}
 const VPOSE={a:"a",e:"e",i:"i",o:"o",u:"u"};
@@ -571,10 +582,10 @@ document.addEventListener("visibilitychange",()=>{
   else{try{speechSynthesis.cancel();}catch(e){}if(SILENT)SILENT.pause();}
 });
 function noiseBuf(c){const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
-let GLOT=null,F0A=224,F0B=214;
-function glottal(c){ // pulso da voz: harmônicos caindo ~1/n
+let GLOT=null,F0A=210,F0B=200;
+function glottal(c){ // pulso da voz: harmônicos caindo ~1/n^1,3 (menos zumbido)
   const n=64,re=new Float32Array(n),im=new Float32Array(n);
-  for(let k=1;k<n;k++) im[k]=Math.pow(k,-1.05)*(k%2?1:.92);
+  for(let k=1;k<n;k++) im[k]=Math.pow(k,-1.3)*(k%2?1:.92);
   return c.createPeriodicWave(re,im,{disableNormalization:false});
 }
 function reson(c,F,BW){ // ressonador de Klatt: ganho 1 em 0 Hz
@@ -648,7 +659,7 @@ function build(c,s,t0,dur,out,nb){
   if(s.noise){
     const n=c.createBufferSource();n.buffer=nb;n.loop=true;
     const f=c.createBiquadFilter();f.type=s.noise.type;f.frequency.value=s.noise.f;f.Q.value=s.noise.q;
-    const g=c.createGain();g.gain.value=s.noise.g;n.connect(f);f.connect(g);
+    const g=c.createGain();g.gain.value=s.noise.g;const sf=c.createBiquadFilter();sf.type="lowpass";sf.frequency.value=7000;sf.Q.value=.5;n.connect(f);f.connect(sf);sf.connect(g);
     if(s.pulse&&f0){ // chiado com voz: pulsa junto com cada batida da voz
       const pm=c.createGain();pm.gain.value=.45;const ps=c.createOscillator();ps.type="sine";
       ps.frequency.setValueAtTime(F0A,t0);ps.frequency.linearRampToValueAtTime(F0B,t0+dur);
@@ -675,7 +686,7 @@ async function normFor(key){
     let rms=Math.sqrt(s/(b-a))||.1;
     if(stp){rms=0;const w=Math.round(sr*.04);for(let i=0;i+w<d.length;i+=w>>1){let q=0;for(let j=i;j<i+w;j++)q+=d[j]*d[j];rms=Math.max(rms,Math.sqrt(q/w));}} // trecho mais forte (a vogalzinha)
     // mesmo volume percebido no alto-falante do celular; F é naturalmente mais fraquinho
-    let target=.15; if(SYN[key].noise&&!SYN[key].voice) target=key==="f"?.11:.13; if(stp) target=.17;
+    let target=.15; if(SYN[key].noise&&!SYN[key].voice) target=key==="f"?.1:.115; if(stp) target=.17;
     NORM[key]=Math.min(60,target/rms)*Math.pow(10,(TRIM[key]||0)/20);
   }catch(e){NORM[key]=1;}
   return NORM[key];
@@ -809,11 +820,11 @@ function renderGrid(anim){
   document.querySelectorAll("#ordSeg button").forEach(b=>{const on=b.dataset.o===ORD;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
 }
 document.querySelector("#ordSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ORD=b.dataset.o;try{localStorage.setItem("bq_ord",ORD);}catch(x){}renderGrid(true);});
-function stepCard(d){const o=order(),k=o.indexOf(CUR);openCard(o[(k+d+o.length)%o.length]);}
+function stepCard(d){const o=order(),k=o.indexOf(CUR);ENTDX=d*26;openCard(o[(k+d+o.length)%o.length]);}
 document.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){ac();openCard(+t.dataset.i);}});
 
 const DM=makeMouth($("#dmouth"));draw(DM,REST,0);
-let CUR=0,AUTO=null;
+let CUR=0,AUTO=null,ENTDX=0;
 function openCard(i,auto=true){
   clearTimeout(AUTO);
   if(!document.body.classList.contains("show-detail"))pushNav("card");
@@ -825,6 +836,9 @@ function openCard(i,auto=true){
   $("#dTip").textContent=c.tip;
   $("#bOno").hidden=!c.say;if(c.say)$("#bOnoT").textContent=c.say.length>14?"Barulhinho":c.say.replace(/[!?]$/,"");
   $("#bSil").hidden=!c.syl;
+  {const v=[...document.querySelectorAll("#mcard .actions .btn:not(.big):not([hidden])")];v.forEach(x=>x.classList.remove("solo"));if(v.length%2)v[v.length-1].classList.add("solo");}
+  $("#dcard").style.setProperty("--dx",ENTDX+"px");$("#mcard").style.setProperty("--dx",ENTDX+"px");ENTDX=0;
+  bump($("#dcard"),"enter");bump($("#mcard"),"enter");
   const b=[];
   if(c.silent) b.push('<span class="badge">🤐 Não tem som</span>');
   else{
@@ -862,7 +876,7 @@ $("#bSom").onclick=()=>{ac();playSound(DM,L[CUR]);};
 $("#bOno").onclick=()=>{const c=L[CUR];if(c.say)speakAnim(DM,c,c.say);};
 $("#bNome").onclick=()=>{const c=L[CUR];stopAll();speak(c.name,{onstart:()=>animate(DM,[{p:POSE[VPOSE[vowelOf(c.name)]],d:150,hold:350},{p:REST,d:250}])});};
 $("#bSil").onclick=()=>playSyl(DM,L[CUR]);
-$("#dWords").onclick=e=>{const w=e.target.closest(".word");if(w)speakWord(DM,w.dataset.w);};
+$("#dWords").onclick=e=>{const w=e.target.closest(".word");if(w){bump(w,"pop");speakWord(DM,w.dataset.w);}};
 $("#tSlow").onclick=e=>{SLOW=!SLOW;e.currentTarget.classList.toggle("on",SLOW);toast(SLOW?"🐢 Modo devagar ligado":"Velocidade normal");};
 // espelho (câmera frontal)
 let STREAM=null;

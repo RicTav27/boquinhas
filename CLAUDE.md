@@ -52,6 +52,7 @@ Nas fichas: `extra:1` = ficha de som extra (borda tracejada); `hl` = regex do tr
 - Palavras bíblicas: poucas e só as principais (Jesus, Maria, Noé, Davi, Bíblia, céu). Escola cristã, mas sem exagero.
 
 ## Textos do app
+- Pouco texto explicativo na tela: o dono não quer frases de ajuda para tudo. Só texto que resolve problema real (instalar, sem som). Nada de subtítulo ou dica nova sem pedido.
 - Português formal, sem coloquialismo ("tem som de", não "vira som de"). Mensagens na forma impessoal ("Não foi possível…", não "Não consegui…"). Diminutivos para crianças podem (biquinho, juntinhos).
 - Manter acentos que ajudam na pronúncia: Créc, Plóc, Tóc, Óh, "éca", "éfe".
 - Fontes: letras grandes em Nunito, textos em Andika, cursiva em Playwrite BR, títulos em Baloo 2.

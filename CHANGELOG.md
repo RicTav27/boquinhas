@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.18 (2026-12-06)
+- Sons das letras mais suaves: voz com menos zumbido e um pouco mais grave
+- S, Z, F, V, X e J com menos chiado agudo
+- Estouros de P, T, K, D e G menos secos e sem apito
+- Animações pequenas: botões afundam ao toque, a ficha entra deslizando ao trocar de letra, o emoji balança e o botão Som pulsa enquanto toca, palavras e abas com entrada suave (desligam com "Reduzir movimento")
+- Botão Espelho ocupa a linha toda quando ficaria sozinho; botões A a Z e Vogais e consoantes com a mesma largura
+- Aba Pais com menos texto: 4 itens em "Como usar com a criança"
+- Menos texto explicativo: a dica para os pais começa fechada, e o topo e o botão de instalar ficam sem frases extras
+
 ## 1.0.17 (2026-12-06)
 - Passar as fichas rápido ou voltar logo não toca mais o som de uma ficha anterior
 - Trocar de ficha, fechar ou mudar de aba corta o som que estava tocando, sem sons um por cima do outro
