@@ -7,6 +7,11 @@ Site: https://rictav27.github.io/boquinhas/ (GitHub Pages, branch `main`).
 - Português do Brasil, direto, curto. Mostrar o que mudou e mandar o `index.html` para testar.
 - Dizer o que foi testado e o que não foi.
 
+## Memória entre chats
+- O dono apaga o chat ao terminar cada tarefa e abre um novo para cada tarefa nova. Nunca depender do histórico de chats.
+- Tudo que precisa sobreviver vai para os arquivos: `CONTEXTO.md` do Project (estado atual, pendências, regras novas) + este `CLAUDE.md`, `README.md` e `CHANGELOG.md`.
+- Ao terminar cada tarefa, atualizar esses arquivos antes de o dono apagar o chat.
+
 ## Pastas
 | Caminho | O que é |
 |---|---|
