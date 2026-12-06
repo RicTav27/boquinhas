@@ -26,14 +26,20 @@ Site: https://rictav27.github.io/boquinhas/ (GitHub Pages, branch `main`).
 | `testes/checar.py` | Checagem antes de enviar |
 
 Dentro do template: `REST`/`POSE` (poses da boca), `SYN` (síntese, formantes), `L` (fichas: letra, sílabas, palavras, dica), `TRIM` (nivelamento em dB), `speak`/`pickVoice` (voz pt-BR), `DECK` (jogo em baralho).
+Nas fichas: `extra:1` = ficha de som extra (borda tracejada); `hl` = regex do trecho destacado nas palavras (com 2 grupos, destaca o 2º). Sons sintetizados ficam em `PLAYING`; `stopAll` corta fala e som.
 
 ## Fluxo de mudança
 1. Editar `src/template.html`.
 2. Subir `VERSION` (patch). **Obrigatório**: sem isso o service worker não atualiza os aparelhos.
 3. Entrada nova no topo do `CHANGELOG.md`: `## X.Y.Z (AAAA-MM-DD)` + bullets curtos em português, do ponto de vista de quem usa.
-4. `python3 testes/checar.py` (roda o build e testa no Chromium). Erro bloqueia o envio.
+4. `python3 src/build.py` (precisa imprimir `ok vX.Y.Z`). **Não rodar os testes nesta etapa.**
 5. Mandar o `index.html` gerado ao dono.
-6. **Commit e push só quando o dono disser "pode mandar".** Mensagem: resumo curto + versão, ex.: `Celular deitado e voltar do Android (v1.0.16)`.
+6. **Commit e push só quando o dono disser "pode mandar".** Só aí testar, no tamanho da mudança (erro bloqueia o envio):
+   - **Pequena** (texto, palavra, emoji, dica, documentação): `python3 testes/checar.py --rapido` (build e arquivos, sem navegador).
+   - **Grande** (JS, CSS, layout, som, jogo, service worker): `python3 testes/checar.py` completo.
+   - Na dúvida, completo.
+   - Durante o trabalho, teste só se for preciso confirmar um bug, e só o trecho em questão.
+   - Mensagem do commit: resumo curto + versão, ex.: `Celular deitado e voltar do Android (v1.0.16)`.
 
 ## Não quebrar
 - iPhone: desbloqueio de áudio, modo silencioso, área segura, iPhone SE deitado com o botão Som visível sem rolar.
@@ -42,9 +48,11 @@ Dentro do template: `REST`/`POSE` (poses da boca), `SYN` (síntese, formantes), 
 - Volume nivelado (diferença < 1 dB, pico ≤ −2,6 dBFS). Mexeu em som → conferir o `TRIM`.
 - Vogais sem vibrato. B, C, P, D, T, G, Q, K: estouro + vogalzinha. C, Q e K com o mesmo som.
 - Jogo: não mistura letras com o mesmo som, não repete letra até passar todas, toca o som de novo depois de um erro.
+- Trocar/fechar ficha ou mudar de aba corta o som anterior; o som automático da ficha não toca ficha antiga (testado no checar.py).
+- Palavras bíblicas: poucas e só as principais (Jesus, Maria, Noé, Davi, Bíblia, céu). Escola cristã, mas sem exagero.
 
 ## Textos do app
-- Português formal, sem coloquialismo ("tem som de", não "vira som de"). Diminutivos para crianças podem (biquinho, juntinhos).
+- Português formal, sem coloquialismo ("tem som de", não "vira som de"). Mensagens na forma impessoal ("Não foi possível…", não "Não consegui…"). Diminutivos para crianças podem (biquinho, juntinhos).
 - Manter acentos que ajudam na pronúncia: Créc, Plóc, Tóc, Óh, "éca", "éfe".
 - Fontes: letras grandes em Nunito, textos em Andika, cursiva em Playwrite BR, títulos em Baloo 2.
 

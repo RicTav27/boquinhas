@@ -55,6 +55,7 @@ h1 small{display:block;font-size:14px;font-weight:400;color:#7a5a5e;margin-top:3
 .tile .emo{font-size:34px;line-height:1.1}
 .tile .ono{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:11.5px;font-weight:700;letter-spacing:.5px;color:#7a5a5e;text-transform:uppercase;line-height:1.1}
 .tile.v{border-color:#e0b400;background:#fffbe6;box-shadow:0 5px 0 #b38f00}
+.tile.x{border-style:dashed;background:#fffaf3}
 /* bottom nav */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #f1e3c4;display:flex;justify-content:center;gap:6px;
   padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:20}
@@ -66,7 +67,6 @@ nav.tabs button.on{background:var(--soft);color:var(--navy)}
 /* telas baixas: a boca e o botão Som aparecem sem rolar */
 @media (max-height:740px) and (max-width:639px){.lprint{font-size:58px}.lcurs{font-size:32px;line-height:1.3}.emo-big{font-size:52px}.ono-big{font-size:19px}#dcard{padding:8px 12px}.dbar{margin-bottom:6px}#dmouth{aspect-ratio:auto;height:30vh;height:29svh}}
 .cnt-short{display:none}
-@media (max-width:350px){.cnt-long{display:none}.cnt-short{display:inline}.opt{font-size:34px}}
 /* jogo: as respostas cabem na tela sem rolar */
 body.tab-jogo header.top,body.tab-pais header.top{display:none}
 @media (max-height:760px){.game .mouthwrap{aspect-ratio:auto;height:26vh;height:25svh}}
@@ -119,9 +119,9 @@ details.tip p{margin:8px 0 2px;font-size:16.5px;line-height:1.4}
 .game .card{max-width:520px;margin:0 auto}
 .stars{font-size:20px;font-weight:700;margin:6px 0 10px}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.opt{font-family:"Letra","Andika",sans-serif;font-weight:800 !important;background:#fff;border:4px solid var(--navy);border-radius:22px;box-shadow:0 5px 0 var(--navy-d);font-size:58px;font-weight:700;padding:10px 0;line-height:1.1}
+.opt{font-family:"Letra","Andika",sans-serif;font-weight:800;background:#fff;border:4px solid var(--navy);border-radius:22px;box-shadow:0 5px 0 var(--navy-d);font-size:58px;padding:10px 0;line-height:1.1}
 .opt:active{transform:translateY(4px);box-shadow:none}
-.opt.ok{background:#d9f7e6;border-color:var(--green);box-shadow:0 5px 0 #23864f}
+.opt.ok{background:#d9f7e6;border-color:var(--green);box-shadow:0 5px 0 #23864f;animation:pop .45s ease-out}
 .opt.no{animation:shake .35s;background:#ffe3e8;border-color:var(--pink)}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .feedback{min-height:34px;font-size:22px;font-weight:700;margin-top:10px}
@@ -144,10 +144,9 @@ details.tip p{margin:8px 0 2px;font-size:16.5px;line-height:1.4}
 .stars.pop{animation:pop .5s ease-out}
 .burst{position:fixed;pointer-events:none;z-index:70;font-size:26px;animation:fly .8s ease-out forwards}
 @keyframes fly{from{transform:translate(-50%,-50%) scale(.6);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1);opacity:0}}
-.opt.ok{animation:pop .45s ease-out}
 .feedback.show{animation:pop .4s ease-out}
 @media (prefers-reduced-motion:reduce){.wind path,.buzz,.grid.in .tile,.stars.pop,.opt.ok,.feedback.show{animation:none}.burst{display:none}}
-/* iPhone/iPad/Android: texto, toque e área segura (mesmo esquema do MedPrumo) */
+/* iPhone/iPad/Android: texto, toque e área segura */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .installbar{width:100%;display:flex;align-items:center;gap:12px;text-align:left;margin:2px 0 4px;padding:12px 16px;border-radius:20px;background:var(--amarelo);border:3px solid #c9a300;box-shadow:0 5px 0 #9c7f00;min-height:64px}
 .installbar:active{transform:translateY(4px);box-shadow:0 1px 0 #9c7f00}
@@ -170,7 +169,7 @@ button,.tile,.opt,.word,summary{touch-action:manipulation;-webkit-touch-callout:
 .app{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 nav.tabs{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
 @media (min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px}.tile{min-height:152px}.tile .ltr{font-size:50px}.tile .ltr span{font-size:40px}.tile .emo{font-size:42px}.tile .ono{font-size:13px}.lprint{font-size:100px}.lcurs{font-size:54px}.emo-big{font-size:86px}}
-@media (max-width:350px){.lprint{font-size:62px}.lcurs{font-size:34px}.emo-big{font-size:52px}.btn{font-size:15px;min-height:52px;padding:10px 6px}.btn .e{font-size:20px}.btn.big{font-size:19px;min-height:62px}.opt{font-size:42px}.card{padding:10px;border-width:4px}.pill{padding:7px 10px;font-size:14px}.pill.icon{width:44px;height:44px}h1{font-size:22px}.word{font-size:17px}}
+@media (max-width:350px){.cnt-long{display:none}.cnt-short{display:inline}.lprint{font-size:62px}.lcurs{font-size:34px}.emo-big{font-size:52px}.btn{font-size:15px;min-height:52px;padding:10px 6px}.btn .e{font-size:20px}.btn.big{font-size:19px;min-height:62px}.opt{font-size:42px}.card{padding:10px;border-width:4px}.pill{padding:7px 10px;font-size:14px}.pill.icon{width:44px;height:44px}h1{font-size:22px}.word{font-size:17px}}
 @media (max-height:500px) and (orientation:landscape){.mouthwrap{max-height:62vh;margin:0 auto}#dmouth{aspect-ratio:auto;height:44vh;height:44svh;max-height:none}.lprint{font-size:56px}.lcurs{font-size:32px;line-height:1.3}.emo-big{font-size:48px}.ono-big{font-size:18px}#dcard{padding:8px 12px}.dbar{margin-bottom:6px}.dbar .pill{min-height:44px}.cardgrid{gap:10px;grid-template-columns:1fr 1.15fr;align-items:start}}
 @media (max-height:400px) and (orientation:landscape){#dmouth{height:36vh;height:36svh}.dbar .pill{min-height:44px;padding-top:4px;padding-bottom:4px}.dbar{margin-bottom:4px}}
 .diag{margin-top:10px;background:#fffaf0;border:2px solid #f1e3c4;border-radius:16px;padding:10px 14px;font-size:15.5px;line-height:1.5;display:none}
@@ -221,6 +220,7 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
           <li>Diga o <b>som</b> da letra, não só o nome. Ex.: F é <b>ffff</b>, não "éfe".</li>
           <li>Depois do som, toque em <b>🧩 Sílabas</b> e nas <b>palavras</b>.</li>
           <li>No <b>🎯 Jogo</b>, a criança ouve o som e escolhe a letra.</li>
+          <li>Fichas com <b>borda tracejada</b> mostram outro som da mesma letra (C suave, G suave, S com som de Z, L com som de U). Elas ficam fora do jogo.</li>
         </ul>
         <h2>🎵 Com voz ou sem voz?</h2>
         <ul>
@@ -357,68 +357,68 @@ const SYN={
 const L=[
  {id:"a1",up:"A",lo:"a",emo:"🤧",ono:"Aaaa-tchim!",say:"Atchim!",sub:"A bem aberto",name:"á",pose:"a",syn:"a",voz:1,
   tip:"Abra bem a boca, como no espirro: aaaa! A língua fica deitada.",words:["avião","abelha","asa"]},
- {id:"a2",up:"A",lo:"a",emo:"🤔",ono:"Aaaa…?",say:null,sub:"A fechadinho, pensando (ã)",name:"á",pose:"an",syn:"an",voz:1,nariz:1,
+ {id:"a2",up:"A",lo:"a",emo:"🤔",ono:"Aaaa…?",say:null,sub:"A fechadinho, pensando (ã)",name:"á",pose:"an",syn:"an",voz:1,nariz:1,hl:/a[mn](?![aeiou])|ã/,
   tip:"Boca meio aberta, como quem pensa: ããã… Parte do som sai pelo nariz.",words:["anjo","anta","maçã"]},
- {id:"e1",up:"E",lo:"e",emo:"😄",ono:"Eeeee!",say:null,sub:"E fechado (ê)",name:"é",pose:"e",syn:"e",voz:1,
+ {id:"e1",up:"E",lo:"e",hl:/ê|^e/,emo:"😄",ono:"Eeeee!",say:null,sub:"E fechado (ê)",name:"é",pose:"e",syn:"e",voz:1,
   tip:"Sorria mostrando os dentes, boca pouco aberta: êêê.",words:["ema","ele","você"]},
- {id:"e2",up:"E",lo:"e",emo:"🤢",ono:"Eeeeca!",say:"Eca!",sub:"E aberto (é)",name:"é",pose:"eh",syn:"eh",voz:1,
+ {id:"e2",up:"E",lo:"e",hl:/é/,emo:"🤢",ono:"Eeeeca!",say:"Eca!",sub:"E aberto (é)",name:"é",pose:"eh",syn:"eh",voz:1,
   tip:"Abra mais a boca e estique os lábios, como quem acha nojento: éca!",words:["égua","café","pé"]},
  {id:"i",up:"I",lo:"i",emo:"😱",ono:"Iiiii!",say:"Ih!",sub:"I",name:"i",pose:"i",syn:"i",voz:1,
   tip:"Lábios bem esticados para os lados, dentes quase juntos: iiii.",words:["ilha","igreja","ioiô"]},
- {id:"o1",up:"O",lo:"o",emo:"😯",ono:"Ooooo!",say:"Ô!",sub:"O fechado (ô)",name:"ó",pose:"o",syn:"o",voz:1,
+ {id:"o1",up:"O",lo:"o",hl:/ô|^o/,emo:"😯",ono:"Ooooo!",say:"Ô!",sub:"O fechado (ô)",name:"ó",pose:"o",syn:"o",voz:1,
   tip:"Lábios redondos, boca meio aberta: ôôô.",words:["ovo","olho","avô"]},
- {id:"o2",up:"O",lo:"o",emo:"😮",ono:"Ooooh!",say:"Óh!",sub:"O aberto (ó), de espanto",name:"ó",pose:"oh",syn:"oh",voz:1,
+ {id:"o2",up:"O",lo:"o",hl:/ó/,emo:"😮",ono:"Ooooh!",say:"Óh!",sub:"O aberto (ó), de espanto",name:"ó",pose:"oh",syn:"oh",voz:1,
   tip:"Boca bem aberta e redonda, de susto: óóóh!",words:["óculos","ótimo","avó"]},
  {id:"u",up:"U",lo:"u",emo:"📣",ono:"Uuuuu!",say:"Uh!",sub:"U",name:"u",pose:"u",syn:"u",voz:1,
   tip:"Faça um biquinho bem redondo e para frente: uuuu.",words:["uva","urso","urubu"]},
  {id:"f",up:"F",lo:"f",emo:"😾",ono:"Fffff!",say:null,sub:"Gato bravo",name:"éfe",pose:"f",syn:"f",ar:1,
   tip:"Os dentes de cima encostam no lábio de baixo. Sopre sem voz, como o gato bravo: ffff.",syl:["fa","fe","fi","fo","fu"],words:["faca","foca","fada"]},
- {id:"j",up:"J",lo:"j",emo:"🍔",ono:"Jjjjj",say:null,sub:"Micro-ondas ligado",name:"jóta",pose:"x",syn:"j",voz:1,ar:1,
-  tip:"Biquinho com os dentes juntinhos e a voz ligada, como o barulho do micro-ondas: jjjj.",syl:["ja","je","ji","jo","ju"],words:["janela","jacaré","joia"]},
+ {id:"j",up:"J",lo:"j",emo:"♨️",ono:"Jjjjj",say:null,sub:"Micro-ondas ligado",name:"jóta",pose:"x",syn:"j",voz:1,ar:1,
+  tip:"Biquinho com os dentes juntinhos e a voz ligada, como o barulho do micro-ondas: jjjj.",syl:["ja","je","ji","jo","ju"],words:["Jesus","janela","jacaré"]},
  {id:"m",up:"M",lo:"m",emo:"🧁",ono:"Mmmmm!",say:"Hummm, que gostoso!",sub:"Que gostoso!",name:"ême",pose:"m",syn:"m",voz:1,nariz:1,
-  tip:"Feche os lábios e faça o som pelo nariz, como quem acha gostoso: mmmm.",syl:["ma","me","mi","mo","mu"],words:["mala","mamão","macaco"]},
+  tip:"Feche os lábios e faça o som pelo nariz, como quem acha gostoso: mmmm.",syl:["ma","me","mi","mo","mu"],words:["Maria","mamão","macaco"]},
  {id:"n",up:"N",lo:"n",emo:"🤷‍♀️",ono:"Nnnn… não sei!",short:"Não sei!",say:"Não sei!",sub:"Não sei",name:"êne",pose:"n",syn:"n",voz:1,nariz:1,
-  tip:"Ponta da língua atrás dos dentes de cima e som pelo nariz: nnnn.",syl:["na","ne","ni","no","nu"],words:["navio","nuvem","ninho"]},
+  tip:"Ponta da língua atrás dos dentes de cima e som pelo nariz: nnnn.",syl:["na","ne","ni","no","nu"],words:["Noé","navio","nuvem"]},
  {id:"v",up:"V",lo:"v",emo:"🌬️",ono:"Vvvvv",say:null,sub:"Ventilador",name:"vê",pose:"f",syn:"v",voz:1,ar:1,
   tip:"Igual ao F, mas com voz: dentes de cima no lábio de baixo, vvvv, como o ventilador.",syl:["va","ve","vi","vo","vu"],words:["vaca","vela","uva"]},
  {id:"z",up:"Z",lo:"z",emo:"🐝",ono:"Zzzzz",say:null,sub:"Abelha voando",name:"zê",pose:"s",syn:"z",voz:1,ar:1,
-  tip:"Dentes juntinhos, sorriso e voz ligada, como a abelha: zzzz.",syl:["za","ze","zi","zo","zu"],words:["zebra","zero","azul"]},
+  tip:"Dentes juntinhos, sorriso e voz ligada, como a abelha: zzzz.",syl:["za","ze","zi","zo","zu"],words:["zebra","zero","zoológico"]},
  {id:"l",up:"L",lo:"l",emo:"🎤",ono:"Llll… lá lá lá",short:"Lá lá lá",say:"Lá, lá, lá!",sub:"Cantando",name:"éle",pose:"l",syn:"l",voz:1,
   tip:"A ponta da língua encosta atrás dos dentes de cima, com a boca aberta: llll, lá lá lá.",syl:["la","le","li","lo","lu"],words:["lua","leão","lata"]},
- {id:"l2",up:"L",syn:"u",lo:"l",emo:"☀️",ono:"Uuuu… sol",short:"Som de U",say:null,sub:"L no fim da sílaba: som de U",name:"éle",pose:"u",voz:1,
+ {id:"l2",up:"L",syn:"u",lo:"l",hl:/l$/,extra:1,emo:"☀️",ono:"Uuuu… sol",short:"Som de U",say:null,sub:"L no fim da sílaba: som de U",name:"éle",pose:"u",voz:1,
   tip:"No fim da sílaba, o L soa como U: sol, papel, Brasil. Boca em biquinho, sem encostar a língua.",words:["sol","papel","anel"]},
  {id:"s",up:"S",lo:"s",emo:"🐍",ono:"Sssss",say:null,sub:"Cobra",name:"ésse",pose:"s",syn:"s",ar:1,
   tip:"Dentes juntinhos, sorriso e sopre sem voz, como a cobra: ssss.",syl:["sa","se","si","so","su"],words:["sapo","sol","sino"]},
- {id:"s2",up:"S",syn:"z",lo:"s",emo:"🏠",ono:"Zzzz… casa",short:"Som de Z",say:null,sub:"S entre vogais: som de Z",name:"ésse",pose:"s",voz:1,ar:1,
+ {id:"s2",up:"S",syn:"z",lo:"s",hl:/([aeiou])(s)(?=[aeiou])/,extra:1,emo:"🏠",ono:"Zzzz… casa",short:"Som de Z",say:null,sub:"S entre vogais: som de Z",name:"ésse",pose:"s",voz:1,ar:1,
   tip:"Quando o S fica entre duas vogais, ele ganha voz e passa a ter som de Z: casa, mesa. Sinta a garganta vibrar.",syl:["asa","ese","isi","oso","usu"],sylSay:["asa","ezê","izi","ozo","uzu"],words:["casa","mesa","rosa"]},
- {id:"r1",up:"R",lo:"r",emo:"🐕",ono:"Rrrrr!",say:null,sub:"R forte: cachorro bravo",name:"érre",pose:"rr",syn:"rr",voz:1,
+ {id:"r1",up:"R",lo:"r",hl:/^r|rr/,emo:"🐕",ono:"Rrrrr!",say:null,sub:"R forte: cachorro bravo",name:"érre",pose:"rr",syn:"rr",voz:1,
   tip:"Som forte, que vem do fundo da garganta, como o cachorro rosnando. É o R de rato e de carro.",syl:["ra","re","ri","ro","ru"],words:["rato","rua","carro"]},
- {id:"r2",up:"R",lo:"r",emo:"🐈",ono:"Rrrrr…",say:"arara",sub:"R fraquinho: gatinho",name:"érre",pose:"r",syn:"r",voz:1,trill:1,
+ {id:"r2",up:"R",lo:"r",hl:/([aeiou])(r)(?=[aeiou])/,emo:"🐈",ono:"Rrrrr…",say:"arara",sub:"R fraquinho: gatinho",name:"érre",pose:"r",syn:"r",voz:1,trill:1,
   tip:"A ponta da língua bate de leve atrás dos dentes de cima. É o R do meio da palavra: arara, barata.",syl:["ara","ere","iri","oro","uru"],sylSay:["ára","éri","íri","óro","úru"],words:["arara","barata","pera"]},
  {id:"x",up:"X",lo:"x",emo:"🤫",ono:"Xxxxx!",say:"Xiiiiu!",sub:"Silêncio!",name:"xis",pose:"x",syn:"x",ar:1,
   tip:"Biquinho com os dentes juntinhos. Sopre sem voz, como quem pede silêncio: xxxx.",syl:["xa","xe","xi","xo","xu"],words:["xícara","peixe","xadrez"]},
- {id:"b",up:"B",syn:"b",lo:"b",emo:"💣",ono:"Bbbboom!",say:"Bum!",sub:"Bomba",name:"bê",stop:["m","u"],voz:1,
-  tip:"Lábios fechados e, de uma vez, abra com a voz ligada: b! Bum!",syl:["ba","be","bi","bo","bu"],words:["bola","boca","bebê"]},
+ {id:"b",up:"B",syn:"b",lo:"b",emo:"🥁",ono:"Bbbum!",say:"Bum!",sub:"Tambor",name:"bê",stop:["m","u"],voz:1,
+  tip:"Lábios fechados e, de uma vez, abra com a voz ligada: b! Bum!",syl:["ba","be","bi","bo","bu"],words:["bola","Bíblia","bebê"]},
  {id:"c",up:"C",syn:"k",lo:"c",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Ovo quebrando",name:"cê",stop:["k","eh"],
-  tip:"A parte de trás da língua sobe e solta o ar, sem voz: c! Com A, O e U: ca, co, cu.",syl:["ca","co","cu"],words:["casa","copo","cubo"]},
- {id:"c2",up:"C",syn:"s",lo:"c",emo:"🧅",ono:"Ssss… cê-cê",short:"Som de S",say:null,sub:"C suave: com E e I tem som de S",name:"cê",pose:"s",ar:1,
-  tip:"Com E e I, o C muda de som e passa a soar como S: ce, ci. Dentes juntinhos e sopre sem voz.",syl:["ce","ci"],words:["cebola","cinema","cenoura"]},
+  tip:"A parte de trás da língua sobe e solta o ar, sem voz: c! Com A, O e U tem este som: casa, copo, cubo.",syl:["ca","co"],words:["casa","copo","cubo"]},
+ {id:"c2",up:"C",syn:"s",lo:"c",extra:1,emo:"🧅",ono:"Ssss… cê-cê",short:"Som de S",say:null,sub:"C suave: com E e I tem som de S",name:"cê",pose:"s",ar:1,
+  tip:"Com E e I, o C muda de som e passa a soar como S: ce, ci. Dentes juntinhos e sopre sem voz.",syl:["ce","ci"],words:["céu","cebola","cinema"]},
  {id:"p",up:"P",syn:"p",lo:"p",emo:"🎈",ono:"Ploc!",say:"Plóc!",sub:"Bola de chiclete",name:"pê",stop:["m","oh"],
   tip:"Lábios fechados e solte o ar de uma vez, sem voz: p! Plóc!",syl:["pa","pe","pi","po","pu"],words:["pato","pipa","pé"]},
- {id:"d",up:"D",syn:"d",lo:"d",emo:"🔔",ono:"Ding dong",say:"Dim, dom!",sub:"Campainha",name:"dê",stop:["n","i"],voz:1,
-  tip:"Ponta da língua atrás dos dentes de cima e solte com a voz ligada: d!",syl:["da","de","di","do","du"],words:["dado","dedo","dente"]},
+ {id:"d",up:"D",syn:"d",lo:"d",emo:"🔔",ono:"Dim-dom",say:"Dim, dom!",sub:"Campainha",name:"dê",stop:["n","i"],voz:1,
+  tip:"Ponta da língua atrás dos dentes de cima e solte com a voz ligada: d!",syl:["da","de","di","do","du"],words:["Davi","dado","dedo"]},
  {id:"t",up:"T",syn:"t",lo:"t",emo:"🚪",ono:"Toc-toc",say:"Tóc, tóc!",sub:"Batendo na porta",name:"tê",stop:["n","oh"],
   tip:"Ponta da língua atrás dos dentes de cima e solte o ar sem voz: t!",syl:["ta","te","ti","to","tu"],words:["tatu","teto","tomate"]},
  {id:"g",up:"G",syn:"g",lo:"g",emo:"🥤",ono:"Glu-glu",say:"Glu, glu!",sub:"Bebendo água",name:"gê",stop:["k","u"],voz:1,
   tip:"O fundo da língua sobe e solta com a voz ligada, como quem bebe água: g! Com A, O e U: ga, go, gu.",syl:["ga","go","gu"],words:["gato","gola","galinha"]},
- {id:"g2",up:"G",syn:"j",lo:"g",emo:"🦒",ono:"Jjjj… gê-gê",short:"Som de J",say:null,sub:"G suave: com E e I tem som de J",name:"gê",pose:"x",voz:1,ar:1,
+ {id:"g2",up:"G",syn:"j",lo:"g",extra:1,emo:"🦒",ono:"Jjjj… gê-gê",short:"Som de J",say:null,sub:"G suave: com E e I tem som de J",name:"gê",pose:"x",voz:1,ar:1,
   tip:"Com E e I, o G muda de som e passa a soar como J: ge, gi. Biquinho, dentes juntinhos e sopre com voz.",syl:["ge","gi"],words:["gelo","girafa","gema"]},
- {id:"q",up:"Q",syn:"k",lo:"q",emo:"🦆",ono:"Quá-quá",say:"Quá, quá!",sub:"Pato",name:"quê",stop:["k","u","a"],
+ {id:"q",up:"Q",syn:"k",lo:"q",hl:/qu/,emo:"🦆",ono:"Quá-quá",say:"Quá, quá!",sub:"Pato",name:"quê",stop:["k","u","a"],
   tip:"O Q vem sempre com U. Em qua o U aparece no som (quadro). Em que e qui o U fica mudo (queijo, quilo).",syl:["qua","que","qui"],words:["quadro","queijo","quilo"]},
  {id:"h",up:"H",lo:"h",emo:"🔇",ono:"Sem som",say:"O H sozinho não tem som!",sub:"Letra silenciosa",name:"agá",silent:1,
   tip:"No começo da palavra o H não tem som. A boca já faz a vogal que vem depois: hora, hipopótamo.",syl:["ha","he","hi","ho","hu"],words:["hora","hipopótamo","hoje"]},
  {id:"k",up:"K",syn:"k",lo:"k",emo:"🐣",ono:"Crec crec",say:"Créc, créc!",sub:"Igual ao C de casa",name:"cá",stop:["k","eh"],
-  tip:"O K tem o mesmo som do C de casa: k! Aparece em nomes e palavras de outras línguas.",syl:["ka","ke","ki","ko","ku"],words:["kiwi","karatê","Kátia"]},
+  tip:"O K tem o mesmo som do C de casa: k! Aparece em nomes e palavras de outras línguas.",syl:["ka","ke","ki","ko"],words:["kiwi","karatê","Kátia"]},
  {id:"w",up:"W",lo:"w",emo:"📣",ono:"Uuuuu!",say:"Uh!",sub:"Som de U (às vezes de V)",name:"dáblio",pose:"u",syn:"u",voz:1,
   tip:"O W costuma ter som de U, como em web. Em alguns nomes tem som de V, como em Wagner.",words:["web","Wilson","Wagner"]},
  {id:"y",up:"Y",lo:"y",emo:"😱",ono:"Iiiii!",say:"Ih!",sub:"Som de I",name:"ípsilon",pose:"i",syn:"i",voz:1,
@@ -634,7 +634,7 @@ function build(c,s,t0,dur,out,nb){
     const src=c.createGain();src.gain.value=1;o.connect(src);
     // um pouco de sopro na voz (soa menos "robô")
     const asp=c.createBufferSource();asp.buffer=nb;asp.loop=true;const ah=c.createBiquadFilter();ah.type="highpass";ah.frequency.value=1500;
-    const ag=c.createGain();ag.gain.value=window.ASP===undefined?.035:window.ASP;asp.connect(ah);ah.connect(ag);ag.connect(src);asp.start(t0,Math.random());asp.stop(T1);
+    const ag=c.createGain();ag.gain.value=.035;asp.connect(ah);ah.connect(ag);ag.connect(src);asp.start(t0,Math.random());asp.stop(T1);
     let v=tract(c,src,s.F);
     // irradiação pela boca (+6 dB/oitava): tira o excesso de grave que o celular não toca
     const rad=c.createBiquadFilter();rad.type="highpass";rad.frequency.value=s.mur?420:260;rad.Q.value=.6;v.connect(rad);v=rad;
@@ -680,11 +680,20 @@ async function normFor(key){
   }catch(e){NORM[key]=1;}
   return NORM[key];
 }
+/* sons tocando agora: ao trocar de ficha, fechar ou mudar de aba, o anterior some rapidinho e não fica por cima do novo */
+const PLAYING=new Set();let SYNGEN=0;
+function stopSyn(){
+  SYNGEN++;if(!AC)return;const t=AC.currentTime;
+  PLAYING.forEach(g=>{try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.04);}catch(e){}setTimeout(()=>g.disconnect(),80);});
+  PLAYING.clear();
+}
 async function playSyn(key,dur){
   const c=ac();if(!c)return;if(!NOISE)NOISE=noiseBuf(c);
-  const g=c.createGain();g.gain.value=await normFor(key);g.connect(MASTER);
+  const gen=SYNGEN,v=await normFor(key);
+  if(gen!==SYNGEN)return; // parado enquanto calculava o volume
+  const g=c.createGain();g.gain.value=v;g.connect(MASTER);PLAYING.add(g);
   build(c,SYN[key],c.currentTime+.03,dur,g,NOISE);
-  setTimeout(()=>g.disconnect(),(dur+.3)*1000);
+  setTimeout(()=>{PLAYING.delete(g);g.disconnect();},(dur+.3)*1000);
 }
 /* voz do celular para falas */
 let VOICE=null;
@@ -695,7 +704,7 @@ function pickVoice(){
   const pref=["Luciana","Google português do Brasil","Francisca","Thalita","Maria","Felipe"];
   VOICE=pref.map(n=>pt.find(v=>v.name.includes(n))).find(Boolean)||pt[0]||vs.find(v=>/^pt/i.test(v.lang))||null;
   const vi=document.getElementById("voiceinfo");
-  if(vi) vi.textContent=VOICE?`Voz das falas: ${VOICE.name}`:"Não achei voz em português neste aparelho. Os sons das letras funcionam; as falas podem sair com sotaque.";
+  if(vi) vi.textContent=VOICE?`Voz das falas: ${VOICE.name}`:"Nenhuma voz em português foi encontrada neste aparelho. Os sons das letras funcionam, mas as falas podem sair com sotaque.";
 }
 if("speechSynthesis" in window){pickVoice();try{speechSynthesis.addEventListener("voiceschanged",pickVoice);}catch(e){speechSynthesis.onvoiceschanged=pickVoice;}
   // Safari às vezes não avisa quando as vozes chegam
@@ -718,7 +727,7 @@ function speak(text,{onstart,onend,rate}={}){
   const wait=Math.max(0,LASTCANCEL+120-Date.now());
   wait?setTimeout(()=>speechSynthesis.speak(u),wait):speechSynthesis.speak(u);
 }
-function stopAll(){SPEAKID++;try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();LASTCANCEL=Date.now();}}catch(e){}}
+function stopAll(){SPEAKID++;stopSyn();try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();LASTCANCEL=Date.now();}}catch(e){}}
 
 /* ============ AÇÕES ============ */
 function seqFor(c){
@@ -778,8 +787,7 @@ function speakWord(M,w){
 const $=s=>document.querySelector(s);
 function bump(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600);}
-try{localStorage.removeItem("bq_seen");}catch(e){}   // versões antigas marcavam as letras já vistas
-function tileHTML(c,i,k){return `<button style="animation-delay:${Math.min(k||0,20)*25}ms" class="tile ${VOG.has(c.up)?"v":""}" data-i="${i}" aria-label="Letra ${c.up}, ${c.sub}">
+function tileHTML(c,i,k){return `<button style="animation-delay:${Math.min(k||0,20)*25}ms" class="tile ${VOG.has(c.up)?"v":""} ${c.extra?"x":""}" data-i="${i}" aria-label="Letra ${c.up}, ${c.sub}${c.extra?", som extra":""}">
   <div class="ltr">${c.up}<span>${c.lo}</span></div><div class="emo">${c.emo}</div><div class="ono">${c.short||c.ono}</div></button>`;}
 let ORD="abc";try{ORD=localStorage.getItem("bq_ord")==="vc"?"vc":"abc";}catch(e){}
 function order(){ // índices das fichas na ordem escolhida
@@ -805,8 +813,9 @@ function stepCard(d){const o=order(),k=o.indexOf(CUR);openCard(o[(k+d+o.length)%
 document.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){ac();openCard(+t.dataset.i);}});
 
 const DM=makeMouth($("#dmouth"));draw(DM,REST,0);
-let CUR=0;
+let CUR=0,AUTO=null;
 function openCard(i,auto=true){
+  clearTimeout(AUTO);
   if(!document.body.classList.contains("show-detail"))pushNav("card");
   CUR=(i+L.length)%L.length;const c=L[CUR];
   stopAll();document.body.classList.add("show-detail");window.scrollTo(0,0);
@@ -814,7 +823,7 @@ function openCard(i,auto=true){
   $("#dEmo").textContent=c.emo;$("#dOno").textContent=c.ono.toUpperCase();$("#dSub").textContent=c.sub;
   $("#dcount").innerHTML=`${order().indexOf(CUR)+1}<span class="cnt-long"> de </span><span class="cnt-short">/</span>${L.length}`;
   $("#dTip").textContent=c.tip;
-  $("#bOno").hidden=!c.say;if(c.say)$("#bOnoT").textContent=c.say.length>14?"Barulhinho":(c.show||c.say).replace(/[!?]$/,"");
+  $("#bOno").hidden=!c.say;if(c.say)$("#bOnoT").textContent=c.say.length>14?"Barulhinho":c.say.replace(/[!?]$/,"");
   $("#bSil").hidden=!c.syl;
   const b=[];
   if(c.silent) b.push('<span class="badge">🤐 Não tem som</span>');
@@ -829,10 +838,15 @@ function openCard(i,auto=true){
     if(c.stop&&c.stop[0]==="m") b.push('<span class="badge">👄 Lábios fechados</span>');
   }
   $("#dBadges").innerHTML=b.join("");
-  const up=c.lo;
-  $("#dWords").innerHTML=c.words.map(w=>{const i=w.toLowerCase().indexOf(up);return `<button class="word" data-w="${w}">${i===0?`<b>${w[0]}</b>${w.slice(1)}`:w}</button>`;}).join("");
+  $("#dWords").innerHTML=c.words.map(w=>`<button class="word" data-w="${w}">${markWord(w,c)}</button>`).join("");
   animate(DM,[{p:REST,d:200}]);
-  if(auto) setTimeout(()=>playSound(DM,c),350);
+  if(auto) AUTO=setTimeout(()=>{if(document.body.classList.contains("show-detail")&&L[CUR]===c)playSound(DM,c);},350);
+}
+/* destaca nas palavras a letra que faz o som da ficha, onde ela estiver (so-l, ca-s-a, a-r-ara) */
+function markWord(w,c){
+  const m=w.toLowerCase().match(c.hl||new RegExp(c.lo));if(!m)return w;
+  const i=m.index+(m.length>2?m[1].length:0),n=(m.length>2?m[2]:m[0]).length;
+  return w.slice(0,i)+"<b>"+w.slice(i,i+n)+"</b>"+w.slice(i+n);
 }
 function pushNav(k){try{history.pushState({bq:k},"");}catch(e){}}
 function backOr(k,f){if(history.state&&history.state.bq===k){try{history.back();return;}catch(e){}}f();}
@@ -840,7 +854,7 @@ addEventListener("popstate",()=>{
   if(!$("#instModal").hidden){$("#instModal").hidden=true;return;}
   if(document.body.classList.contains("show-detail"))closeCard();
 });
-function closeCard(){stopAll();stopCam();document.body.classList.remove("show-detail");renderGrid();}
+function closeCard(){clearTimeout(AUTO);stopAll();stopCam();document.body.classList.remove("show-detail");renderGrid();}
 $("#back").onclick=()=>backOr("card",closeCard);
 $("#prev").onclick=()=>stepCard(-1);
 $("#next").onclick=()=>stepCard(1);
@@ -855,17 +869,18 @@ let STREAM=null;
 async function startCam(){
   try{STREAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});
     const v=$("#cam");v.srcObject=STREAM;await v.play();document.body.classList.add("mirror-on");$("#bMirror").classList.add("playing");
-  }catch(e){toast("Não consegui abrir a câmera. No app instalado ou no navegador, permita o uso da câmera.");}
+  }catch(e){toast("Não foi possível abrir a câmera. Permita o uso da câmera no app instalado ou no navegador.");}
 }
 function stopCam(){if(STREAM){STREAM.getTracks().forEach(t=>t.stop());STREAM=null;}document.body.classList.remove("mirror-on");$("#bMirror").classList.remove("playing");}
 $("#bMirror").onclick=()=>STREAM?stopCam():startCam();
 if(window.self!==window.top||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)) $("#bMirror").hidden=true;
 // arrastar para trocar de letra
-let tx=null;
-$("#detail").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
-$("#detail").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)stepCard(dx<0?1:-1);});
+let tx=null,ty=null;
+$("#detail").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+$("#detail").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)stepCard(dx<0?1:-1);}); // só gesto de lado; rolar a tela não troca a letra
 document.addEventListener("keydown",e=>{if(!document.body.classList.contains("show-detail"))return;
-  if(e.key==="ArrowRight")stepCard(1);if(e.key==="ArrowLeft")stepCard(-1);if(e.key===" "){e.preventDefault();playSound(DM,L[CUR]);}if(e.key==="Escape")backOr("card",closeCard);});
+  if(e.key==="ArrowRight")stepCard(1);if(e.key==="ArrowLeft")stepCard(-1);if(e.key===" "&&!e.target.closest("button,summary,a")){e.preventDefault();playSound(DM,L[CUR]);}if(e.key==="Escape")backOr("card",closeCard);});
 
 /* ============ ABAS ============ */
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
@@ -879,7 +894,7 @@ document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
 /* ============ JOGO ============ */
 const GM=makeMouth($("#gmouth"));draw(GM,REST,0);
 let STARS=0;try{STARS=+localStorage.getItem("bq_stars")||0;}catch(e){}
-let ROUND=null,GT=[];
+let ROUND=null,GT=[],RP=null;
 const gameOn=()=>$('#v-jogo').classList.contains('on')&&!document.body.classList.contains('show-detail');
 function gLater(f,ms){GT.push(setTimeout(()=>{if(gameOn())f();},ms));}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -913,7 +928,7 @@ $("#gopts").onclick=e=>{
   const c=ROUND.opts[+b.dataset.i];
   if(c.up===ROUND.ans.up){ROUND.done=true;b.classList.add("ok");STARS++;try{localStorage.setItem("bq_stars",STARS);}catch(e){}
     $("#stars").textContent=`⭐ ${STARS}`;bump($("#stars"),"pop");$("#gfb").textContent="🎉 Muito bem!";bump($("#gfb"),"show");starBurst(b);stopAll();speak("Muito bem! É o "+ROUND.ans.name+".");gLater(newRound,2200);}
-  else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("#gfb").textContent="🙈 Tente de novo!";bump($("#gfb"),"show");clearTimeout(window.__rp);window.__rp=setTimeout(()=>{if(gameOn()&&ROUND&&!ROUND.done)playSound(GM,ROUND.ans);},900);}
+  else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("#gfb").textContent="🙈 Tente de novo!";bump($("#gfb"),"show");clearTimeout(RP);RP=setTimeout(()=>{if(gameOn()&&ROUND&&!ROUND.done)playSound(GM,ROUND.ans);},900);}
 };
 
 function starBurst(el){
@@ -924,7 +939,7 @@ function starBurst(el){
     s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
     document.body.appendChild(s);setTimeout(()=>s.remove(),900);}
 }
-/* ============ INSTALAÇÃO (igual ao MedPrumo: passo a passo para cada aparelho) ============ */
+/* ============ INSTALAÇÃO (passo a passo para cada aparelho) ============ */
 let INSTALL_EVT=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL_EVT=e;renderInst();});
 addEventListener("appinstalled",()=>{INSTALL_EVT=null;renderInst();});
@@ -946,7 +961,7 @@ function instBody(){
     return ol(["Toque no menu <b>⋮</b>, no canto de cima","Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>","Confirme em <b>Instalar</b>"]);
   };
   let h="";
-  if(window.self!==window.top) h+='<div class="warn">Não é possível instalar o app dentro do Claude. Abra o endereço do app no Safari (iPhone/iPad) ou no Chrome (Android): <a href="https://rictav27.github.io/boquinhas/" target="_blank" rel="noopener">rictav27.github.io/boquinhas</a></div>';
+  if(window.self!==window.top) h+='<div class="warn">Não é possível instalar o app aberto dentro de outra página. Abra o endereço do app no Safari (iPhone/iPad) ou no Chrome (Android): <a href="https://rictav27.github.io/boquinhas/" target="_blank" rel="noopener">rictav27.github.io/boquinhas</a></div>';
   else if(isInstalled()) h+='<div class="warn" style="background:#d9f7e6;border-color:#3bb273">✅ O app já está instalado neste aparelho.</div>';
   else if(inapp) h+=`<div class="warn">Este link abriu dentro de outro app. Toque em <b>•••</b> e escolha <b>Abrir no ${IOS?"Safari":"navegador"}</b>. Depois siga os passos.</div>`;
   const mine=IOS?"ios":ANDROID?"and":"pc";
@@ -1000,7 +1015,7 @@ $("#bDiag").onclick=()=>{
 renderGrid(true);
 // pré-calcula o volume dos sons
 setTimeout(()=>Object.keys(SYN).forEach(k=>normFor(k)),800);
-// app instalável (só funciona no site, não dentro do Claude)
+// app instalável (só funciona no site, não dentro de outra página)
 if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
   window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});
 }

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.17 (2026-12-06)
+- Passar as fichas rápido ou voltar logo não toca mais o som de uma ficha anterior
+- Trocar de ficha, fechar ou mudar de aba corta o som que estava tocando, sem sons um por cima do outro
+- Rolar a ficha para cima ou para baixo não troca mais de letra sem querer
+- Palavras de exemplo destacam a letra que faz o som, onde ela estiver: so**l**, ca**s**a, a**r**ara, **qu**eijo
+- Palavras novas: Jesus, Maria, Noé, Davi, Bíblia e céu. No Z, "azul" deu lugar a zoológico (no fim da palavra o Z tem som de S)
+- B com tambor 🥁 no lugar da bomba e onomatopeias em português: Bbbum! e Dim-dom. J com ♨️ (micro-ondas esquentando)
+- Sílabas do C ficam ca e co, e as do K ficam ka, ke, ki e ko
+- Fichas de sons extras (C suave, G suave, S com som de Z, L com som de U) com borda tracejada, e explicação na aba Pais
+- Mensagens da câmera e da voz revisadas para a forma impessoal
+
 ## 1.0.16 (2026-12-06)
 - Arquivos do projeto organizados: ícones em assets/icons, logo em assets/logo. Nada muda no uso do app
 - Imagem de compartilhamento passa a ficar em assets/og-image.png

@@ -34,7 +34,7 @@ faltando = [f for f in refs if not os.path.isfile(os.path.join(ROOT, f))]
 checa(not faltando, "todo arquivo citado no app, manifest e service worker existe" + (f": falta {faltando}" if faltando else ""))
 
 tpl = open(os.path.join(ROOT, "src", "template.html"), encoding="utf-8").read()
-colo = [t for t in ["vira som de", "fica igual ao", "não dá para"] if t in tpl]
+colo = [t for t in ["vira som de", "fica igual ao", "não dá para", "Não achei", "Não consegui", "dentro do Claude"] if t in tpl]
 checa(not colo, "textos sem as expressões coloquiais já trocadas" + (f": {colo}" if colo else ""))
 
 for lic in ["Andika", "Nunito", "Baloo2", "PlaywriteBR"]:
@@ -73,6 +73,18 @@ with sync_playwright() as p:
         pg.keyboard.press("Escape"); pg.wait_for_timeout(30)
     checa(abriu == n, f"todas as fichas abrem ({abriu}/{n}) e os botões Som, Barulhinho, Nome e Sílabas rodam")
     checa(not pg.evaluate("document.body.classList.contains('show-detail')"), "Escape fecha a ficha")
+
+    # som automático não toca ficha antiga nem fora da ficha
+    pg.evaluate("""()=>{window.__LOG=[];const o=window.playSound;window.playSound=(M,c,d)=>{__LOG.push(c.id+(document.body.classList.contains('show-detail')?'':'!'));return o(M,c,d)};}""")
+    pg.locator(".tile").first.click(); pg.wait_for_timeout(80); pg.click("#next"); pg.wait_for_timeout(80); pg.click("#next")
+    pg.wait_for_timeout(80); pg.click("#back"); pg.wait_for_timeout(900)
+    log = pg.evaluate("__LOG")
+    checa(not log, "passar fichas rápido e voltar não toca som de ficha antiga" + (f": {log}" if log else ""))
+    # trocar de ficha corta o som anterior
+    pg.locator(".tile").first.click(); pg.wait_for_timeout(800); pg.click("#next"); pg.wait_for_timeout(750)
+    n_sons = pg.evaluate("PLAYING.size")
+    checa(n_sons <= 1, f"trocar de ficha não deixa sons um por cima do outro (tocando: {n_sons})")
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(100)
 
     pg.click('nav.tabs button[data-v="jogo"]'); pg.wait_for_timeout(500)
     checa(pg.locator("#gopts .opt").count() == 3, "jogo mostra 3 opções")
