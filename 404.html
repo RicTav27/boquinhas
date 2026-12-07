@@ -74,7 +74,14 @@ nav.tabs button.on{background:var(--soft);color:var(--navy)}
 .cnt-short{display:none}
 /* jogo: as respostas cabem na tela sem rolar */
 body.tab-jogo header.top,body.tab-pais header.top{display:none}
-@media (max-height:760px){.game .mouthwrap{aspect-ratio:auto;height:26vh;height:25svh}}
+.view.game.on{display:flex;flex-direction:column;min-height:calc(100vh - 128px);min-height:calc(100svh - 128px)}
+.gtop{position:relative;min-height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}.gtop .stars{margin:0}.gtop .pill.icon{width:44px;height:44px}.gtop .pill.icon{position:absolute;right:0;top:0;padding:0;justify-content:center;font-size:22px;box-shadow:0 2px 0 var(--navy-d);border-width:2px}.gtop .pill.icon.off{opacity:.55;background:#f3efe6}.gtop .pill.icon.off::after{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:3px solid var(--pink);transform:rotate(-35deg)}
+.game .card{flex:1;display:flex;flex-direction:column;width:100%;max-width:520px;margin:0 auto}
+.game .mouthwrap{flex:1 1 0;aspect-ratio:auto;min-height:100px}
+.game .opts{margin-top:auto;padding-top:14px}
+.game .opt{padding:16px 0}
+@media (max-height:700px){.game .opt{padding:8px 0}.game .feedback{min-height:34px}.stars{margin:2px 0 6px}}
+.game .feedback{min-height:44px;display:flex;align-items:center;justify-content:center}
 .game .sec-title{margin-top:6px}
 .show-detail .home,.show-detail nav.tabs{display:none}
 .show-detail .detail{display:block}
@@ -113,7 +120,7 @@ body.tab-jogo header.top,body.tab-pais header.top{display:none}
 .words{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .word{background:var(--soft);border-radius:14px;padding:8px 12px;font-size:19px;font-weight:700}
 .word b{color:var(--pink)}
-.word:active{background:#ffe98a}
+.word:active{background:#ffe98a;transform:scale(.94)}
 details.tip{margin-top:14px;background:#fffaf0;border:2px dashed #e0c27a;border-radius:18px;padding:10px 14px}
 details.tip summary{font-weight:700;cursor:pointer;color:var(--navy-d)}
 details.tip p{margin:8px 0 2px;font-size:16.5px;line-height:1.4}
@@ -122,7 +129,6 @@ details.tip p{margin:8px 0 2px;font-size:16.5px;line-height:1.4}
 .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
 /* game */
 .game{text-align:center}
-.game .card{max-width:520px;margin:0 auto}
 .stars{font-size:20px;font-weight:700;margin:6px 0 10px}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .opt{font-family:"Letra","Andika",sans-serif;font-weight:800;background:#fff;border:4px solid var(--navy);border-radius:22px;box-shadow:0 5px 0 var(--navy-d);font-size:58px;padding:10px 0;line-height:1.1}
@@ -152,7 +158,6 @@ details.tip p{margin:8px 0 2px;font-size:16.5px;line-height:1.4}
 @keyframes fly{from{transform:translate(-50%,-50%) scale(.6);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1);opacity:0}}
 .feedback.show{animation:pop .4s ease-out}
 .btn,.pill,.opt,.word,.chip,.seg button{transition:transform .1s,box-shadow .1s,background-color .2s,color .2s}
-.word:active{transform:scale(.94)}
 .word.pop{animation:pop .35s ease-out}
 .view.on{animation:vin .25s ease-out}
 @keyframes vin{from{opacity:0;transform:translateY(6px)}}
@@ -194,6 +199,8 @@ nav.tabs{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px
 .inst ol{padding-left:22px;margin:6px 0}.inst li{margin:6px 0}
 .warn{background:#fff1c2;border:2px solid #e0b400;border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:700}
 .btn.wide{width:100%;margin-top:8px}
+#v-pais b,#v-pais .warn,#v-pais summary{font-weight:400}
+.pfoot{margin-top:18px;padding-top:12px;border-top:2px solid #f1e3c4}
 details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--navy-d);cursor:pointer}
 </style>
 </head>
@@ -217,7 +224,7 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
     <section class="view game" id="v-jogo">
       <div class="sec-title" style="justify-content:center">🎯 Qual letra faz esse som?</div>
       <div class="card">
-        <div class="stars" id="stars">⭐ 0</div>
+        <div class="gtop"><div class="stars" id="stars">⭐ 0</div><button class="pill icon" id="gvoice" aria-pressed="true" aria-label="Falas de acerto ligadas">🗣️</button></div>
         <div class="mouthwrap" id="gmouth"></div>
         <div class="actions" style="grid-template-columns:1fr">
           <button class="btn big" id="greplay"><span class="e">🔊</span> Ouvir de novo</button>
@@ -231,31 +238,36 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
       <div class="prose">
         <h2>👨‍👩‍👧 Como usar com a criança</h2>
         <ul>
-          <li><b>Toque na letra</b> e depois em <b>🔊 Som</b>. A boquinha mostra o jeito certo.</li>
-          <li>Peça para a criança <b>imitar a boquinha</b>. Use <b>🪞 Espelho</b> para ela se ver.</li>
-          <li>Diga o <b>som</b> da letra, não só o nome. Ex.: F é <b>ffff</b>, não "éfe".</li>
+          <li>Toque na letra e depois em 🔊 Som. A boquinha mostra o jeito certo.</li>
+          <li>Peça para a criança imitar a boquinha. Use 🪞 Espelho para ela se ver.</li>
+          <li>Diga o som da letra, não só o nome. Ex.: F é ffff, não "éfe".</li>
           <li>Borda tracejada: outro som da mesma letra. Fora do jogo.</li>
         </ul>
         <h2>🎵 Com voz ou sem voz?</h2>
         <ul>
-          <li>Mão no pescoço. <b>Com voz</b> (M, V, Z, J) o pescoço <b>vibra</b>.</li>
-          <li><b>Sem voz</b> (F, S, X, P, T) só passa ar.</li>
-          <li>Pares que confundem: <b>F e V, S e Z, X e J, P e B, T e D, C e G</b>.</li>
+          <li>Mão no pescoço. Com voz (M, V, Z, J) o pescoço vibra.</li>
+          <li>Sem voz (F, S, X, P, T) só passa ar.</li>
+          <li>Pares que confundem: F e V, S e Z, X e J, P e B, T e D, C e G.</li>
         </ul>
         <h2>📲 Instalar como app</h2>
         <div class="inst" id="inst"></div>
         <h2>🔊 Testar o som</h2>
         <button class="btn wide" id="bDiag"><span class="e">🔧</span> Testar som deste aparelho</button>
         <div class="diag" id="diag"></div>
+        <p id="voiceinfo" style="color:#7a5a5e;font-size:14px;margin:10px 0 0"></p>
         <details class="more"><summary>Sem som? O que fazer</summary><ul>
-          <li>Suba o <b>volume</b> pelos botões laterais.</li>
-          <li><b>iPhone/iPad:</b> desligue o <b>modo silencioso</b> (chave lateral ou Central de Controle 🔔).</li>
-          <li>As falas usam a voz do aparelho. Se saírem em inglês: <b>iPhone</b> → Ajustes → Acessibilidade → Conteúdo Falado → Vozes → Português (Brasil). <b>Android</b> → Configurações → Idioma → Saída de texto para fala → Português (Brasil).</li>
+          <li>Suba o volume pelos botões laterais.</li>
+          <li>iPhone/iPad: desligue o modo silencioso (chave lateral ou Central de Controle 🔔).</li>
+          <li>As falas usam a voz do aparelho. Se saírem em inglês:<ul>
+            <li>iPhone → Ajustes → Acessibilidade → Conteúdo Falado → Vozes → Português (Brasil).</li>
+            <li>Android → Configurações → Idioma → Saída de texto para fala → Português (Brasil).</li>
+          </ul></li>
           <li>Depois de uma ligação, feche e abra o app novamente.</li>
         </ul></details>
-        <p id="voiceinfo" style="color:#7a5a5e;font-size:14px;margin-top:12px"></p>
-        <p style="color:#7a5a5e;font-size:13px;margin-top:6px">Colégio IPE - Boquinhas ABC versão 1.0.19</p>
+        <div class="pfoot">
+        <p style="color:#7a5a5e;font-size:13px;margin:0">Colégio IPE - Boquinhas ABC versão 1.0.20</p>
         <p style="color:#7a5a5e;font-size:13px;margin-top:4px">Uso livre e gratuito. É proibido vender ou usar para ganhar dinheiro (licenças <a href="https://github.com/RicTav27/boquinhas/blob/main/NOTICE.md" target="_blank" rel="noopener">PolyForm Noncommercial e CC BY-NC-SA 4.0</a>).</p>
+        </div>
       </div>
     </section>
   </div>
@@ -441,7 +453,6 @@ const L=[
 const VOG=new Set(["A","E","I","O","U"]);
 
 /* ============ DESENHO DA BOCA (SVG) ============ */
-const NS="http://www.w3.org/2000/svg";
 function makeMouth(host){
   host.insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 300 210" aria-label="Boca animada">
    <defs><clipPath id="CLIP"><path class="hole"/></clipPath></defs>
@@ -583,8 +594,8 @@ function unlock(){
 }
 ["pointerdown","touchend","click","keydown"].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
 document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState==="visible"){if(AC&&AC.state!=="running"){try{AC.resume();}catch(e){}}if(SILENT){try{SILENT.play().catch(()=>{});}catch(e){}}}
-  else{try{speechSynthesis.cancel();}catch(e){}if(SILENT)SILENT.pause();}
+  if(document.visibilityState==="visible"){if(AC&&AC.state!=="running"){try{AC.resume();}catch(e){}}if(SILENT){try{SILENT.play().catch(()=>{});}catch(e){}}if(gameOn()&&ROUND&&ROUND.done)newRound();}
+  else{try{speechSynthesis.cancel();}catch(e){}stopAll(true);clearTimeout(AUTO);GT.forEach(clearTimeout);GT=[];clearTimeout(RP);if(SILENT)SILENT.pause();}
 });
 function noiseBuf(c){const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
 let GLOT=null,F0A=210,F0B=200;
@@ -743,7 +754,8 @@ function speak(text,{onstart,onend,rate}={}){
   const wait=Math.max(0,LASTCANCEL+120-Date.now());
   wait?setTimeout(()=>speechSynthesis.speak(u),wait):speechSynthesis.speak(u);
 }
-function stopAll(){SPEAKID++;stopSyn();try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();LASTCANCEL=Date.now();}}catch(e){}}
+function calmMouths(rest){try{[DM,GM].forEach(M=>{if(M.anim){cancelAnimationFrame(M.anim.raf);M.anim=null;}setFx(M,null,false);M.hx.style.opacity=0;if(rest){Object.assign(M.cur,REST);draw(M,M.cur,0);}});}catch(e){}}
+function stopAll(rest){SPEAKID++;stopSyn();calmMouths(rest===true);try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();LASTCANCEL=Date.now();}}catch(e){}}
 
 /* ============ AÇÕES ============ */
 function seqFor(c){
@@ -873,7 +885,7 @@ addEventListener("popstate",()=>{
   if(!$("#instModal").hidden){$("#instModal").hidden=true;return;}
   if(document.body.classList.contains("show-detail"))closeCard();
 });
-function closeCard(){clearTimeout(AUTO);stopAll();stopCam();document.body.classList.remove("show-detail");renderGrid();}
+function closeCard(){clearTimeout(AUTO);stopAll(true);stopCam();document.body.classList.remove("show-detail");renderGrid();}
 $("#back").onclick=()=>backOr("card",closeCard);
 $("#prev").onclick=()=>stepCard(-1);
 $("#next").onclick=()=>stepCard(1);
@@ -903,7 +915,7 @@ document.addEventListener("keydown",e=>{if(!document.body.classList.contains("sh
 
 /* ============ ABAS ============ */
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
-  ac();stopAll();GT.forEach(clearTimeout);GT=[];
+  ac();stopAll(true);GT.forEach(clearTimeout);GT=[];clearTimeout(RP);
   document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));
   document.body.className=document.body.className.replace(/\btab-\w+/g,"").trim();document.body.classList.add("tab-"+b.dataset.v);window.scrollTo(0,0);
@@ -912,6 +924,7 @@ document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
 
 /* ============ JOGO ============ */
 const GM=makeMouth($("#gmouth"));draw(GM,REST,0);
+let GVOICE=true;try{GVOICE=localStorage.getItem("bq_gvoice")!=="0";}catch(e){}
 let STARS=0;try{STARS=+localStorage.getItem("bq_stars")||0;}catch(e){}
 let ROUND=null,GT=[],RP=null;
 const gameOn=()=>$('#v-jogo').classList.contains('on')&&!document.body.classList.contains('show-detail');
@@ -941,12 +954,15 @@ function newRound(){
   $("#gopts").innerHTML=ROUND.opts.map((c,i)=>`<button class="opt" data-i="${i}">${c.up}${c.lo}</button>`).join("");
   gLater(()=>playSound(GM,ans),300);
 }
+const gvSet=()=>{const b=$("#gvoice");b.classList.toggle("off",!GVOICE);b.setAttribute("aria-pressed",GVOICE);b.setAttribute("aria-label",GVOICE?"Falas de acerto ligadas":"Falas de acerto desligadas");};
+gvSet();
+$("#gvoice").onclick=()=>{GVOICE=!GVOICE;try{localStorage.setItem("bq_gvoice",GVOICE?"1":"0");}catch(e){}if(!GVOICE)stopAll();gvSet();toast(GVOICE?"Fala de acerto ligada":"Fala de acerto desligada");};
 $("#greplay").onclick=()=>{if(ROUND)playSound(GM,ROUND.ans);};
 $("#gopts").onclick=e=>{
   const b=e.target.closest(".opt");if(!b||!ROUND||ROUND.done)return;
   const c=ROUND.opts[+b.dataset.i];
   if(c.up===ROUND.ans.up){ROUND.done=true;b.classList.add("ok");STARS++;try{localStorage.setItem("bq_stars",STARS);}catch(e){}
-    $("#stars").textContent=`⭐ ${STARS}`;bump($("#stars"),"pop");$("#gfb").textContent="🎉 Muito bem!";bump($("#gfb"),"show");starBurst(b);stopAll();speak("Muito bem! É o "+ROUND.ans.name+".");gLater(newRound,2200);}
+    $("#stars").textContent=`⭐ ${STARS}`;bump($("#stars"),"pop");$("#gfb").textContent="🎉 Muito bem!";bump($("#gfb"),"show");starBurst(b);stopAll();if(GVOICE)speak("Muito bem! É o "+ROUND.ans.name+".");gLater(newRound,GVOICE?2200:1500);}
   else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("#gfb").textContent="🙈 Tente de novo!";bump($("#gfb"),"show");clearTimeout(RP);RP=setTimeout(()=>{if(gameOn()&&ROUND&&!ROUND.done)playSound(GM,ROUND.ans);},900);}
 };
 

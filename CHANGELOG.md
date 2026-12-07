@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.20 (2026-12-07)
+- Aba Pais com negrito só nos títulos
+- Aba Pais: aviso da voz logo abaixo do teste de som e rodapé (versão e licença) separado por uma linha
+- Jogo: botão 🗣️ no canto para ligar ou desligar a fala de acerto ("Muito bem! É o..."). O som da letra continua. A escolha fica guardada
+- Jogo: o cartão ocupa a tela toda, com boca e botões maiores, sem espaço sobrando embaixo
+- Sons, boca animada e temporizadores do jogo param ao trocar de aba, fechar a ficha ou ir para segundo plano (antes o jogo podia tocar um som com o app em segundo plano, e um erro seguido de troca rápida de aba tocava o som duas vezes)
+- Imagem de compartilhamento com "Colégio IPE - 1º ano" (hífen no lugar da vírgula)
+- Limpeza do código: sobras e regras de CSS repetidas removidas, sem mudança no uso
+- Em "Sem som?", o caminho do iPhone e o do Android ficam em linhas separadas
+
 ## 1.0.19 (2026-12-06)
 - Prévia do link no WhatsApp: título com traço ("Boquinhas ABC - Colégio IPE"), descrição mais curta e dados da imagem completos
 - "Colégio IPE - 1º ano" no topo do app, "Colégio IPE - Boquinhas ABC" na aba Pais e "Boquinhas ABC - Colégio IPE" como nome do app instalado

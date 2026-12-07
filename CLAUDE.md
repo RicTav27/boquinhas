@@ -6,6 +6,7 @@ Site: https://rictav27.github.io/boquinhas/ (GitHub Pages, branch `main`).
 ## Como responder ao dono
 - Português do Brasil, direto, curto. Mostrar o que mudou e mandar o `index.html` para testar.
 - Dizer o que foi testado e o que não foi.
+- Testes só quando necessário, para mudança grande. Durante o trabalho, no máximo uma captura de tela do trecho mexido.
 
 ## Memória entre chats
 - O dono apaga o chat ao terminar cada tarefa e abre um novo para cada tarefa nova. Nunca depender do histórico de chats.
@@ -50,6 +51,10 @@ Nas fichas: `extra:1` = ficha de som extra (borda tracejada); `hl` = regex do tr
 - Jogo: não mistura letras com o mesmo som, não repete letra até passar todas, toca o som de novo depois de um erro.
 - Trocar/fechar ficha ou mudar de aba corta o som anterior; o som automático da ficha não toca ficha antiga (testado no checar.py).
 - Palavras bíblicas: poucas e só as principais (Jesus, Maria, Noé, Davi, Bíblia, céu). Escola cristã, mas sem exagero.
+
+- Trocar de aba, fechar a ficha ou ir para segundo plano para som, boca animada e temporizadores do jogo (`stopAll(true)`, `GT`, `RP`, `AUTO`). Fala nova de acerto/erro no jogo respeita `GVOICE` (botão 🗣️, chave `bq_gvoice`).
+- Aba Pais: negrito só nos títulos (h2) e no botão. Não usar `<b>` em texto novo da aba; `#v-pais b,#v-pais .warn,#v-pais summary` ficam com peso normal (cobre texto gerado por JS).
+- Separador de nome: " - " (hífen com espaços) entre "Boquinhas ABC", "Colégio IPE" e "1º ano", inclusive na imagem `assets/og-image.png`.
 
 ## Textos do app
 - Pouco texto explicativo na tela: o dono não quer frases de ajuda para tudo. Só texto que resolve problema real (instalar, sem som). Nada de subtítulo ou dica nova sem pedido.
