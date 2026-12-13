@@ -67,6 +67,8 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px s
 nav.tabs button{flex:1;max-width:180px;padding:8px 4px;border-radius:16px;font-size:13px;font-weight:700;color:#6a7190;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav.tabs button b{font-size:24px;line-height:1}
 nav.tabs button.on{background:var(--soft);color:var(--navy)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#dcard:focus{outline:none}
 /* detail */
 .detail{display:none}
 /* telas baixas: a boca e o botão Som aparecem sem rolar */
@@ -108,7 +110,7 @@ body.tab-jogo header.top,body.tab-pais header.top{display:none}
 .mirror-on .mirrorlab{display:block}
 .badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 2px}
 .badge{font-size:13.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--navy-d)}
-.badge.off{background:#f2f2f2;color:#888}
+.badge.off{background:#f2f2f2;color:#666}
 .actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
 .btn{border-radius:20px;padding:12px 10px;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;
   background:#fff;border:3px solid var(--navy);box-shadow:0 4px 0 var(--navy-d)}
@@ -230,7 +232,7 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
           <button class="btn big" id="greplay"><span class="e">🔊</span> Ouvir de novo</button>
         </div>
         <div class="opts" id="gopts"></div>
-        <div class="feedback" id="gfb"></div>
+        <div class="feedback" id="gfb" aria-live="polite"></div>
       </div>
     </section>
 
@@ -282,7 +284,7 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
       </span>
     </div>
     <div class="cardgrid">
-      <div class="card" id="dcard">
+      <div class="card" id="dcard" tabindex="-1" role="group">
         <div class="letters">
           <div><div class="lprint" id="dUp"></div><div class="lprint lo" id="dLo"></div></div>
           <div class="emo-big" id="dEmo"></div>
@@ -312,7 +314,7 @@ details.more{margin-top:8px}details.more summary{font-weight:700;color:var(--nav
 </div>
 
 <nav class="tabs">
-  <button class="on" data-v="letras"><b>🔤</b>Letras</button>
+  <button class="on" data-v="letras" aria-current="page"><b>🔤</b>Letras</button>
   <button data-v="jogo"><b>🎯</b>Jogo</button>
   <button data-v="pais"><b>👨‍👩‍👧</b>Pais</button>
 </nav>
@@ -844,13 +846,13 @@ const DM=makeMouth($("#dmouth"));draw(DM,REST,0);
 let CUR=0,AUTO=null,ENTDX=0;
 function openCard(i,auto=true){
   clearTimeout(AUTO);
-  if(!document.body.classList.contains("show-detail"))pushNav("card");
+  const wasOpen=document.body.classList.contains("show-detail");if(!wasOpen)pushNav("card");
   CUR=(i+L.length)%L.length;const c=L[CUR];
   stopAll();document.body.classList.add("show-detail");window.scrollTo(0,0);
   $("#dUp").textContent=c.up;$("#dLo").textContent=c.lo;$("#dcUp").textContent=c.up;$("#dcLo").textContent=c.lo;
   $("#dEmo").textContent=c.emo;$("#dOno").textContent=c.ono.toUpperCase();$("#dSub").textContent=c.sub;
   $("#dcount").innerHTML=`${order().indexOf(CUR)+1}<span class="cnt-long"> de </span><span class="cnt-short">/</span>${L.length}`;
-  $("#dTip").textContent=c.tip;
+  $("#dTip").textContent=c.tip;$("#dcard").setAttribute("aria-label","Ficha da letra "+c.up);
   $("#bOno").hidden=!c.say;if(c.say)$("#bOnoT").textContent=c.say.length>14?"Barulhinho":c.say.replace(/[!?]$/,"");
   $("#bSil").hidden=!c.syl;
   {const v=[...document.querySelectorAll("#mcard .actions .btn:not(.big):not([hidden])")];v.forEach(x=>x.classList.remove("solo"));if(v.length%2)v[v.length-1].classList.add("solo");}
@@ -872,6 +874,7 @@ function openCard(i,auto=true){
   $("#dWords").innerHTML=c.words.map(w=>`<button class="word" data-w="${w}">${markWord(w,c)}</button>`).join("");
   animate(DM,[{p:REST,d:200}]);
   if(auto) AUTO=setTimeout(()=>{if(document.body.classList.contains("show-detail")&&L[CUR]===c)playSound(DM,c);},350);
+  if(!wasOpen)$("#dcard").focus({preventScroll:true});
 }
 /* destaca nas palavras a letra que faz o som da ficha, onde ela estiver (so-l, ca-s-a, a-r-ara) */
 function markWord(w,c){
@@ -885,7 +888,8 @@ addEventListener("popstate",()=>{
   if(!$("#instModal").hidden){$("#instModal").hidden=true;return;}
   if(document.body.classList.contains("show-detail"))closeCard();
 });
-function closeCard(){clearTimeout(AUTO);stopAll(true);stopCam();document.body.classList.remove("show-detail");renderGrid();}
+function closeCard(){let kb=false;try{kb=document.activeElement.matches(":focus-visible");}catch(e){} // Safari antigo não conhece :focus-visible
+  clearTimeout(AUTO);stopAll(true);stopCam();document.body.classList.remove("show-detail");renderGrid();if(kb)document.querySelector(`.tile[data-i="${CUR}"]`)?.focus({preventScroll:true});}
 $("#back").onclick=()=>backOr("card",closeCard);
 $("#prev").onclick=()=>stepCard(-1);
 $("#next").onclick=()=>stepCard(1);
@@ -916,7 +920,7 @@ document.addEventListener("keydown",e=>{if(!document.body.classList.contains("sh
 /* ============ ABAS ============ */
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
   ac();stopAll(true);GT.forEach(clearTimeout);GT=[];clearTimeout(RP);
-  document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("nav.tabs button").forEach(x=>{x.classList.toggle("on",x===b);x===b?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current");});
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));
   document.body.className=document.body.className.replace(/\btab-\w+/g,"").trim();document.body.classList.add("tab-"+b.dataset.v);window.scrollTo(0,0);
   if(b.dataset.v==="jogo") newRound();

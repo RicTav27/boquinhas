@@ -37,6 +37,30 @@ tpl = open(os.path.join(ROOT, "src", "template.html"), encoding="utf-8").read()
 colo = [t for t in ["vira som de", "fica igual ao", "não dá para", "Não achei", "Não consegui", "dentro do Claude"] if t in tpl]
 checa(not colo, "textos sem as expressões coloquiais já trocadas" + (f": {colo}" if colo else ""))
 
+checa('ks.filter(k => k.startsWith("boquinhas-")' in sw, "service worker só apaga os próprios caches (não apaga o offline do MedPrumo)")
+
+css = re.search(r"<style>(.*?)</style>", tpl, re.S).group(1)
+checa(":focus-visible{outline" in css, "contorno de foco no teclado (:focus-visible)")
+semfoco = [r for r in re.findall(r"([^{}]+)\{[^{}]*outline:\s*(?:none|0)", css) if r.strip() != "#dcard:focus"]
+checa(not semfoco, "nenhum outline:none além da ficha (#dcard)" + (f": {semfoco}" if semfoco else ""))
+
+# contraste: regras com cor de texto e fundo juntas, mínimo 4,5:1 (WCAG AA)
+VARS = dict(re.findall(r"--([\w-]+):(#[0-9a-fA-F]{3,6})", css))
+def rgb(v):
+    v = VARS.get(v[6:-1], "") if v.startswith("var(--") else v
+    if not re.fullmatch(r"#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6}", v): return None
+    v = v[1:] if len(v) == 7 else "".join(c * 2 for c in v[1:])
+    return [int(v[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+def lum(c): return sum(k * (x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4) for k, x in zip((.2126, .7152, .0722), c))
+baixo = []
+for sel, corpo in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+    c, f = re.search(r"(?:^|;)color:([^;]+)", corpo), re.search(r"background(?:-color)?:([^;]+)", corpo)
+    a, b = c and rgb(c.group(1).strip()), f and rgb(f.group(1).strip())
+    if a and b:
+        r = (max(lum(a), lum(b)) + .05) / (min(lum(a), lum(b)) + .05)
+        if r < 4.5: baixo.append(f"{sel.strip()} {r:.1f}:1")
+checa(not baixo, "contraste de texto e fundo de pelo menos 4,5:1" + (f": {baixo}" if baixo else ""))
+
 for lic in ["Andika", "Nunito", "Baloo2", "PlaywriteBR"]:
     checa(os.path.isfile(os.path.join(ROOT, "src", "fonts", f"LICENSE-{lic}.txt")), f"licença da fonte {lic} em src/fonts/")
 
