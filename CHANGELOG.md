@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.21 (2026-12-12)
+- Atualizar o Boquinhas não apaga mais a cópia offline de outros apps do mesmo site (como o MedPrumo)
+- Selo "Sem voz" com texto mais escuro, mais fácil de ler
+- Contorno visível em botões e abas ao navegar pelo teclado
+- Leitor de tela: a ficha recebe o foco ao abrir e, no teclado, o foco volta à letra ao fechar; "Muito bem!" e "Tente de novo!" do jogo são anunciados; a aba ativa é informada
+
 ## 1.0.20 (2026-12-07)
 - Aba Pais com negrito só nos títulos
 - Aba Pais: aviso da voz logo abaixo do teste de som e rodapé (versão e licença) separado por uma linha

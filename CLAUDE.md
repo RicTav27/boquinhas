@@ -6,6 +6,7 @@ Site: https://rictav27.github.io/boquinhas/ (GitHub Pages, branch `main`).
 ## Como responder ao dono
 - Português do Brasil, direto, curto. Mostrar o que mudou e mandar o `index.html` para testar.
 - Dizer o que foi testado e o que não foi.
+- Versão de teste: publicar sempre no artefato já existente "Boquinhas ABC Colégio IPE", como versão nova. Não criar outro artefato.
 - Testes só quando necessário, para mudança grande. Durante o trabalho, no máximo uma captura de tela do trecho mexido.
 
 ## Memória entre chats
@@ -40,6 +41,7 @@ Nas fichas: `extra:1` = ficha de som extra (borda tracejada); `hl` = regex do tr
    - **Grande** (JS, CSS, layout, som, jogo, service worker): `python3 testes/checar.py` completo.
    - Na dúvida, completo.
    - Durante o trabalho, teste só se for preciso confirmar um bug, e só o trecho em questão.
+   - Versão grande (JS, service worker, recurso novo): antes do envio, rodar de novo a auditoria de segurança da Cloudflare (github.com/cloudflare/security-audit-skill) no modo incremental, com a base guardada fora do repositório (pasta boquinhas/auditoria nos arquivos do Claude, com o passo a passo). A base não vai para o GitHub.
    - Mensagem do commit: resumo curto + versão, ex.: `Celular deitado e voltar do Android (v1.0.16)`.
 
 ## Não quebrar
@@ -54,6 +56,7 @@ Nas fichas: `extra:1` = ficha de som extra (borda tracejada); `hl` = regex do tr
 
 - Trocar de aba, fechar a ficha ou ir para segundo plano para som, boca animada e temporizadores do jogo (`stopAll(true)`, `GT`, `RP`, `AUTO`). Fala nova de acerto/erro no jogo respeita `GVOICE` (botão 🗣️, chave `bq_gvoice`).
 - Aba Pais: negrito só nos títulos (h2) e no botão. Não usar `<b>` em texto novo da aba; `#v-pais b,#v-pais .warn,#v-pais summary` ficam com peso normal (cobre texto gerado por JS).
+- Foco e leitor de tela: contorno `:focus-visible` só no teclado; `#dcard` recebe o foco ao abrir, sem contorno; ao fechar, o foco volta à letra só se a navegação for por teclado. `#gfb` com `aria-live`, aba ativa com `aria-current`.
 - Separador de nome: " - " (hífen com espaços) entre "Boquinhas ABC", "Colégio IPE" e "1º ano", inclusive na imagem `assets/og-image.png`.
 
 ## Textos do app
